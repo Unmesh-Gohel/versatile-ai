@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
       console.error("Google Sheets sync failed:", err);
     }
 
-    if (process.env.GHL_API_KEY) {
+    if (process.env.GHL_ACCESS_TOKEN ?? process.env.GHL_API_KEY) {
       try {
         const serviceTags = lead.service ? ["website-lead", lead.service] : ["website-lead"];
         const contact = await ghlClient.createContact({

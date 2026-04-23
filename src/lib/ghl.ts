@@ -2,8 +2,13 @@
  * GoHighLevel API v2 Client
  *
  * Environment variables required:
- *   GHL_API_KEY       — your GHL API key
+ *   GHL_ACCESS_TOKEN  — OAuth access token for your GHL account
  *   GHL_LOCATION_ID   — the GHL location/sub-account ID
+ *
+ * Optional (enables automatic token refresh when the access token expires):
+ *   GHL_REFRESH_TOKEN — OAuth refresh token
+ *   GHL_CLIENT_ID     — OAuth app client ID
+ *   GHL_CLIENT_SECRET — OAuth app client secret
  */
 
 const GHL_BASE_URL = "https://services.leadconnectorhq.com";
@@ -16,7 +21,6 @@ type ContactPayload = {
   companyName?: string;
   tags?: string[];
   source?: string;
-  customFields?: { key: string; value: string }[];
 };
 
 type OpportunityPayload = {
@@ -28,25 +32,74 @@ type OpportunityPayload = {
   source?: string;
 };
 
-async function ghlFetch(path: string, options: RequestInit = {}) {
-  const apiKey = process.env.GHL_API_KEY;
-  const locationId = process.env.GHL_LOCATION_ID;
-
-  if (!apiKey || !locationId) {
+function getAccessToken(): string {
+  // Support both names; GHL_ACCESS_TOKEN takes precedence
+  const token = process.env.GHL_ACCESS_TOKEN ?? process.env.GHL_API_KEY;
+  if (!token) {
     throw new Error(
-      "GoHighLevel is not configured. Set GHL_API_KEY and GHL_LOCATION_ID."
+      "GoHighLevel is not configured. Set GHL_ACCESS_TOKEN and GHL_LOCATION_ID."
     );
   }
+  return token;
+}
+
+async function refreshAccessToken(): Promise<string> {
+  const { GHL_CLIENT_ID, GHL_CLIENT_SECRET, GHL_REFRESH_TOKEN } = process.env;
+  if (!GHL_CLIENT_ID || !GHL_CLIENT_SECRET || !GHL_REFRESH_TOKEN) {
+    throw new Error(
+      "GHL token expired and refresh credentials are not configured. " +
+        "Set GHL_CLIENT_ID, GHL_CLIENT_SECRET, and GHL_REFRESH_TOKEN."
+    );
+  }
+
+  const res = await fetch(`${GHL_BASE_URL}/oauth/token`, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      client_id: GHL_CLIENT_ID,
+      client_secret: GHL_CLIENT_SECRET,
+      grant_type: "refresh_token",
+      refresh_token: GHL_REFRESH_TOKEN,
+    }),
+  });
+
+  if (!res.ok) {
+    const err = await res.text();
+    throw new Error(`GHL token refresh failed (${res.status}): ${err}`);
+  }
+
+  const data = await res.json();
+  // Write the new token back so subsequent calls in this process use it
+  process.env.GHL_ACCESS_TOKEN = data.access_token;
+  if (data.refresh_token) {
+    process.env.GHL_REFRESH_TOKEN = data.refresh_token;
+  }
+  return data.access_token;
+}
+
+async function ghlFetch(path: string, options: RequestInit = {}, retry = true): Promise<unknown> {
+  const locationId = process.env.GHL_LOCATION_ID;
+  if (!locationId) {
+    throw new Error("GHL_LOCATION_ID is not set.");
+  }
+
+  const token = getAccessToken();
 
   const res = await fetch(`${GHL_BASE_URL}${path}`, {
     ...options,
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${apiKey}`,
+      Authorization: `Bearer ${token}`,
       Version: "2021-07-28",
       ...options.headers,
     },
   });
+
+  // Auto-refresh on 401 if refresh credentials are available
+  if (res.status === 401 && retry && process.env.GHL_REFRESH_TOKEN) {
+    await refreshAccessToken();
+    return ghlFetch(path, options, false);
+  }
 
   if (!res.ok) {
     const error = await res.text();
@@ -90,6 +143,13 @@ export const ghlClient = {
     });
   },
 
+  async addNote(contactId: string, body: string) {
+    return ghlFetch(`/contacts/${contactId}/notes`, {
+      method: "POST",
+      body: JSON.stringify({ body }),
+    });
+  },
+
   async getCalendarSlots(calendarId: string, startDate: string, endDate: string) {
     return ghlFetch(
       `/calendars/${calendarId}/free-slots?startDate=${startDate}&endDate=${endDate}`
@@ -103,13 +163,6 @@ export const ghlClient = {
     return ghlFetch("/calendars/events/appointments", {
       method: "POST",
       body: JSON.stringify({ calendarId, ...data }),
-    });
-  },
-
-  async addNote(contactId: string, body: string) {
-    return ghlFetch(`/contacts/${contactId}/notes`, {
-      method: "POST",
-      body: JSON.stringify({ body }),
     });
   },
 };
