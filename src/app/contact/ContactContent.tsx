@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Clock, Database, FileSpreadsheet } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, Database, FileSpreadsheet, UserCheck } from "lucide-react";
 import ContactForm from "@/components/forms/ContactForm";
 import PageHero from "@/components/ui/PageHero";
 import { SITE_CONFIG } from "@/lib/constants";
@@ -77,6 +77,12 @@ export default function ContactContent() {
                     <FileSpreadsheet className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden />
                     <span>
                       Leads can be synced to an internal Google Sheet as well for scheduling and reporting alongside the database.
+                    </span>
+                  </li>
+                  <li className="flex gap-3">
+                    <UserCheck className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden />
+                    <span>
+                      Your details are forwarded to our CRM (GoHighLevel) as a new contact so we can follow up promptly.
                     </span>
                   </li>
                 </ul>

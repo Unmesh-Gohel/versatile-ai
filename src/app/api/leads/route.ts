@@ -40,10 +40,6 @@ export async function POST(request: NextRequest) {
 
       if (error) {
         console.error("Supabase insert failed:", error);
-        return NextResponse.json(
-          { error: "Could not save your message. Please try again later." },
-          { status: 500 }
-        );
       }
     }
 
@@ -55,19 +51,26 @@ export async function POST(request: NextRequest) {
 
     if (process.env.GHL_API_KEY) {
       try {
-        await ghlClient.createContact({
+        const serviceTags = lead.service ? ["website-lead", lead.service] : ["website-lead"];
+        const contact = await ghlClient.createContact({
           firstName: lead.name.split(" ")[0],
           lastName: lead.name.split(" ").slice(1).join(" ") || "",
           email: lead.email,
           phone: lead.phone || "",
           companyName: lead.company || "",
-          tags: ["website-lead", lead.service || "general"].filter(Boolean),
+          tags: serviceTags,
           source: "website",
-          customFields: [
-            { key: "service_interest", value: lead.service || "Not specified" },
-            { key: "message", value: lead.message },
-          ],
         });
+
+        if (contact?.contact?.id) {
+          const noteBody = [
+            lead.service ? `Service interest: ${lead.service}` : null,
+            `Message: ${lead.message}`,
+          ]
+            .filter(Boolean)
+            .join("\n\n");
+          await ghlClient.addNote(contact.contact.id, noteBody);
+        }
       } catch (err) {
         console.error("GHL sync failed:", err);
       }

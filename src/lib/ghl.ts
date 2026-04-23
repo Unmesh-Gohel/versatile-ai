@@ -105,4 +105,11 @@ export const ghlClient = {
       body: JSON.stringify({ calendarId, ...data }),
     });
   },
+
+  async addNote(contactId: string, body: string) {
+    return ghlFetch(`/contacts/${contactId}/notes`, {
+      method: "POST",
+      body: JSON.stringify({ body }),
+    });
+  },
 };
