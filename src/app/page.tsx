@@ -1,15 +1,23 @@
-import Hero from "@/components/sections/Hero";
-import Services from "@/components/sections/Services";
-import Features from "@/components/sections/Features";
+import HomeHero from "@/components/home/HomeHero";
+import ServicesCarousel from "@/components/home/ServicesCarousel";
+import LeakCalculator from "@/components/home/LeakCalculator";
+import { AuditAd, FounderAd, Offers, PromoTicker } from "@/components/home/Promos";
+import { FeaturedWork, LatestPosts } from "@/components/home/FeaturedWork";
 import CTA from "@/components/sections/CTA";
 
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <Services />
-      <Features />
+      <HomeHero />
+      <PromoTicker />
+      <ServicesCarousel />
+      <LeakCalculator />
+      <FeaturedWork />
+      <AuditAd />
+      <Offers />
+      <LatestPosts />
       <CTA />
+      <FounderAd />
     </>
   );
 }
