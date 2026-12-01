@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Zap } from "lucide-react";
 import Button from "@/components/ui/Button";
 
-/** Things the "robot workforce" did, shown as a live feed. Illustrative, not client data. */
+/** Example of the tasks a "robot workforce" handles. Illustrative only, not live or client data. */
 const FEED = [
   { t: "Lead replied to in 0:29", d: "Website form · kitchen remodel" },
   { t: "After hours call booked", d: "Sun 7:42 PM · Tue 8:30 AM slot" },
@@ -31,13 +31,10 @@ function LiveFeed() {
     <div className="relative rounded-2xl border border-border-light/60 bg-surface/70 backdrop-blur p-4 sm:p-5 shadow-2xl shadow-primary/10">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2 text-sm font-semibold">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-          </span>
-          Your robot workforce, right now
+          <span className="inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
+          What a robot workforce handles
         </div>
-        <span className="text-[11px] text-muted font-mono">no coffee breaks</span>
+        <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-800">Example</span>
       </div>
       <ul className="space-y-2.5 min-h-[17rem]">
         <AnimatePresence initial={false} mode="popLayout">
@@ -62,9 +59,9 @@ function LiveFeed() {
       </ul>
       <div className="mt-4 grid grid-cols-3 gap-2 text-center">
         {[
-          ["24/7", "on shift"],
-          ["< 1 min", "reply time"],
-          ["$0.02", "per task*"],
+          ["24/7", "can run"],
+          ["< 1 min", "reply target"],
+          ["~2¢", "AI cost per log*"],
         ].map(([v, l]) => (
           <div key={l} className="rounded-lg bg-background/60 border border-border py-2">
             <div className="text-base font-bold">{v}</div>
@@ -72,7 +69,7 @@ function LiveFeed() {
           </div>
         ))}
       </div>
-      <p className="mt-2 text-[10px] text-muted">Example feed. *Typical AI cost per task in our builds, e.g. about 2 cents per field log.</p>
+      <p className="mt-2 text-[10px] text-muted">Example tasks, not live data. *AI cost per daily log in our construction field report build.</p>
     </div>
   );
 }
@@ -110,7 +107,7 @@ export default function HomeHero() {
             transition={{ duration: 0.6, delay: 0.12 }}
             className="mt-6 text-lg sm:text-xl text-muted-light max-w-xl leading-relaxed"
           >
-            Your team is losing 5+ hours a week to copy, paste, chase and remind. We find that work and build AI systems that do it for pennies. You keep the people for the work only people can do.
+            If your team loses 5+ hours a week to copy, paste, chase and remind, we find that work and build AI systems that do it for a few cents a task. You keep the people for the work only people can do.
           </motion.p>
 
           <motion.ul
@@ -119,7 +116,7 @@ export default function HomeHero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mt-6 space-y-2 text-sm sm:text-base text-muted-light"
           >
-            {["Fixed price. You know the cost before we start.", "Built by the founder. No junior hand offs.", "Paid back in weeks, not years. We show the math first."].map((t) => (
+            {["Fixed price. You know the cost before we start.", "Built by the founder. No junior hand offs.", "You see the payback math before you pay."].map((t) => (
               <li key={t} className="flex gap-2"><CheckCircle2 className="h-5 w-5 text-primary shrink-0" />{t}</li>
             ))}
           </motion.ul>
