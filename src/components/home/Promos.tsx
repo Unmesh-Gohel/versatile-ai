@@ -48,7 +48,7 @@ export function AuditAd() {
         >
           <div className="absolute -right-10 -top-10 h-64 w-64 rounded-full bg-primary/20 blur-3xl" />
           <div className="relative">
-            <span className="inline-flex items-center gap-2 rounded-full bg-amber-400/15 text-amber-200 border border-amber-400/30 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-2 rounded-full bg-amber-400/15 text-amber-800 border border-amber-400/30 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
               <Gift className="h-3.5 w-3.5" /> Free, no strings
             </span>
             <h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight">Get a free automation audit.</h2>
@@ -57,7 +57,7 @@ export function AuditAd() {
             </p>
             <ul className="mt-5 grid sm:grid-cols-2 gap-2 text-sm text-muted-light">
               {["Your top 3 time sucks, ranked", "Hours and dollars lost each week", "Which tools you already pay for can fix it", "A fixed price quote if you want one"].map((t) => (
-                <li key={t} className="flex gap-2"><Check className="h-4 w-4 text-emerald-400 mt-0.5 shrink-0" />{t}</li>
+                <li key={t} className="flex gap-2"><Check className="h-4 w-4 text-emerald-500 mt-0.5 shrink-0" />{t}</li>
               ))}
             </ul>
           </div>

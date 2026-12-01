@@ -15,7 +15,7 @@ export function FeaturedWork() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <SectionHeading align="left" badge="Recent builds" title="Systems, not slide decks" description="Built, tested and documented. Every one comes with the cost math." />
-          <Link href="/portfolio" className="inline-flex items-center gap-2 text-primary-light font-semibold hover:text-white shrink-0">
+          <Link href="/portfolio" className="inline-flex items-center gap-2 text-primary-light font-semibold hover:text-primary-hover shrink-0">
             See all {PROJECTS.length} builds <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -51,7 +51,7 @@ export function LatestPosts() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <SectionHeading align="left" badge="From the blog" title="How the builds actually work" />
-          <Link href="/blog" className="inline-flex items-center gap-2 text-primary-light font-semibold hover:text-white shrink-0">
+          <Link href="/blog" className="inline-flex items-center gap-2 text-primary-light font-semibold hover:text-primary-hover shrink-0">
             Read all posts <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

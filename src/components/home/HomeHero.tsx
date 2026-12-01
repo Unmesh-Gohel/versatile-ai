@@ -51,7 +51,7 @@ function LiveFeed() {
               transition={{ duration: 0.4 }}
               className="flex items-start gap-3 rounded-xl border border-border bg-background/60 px-3 py-2.5"
             >
-              <CheckCircle2 className="h-4 w-4 text-emerald-400 mt-0.5 shrink-0" />
+              <CheckCircle2 className="h-4 w-4 text-emerald-500 mt-0.5 shrink-0" />
               <div className="min-w-0">
                 <div className="text-sm font-medium text-foreground">{it.t}</div>
                 <div className="text-xs text-muted truncate">{it.d}</div>

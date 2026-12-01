@@ -26,7 +26,7 @@ export default function Navbar() {
               className="h-11 w-11 object-contain"
               priority
             />
-            <span className="text-2xl font-bold tracking-tight text-white">
+            <span className="text-2xl font-bold tracking-tight text-foreground">
               {SITE_CONFIG.name}
             </span>
           </Link>

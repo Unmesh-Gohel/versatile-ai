@@ -34,7 +34,7 @@ export function MockupFrame({
   return (
     <div
       className={cn(
-        "min-w-0 max-w-full rounded-xl border border-border-light/60 bg-[#0b1220] shadow-2xl shadow-black/40 overflow-hidden text-left",
+        "min-w-0 max-w-full rounded-xl border border-border-light/60 bg-white shadow-xl shadow-slate-900/10 overflow-hidden text-left",
         className
       )}
     >
@@ -56,11 +56,11 @@ export function MockupFrame({
 const Pill = ({ c, children }: { c: string; children: React.ReactNode }) => (
   <span className={cn("inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold", c)}>{children}</span>
 );
-const green = "bg-emerald-500/15 text-emerald-300";
-const yellow = "bg-amber-500/15 text-amber-300";
-const red = "bg-rose-500/15 text-rose-300";
+const green = "bg-emerald-500/15 text-emerald-700";
+const yellow = "bg-amber-500/20 text-amber-800";
+const red = "bg-rose-500/15 text-rose-700";
 const blue = "bg-primary/15 text-primary-light";
-const violet = "bg-accent/15 text-violet-300";
+const violet = "bg-accent/15 text-violet-700";
 
 function Leads() {
   const rows = [
@@ -150,7 +150,7 @@ function DailyLog() {
           <Pill c={yellow}>Delay: inspector</Pill>
         </div>
       </div>
-      <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-2 text-rose-200">
+      <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-2 text-rose-800">
         Email sent to PM: owner asked to move kitchen wall 2 ft. Write the change order.
       </div>
     </div>
@@ -218,7 +218,7 @@ function Inbox() {
     ["Bright Dental", "Quote request for 3 sites", "Lead", green, "Draft ready"],
     ["J. Moore", "Second time asking for a refund", "Urgent", red, "Teams alert"],
     ["Vendor Co", "Invoice #4471", "Billing", blue, "Logged"],
-    ["SEO Pros", "Rank #1 on Google!!", "Spam", "bg-slate-500/20 text-slate-300", "Skipped"],
+    ["SEO Pros", "Rank #1 on Google!!", "Spam", "bg-slate-500/15 text-slate-600", "Skipped"],
   ] as const;
   return (
     <div className="space-y-1.5">
@@ -264,7 +264,7 @@ function Content() {
   return (
     <div className="space-y-2">
       <div className="rounded-lg border border-border bg-surface/80 p-2 flex items-center gap-2">
-        <span className="h-7 w-7 rounded-md bg-accent/20 grid place-items-center text-violet-300">▶</span>
+        <span className="h-7 w-7 rounded-md bg-accent/20 grid place-items-center text-violet-700">▶</span>
         <div><div className="text-foreground">weekly-talk.m4a</div><div className="text-muted text-[10px]">20:14 · transcribed</div></div>
       </div>
       {outs.map((o) => (

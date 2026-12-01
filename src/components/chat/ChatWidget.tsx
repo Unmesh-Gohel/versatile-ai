@@ -106,8 +106,8 @@ export default function ChatWidget() {
               <div className="flex items-center gap-2">
                 <Image src="/logo.png" alt="Versatile AI" width={32} height={32} className="h-8 w-8 object-contain" />
                 <div>
-                  <p className="text-sm font-semibold text-white">Versatile AI</p>
-                  <p className="text-[10px] text-green-400">Online</p>
+                  <p className="text-sm font-semibold text-foreground">Versatile AI</p>
+                  <p className="text-[10px] text-emerald-600">Online</p>
                 </div>
               </div>
               <button

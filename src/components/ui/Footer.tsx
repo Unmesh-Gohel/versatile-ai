@@ -19,7 +19,7 @@ export default function Footer() {
                 height={40}
                 className="h-9 w-9 object-contain"
               />
-              <span className="text-lg font-bold text-white">{SITE_CONFIG.name}</span>
+              <span className="text-lg font-bold text-foreground">{SITE_CONFIG.name}</span>
             </Link>
             <p className="text-sm text-muted leading-relaxed">
               {SITE_CONFIG.description}
@@ -69,7 +69,7 @@ export default function Footer() {
             <ul className="space-y-3">
               <li className="flex items-center gap-2 text-sm text-muted">
                 <Mail className="h-4 w-4 text-primary shrink-0" />
-                <a href={`mailto:${SITE_CONFIG.email}`} className="break-all hover:text-primary">{SITE_CONFIG.email}</a>
+                <a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-primary">{SITE_CONFIG.email.split("@")[0]}@<wbr />{SITE_CONFIG.email.split("@")[1]}</a>
               </li>
               <li className="flex items-center gap-2 text-sm text-muted">
                 <Phone className="h-4 w-4 text-primary" />

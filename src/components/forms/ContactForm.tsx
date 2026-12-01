@@ -115,7 +115,7 @@ export default function ContactForm() {
   if (state === "success") {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center">
-        <CheckCircle className="h-16 w-16 text-emerald-400 mb-4" />
+        <CheckCircle className="h-16 w-16 text-emerald-500 mb-4" />
         <h3 className="text-2xl font-bold mb-2">Got it. You&apos;re on the list.</h3>
         <p className="text-muted max-w-md">
           Unmesh reads every one of these himself. Expect a reply within 1 business day with a link to book your call.
@@ -235,7 +235,7 @@ export default function ContactForm() {
             </div>
 
             {state === "error" && (
-              <p className="text-sm text-rose-400">{error}. Please try again or email us directly.</p>
+              <p className="text-sm text-rose-600">{error}. Please try again or email us directly.</p>
             )}
 
             <div className="flex flex-col-reverse sm:flex-row gap-3 sm:items-center">

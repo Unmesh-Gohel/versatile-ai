@@ -69,9 +69,9 @@ export default function LeakCalculator() {
   const score = checks.filter(Boolean).length;
   const verdict =
     score === 4
-      ? { t: "Automate it first.", d: "It passes all 4 pillars. This is a $5K workflow that should pay back fast.", c: "text-emerald-300 border-emerald-500/30 bg-emerald-500/10" }
+      ? { t: "Automate it first.", d: "It passes all 4 pillars. This is a $5K workflow that should pay back fast.", c: "text-emerald-800 border-emerald-500/30 bg-emerald-500/10" }
       : score === 3
-      ? { t: "Close. Worth a look.", d: "Three out of four. A $1K quick win or a tighter scope usually fixes it.", c: "text-amber-200 border-amber-500/30 bg-amber-500/10" }
+      ? { t: "Close. Worth a look.", d: "Three out of four. A $1K quick win or a tighter scope usually fixes it.", c: "text-amber-800 border-amber-500/30 bg-amber-500/10" }
       : { t: "Keep a human on it.", d: "Not enough pain to automate yet. Fix the process first, then revisit.", c: "text-muted-light border-border bg-surface/80" };
 
   return (
@@ -140,7 +140,7 @@ export default function LeakCalculator() {
             </div>
             <Link
               href={`/contact?offer=audit&pillars=${score}&yearly=${Math.round(yearly)}`}
-              className="mt-auto pt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary-light hover:text-white"
+              className="mt-auto pt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary-light hover:text-primary-hover"
             >
               Send me my numbers and book the audit <ArrowRight className="h-4 w-4" />
             </Link>
