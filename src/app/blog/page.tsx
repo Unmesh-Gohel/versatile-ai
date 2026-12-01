@@ -3,7 +3,7 @@ import BlogContent from "./BlogContent";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Insights on AI automation, business intelligence, and the future of work from the Versatile AI team.",
+  description: "How AI automation systems actually work: lead follow up, voice agents, content engines and ops reporting. Written for owners, with the cost math.",
 };
 
 export default function BlogPage() {

@@ -1,0 +1,132 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
+import PageHero from "@/components/ui/PageHero";
+import CTA from "@/components/sections/CTA";
+import { LinkedInIcon } from "@/components/ui/icons";
+import { POSTS, getPost, readTime, sortedPosts, type Block } from "@/content/posts";
+import { SITE_CONFIG } from "@/lib/constants";
+import { formatDate } from "@/lib/utils";
+
+export function generateStaticParams() {
+  return POSTS.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) return {};
+  return {
+    title: post.title,
+    description: post.excerpt,
+    openGraph: { title: post.title, description: post.excerpt, type: "article", publishedTime: post.date },
+  };
+}
+
+function Render({ b }: { b: Block }) {
+  switch (b.type) {
+    case "h2":
+      return <h2>{b.text}</h2>;
+    case "p":
+      return <p>{b.text}</p>;
+    case "quote":
+      return (
+        <blockquote className="my-8 rounded-2xl border-l-4 border-primary bg-primary/5 px-6 py-5 text-xl font-semibold leading-snug text-foreground">
+          {b.text}
+        </blockquote>
+      );
+    case "list":
+      return (
+        <ul className="my-5 space-y-2">
+          {b.items.map((x) => (
+            <li key={x} className="flex gap-3 text-muted-light text-[1.05rem]"><span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />{x}</li>
+          ))}
+        </ul>
+      );
+    case "steps":
+      return (
+        <ol className="my-6 space-y-3">
+          {b.items.map((x, i) => (
+            <li key={x} className="flex gap-4 rounded-xl border border-border bg-surface/60 p-4 text-[1.05rem] text-muted-light">
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary/15 text-sm font-bold text-primary-light">{i + 1}</span>
+              <span className="pt-0.5">{x}</span>
+            </li>
+          ))}
+        </ol>
+      );
+  }
+}
+
+export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) notFound();
+
+  const all = sortedPosts();
+  const idx = all.findIndex((p) => p.slug === slug);
+  const next = all[(idx + 1) % all.length];
+  const related = all.filter((p) => p.category === post.category && p.slug !== slug).slice(0, 2);
+
+  return (
+    <div className="pt-24">
+      <PageHero className="py-16 lg:py-20">
+        <div className="max-w-3xl mx-auto">
+          <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-muted hover:text-foreground"><ArrowLeft className="h-4 w-4" /> All posts</Link>
+          <div className="mt-6"><span className="rounded-full bg-primary/10 border border-primary/20 px-3 py-1 text-xs font-semibold text-primary-light">{post.category}</span></div>
+          <h1 className="mt-5 text-3xl sm:text-5xl font-bold tracking-tight leading-tight">{post.title}</h1>
+          <div className="mt-5 flex items-center justify-center gap-4 text-sm text-muted">
+            <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" />{formatDate(post.date)}</span>
+            <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" />{readTime(post)}</span>
+            <span>by Unmesh Gohel</span>
+          </div>
+        </div>
+      </PageHero>
+
+      <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pb-16 prose-va">
+        <p className="!text-xl !text-foreground font-medium">{post.excerpt}</p>
+        {post.body.map((b, i) => (
+          <Render key={i} b={b} />
+        ))}
+
+        {post.keyword && (
+          <div className="mt-12 rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/10 to-accent/10 p-6 flex flex-col sm:flex-row gap-5 sm:items-center">
+            <div className="flex-1">
+              <div className="font-bold text-lg text-foreground">Want the files behind this build?</div>
+              <div className="text-muted text-sm mt-1">Comment <b className="text-foreground">{post.keyword}</b> on my LinkedIn post and I will send them. Or just ask on a call.</div>
+            </div>
+            <div className="flex gap-2 shrink-0">
+              <a href={SITE_CONFIG.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#0a66c2] px-4 py-2.5 text-sm font-semibold text-white"><LinkedInIcon className="h-4 w-4" /> LinkedIn</a>
+              <Link href={`/contact?post=${post.slug}`} className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-white">Book a call</Link>
+            </div>
+          </div>
+        )}
+
+        {post.sources && post.sources.length > 0 && (
+          <div className="mt-10 border-t border-border pt-6">
+            <div className="text-xs font-semibold uppercase tracking-wider text-muted mb-2">Sources</div>
+            <ul className="space-y-1 text-sm text-muted">
+              {post.sources.map((s) => (
+                <li key={s.label}>{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">{s.label}</a> : s.label}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </article>
+
+      <section className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pb-8">
+        <div className="grid sm:grid-cols-2 gap-4">
+          {(related.length ? related : [next]).map((p) => (
+            <Link key={p.slug} href={`/blog/${p.slug}`} className="group rounded-2xl border border-border bg-surface/60 p-5 card-hover">
+              <div className="text-xs text-muted">{related.length ? "Related" : "Next post"} · {p.category}</div>
+              <div className="mt-1 font-semibold group-hover:text-primary-light">{p.title}</div>
+              <ArrowRight className="mt-3 h-4 w-4 text-primary" />
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <CTA />
+    </div>
+  );
+}

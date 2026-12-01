@@ -1,11 +1,12 @@
 export const SITE_CONFIG = {
   name: "Versatile AI",
-  tagline: "Intelligent Automation for Modern Business",
+  tagline: "Stop Hiring People to Do Robot Work",
   description:
-    "Versatile AI builds custom AI agents, automation workflows, and intelligent systems that save you time, reduce costs, and scale your business.",
+    "Versatile AI builds AI automation systems for growing businesses. We find the work that eats 5+ hours a week and build systems that do it for pennies. Fixed price, founder built.",
   url: "https://www.versatileaisolutions.com",
   email: "unmesh.gohel@versatileaisolutions.com",
   phone: "+1 732 630-7838",
+  linkedin: "https://www.linkedin.com/in/unmesh-gohel-496044a0",
 } as const;
 
 /** Headshot served from `public/founder.png`. */
@@ -18,40 +19,11 @@ export const FOUNDER = {
 
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
   { label: "Portfolio", href: "/portfolio" },
+  { label: "Demos", href: "/demos" },
+  { label: "Blog", href: "/blog" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
-] as const;
-
-export const STATS = [
-  { value: "10+", label: "Years combined experience" },
-  { value: "50+", label: "Workflows automated" },
-  { value: "24/7", label: "AI systems that never sleep" },
-  { value: "100%", label: "Founder-led delivery" },
-] as const;
-
-export const TESTIMONIALS = [
-  {
-    name: "Alex Rivera",
-    role: "Operations Director",
-    avatar: "AR",
-    content:
-      "Versatile AI mapped our sales follow-up and cut manual work dramatically. The team was clear, fast, and focused on outcomes.",
-  },
-  {
-    name: "Jordan Lee",
-    role: "Founder, SaaS",
-    avatar: "JL",
-    content:
-      "We finally have AI that fits our stack instead of a generic chatbot. Onboarding was straightforward and the automations keep improving.",
-  },
-  {
-    name: "Sam Patel",
-    role: "VP Marketing",
-    avatar: "SP",
-    content:
-      "Lead routing and email sequences now run without us babysitting the CRM. Exactly the kind of partner you want when you are scaling lean.",
-  },
 ] as const;
 
 export const SERVICES = [
@@ -113,33 +85,3 @@ export const SERVICES = [
   },
 ] as const;
 
-
-export const BLOG_POSTS = [
-  {
-    slug: "ai-agents-business-2026",
-    title: "How AI Agents Are Revolutionizing Business in 2026",
-    excerpt:
-      "Discover how autonomous AI agents are transforming customer service, sales, and operations across industries.",
-    date: "2026-04-01",
-    readTime: "5 min read",
-    category: "AI Trends",
-  },
-  {
-    slug: "automation-roi-guide",
-    title: "The Complete Guide to Measuring Automation ROI",
-    excerpt:
-      "Learn the frameworks and metrics that matter when evaluating the return on your automation investments.",
-    date: "2026-03-22",
-    readTime: "8 min read",
-    category: "Strategy",
-  },
-  {
-    slug: "gohighlevel-ai-integration",
-    title: "Supercharging GoHighLevel with Custom AI Agents",
-    excerpt:
-      "Step-by-step guide to integrating AI-powered lead qualification and follow-up into your GHL workflows.",
-    date: "2026-03-15",
-    readTime: "6 min read",
-    category: "Tutorials",
-  },
-] as const;

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import PortfolioContent from "./PortfolioContent";
 
 export const metadata: Metadata = {
-  title: "What We Build",
+  title: "Portfolio",
   description:
-    "Explore the AI-powered solutions Versatile AI builds — from lead generation and email automation to voice agents, workflow automation, and custom integrations.",
+    "AI automation systems Versatile AI has built, by industry: real estate, construction, professional services, B2B, content, healthcare and public sector. Each with the cost math.",
 };
 
 export default function PortfolioPage() {

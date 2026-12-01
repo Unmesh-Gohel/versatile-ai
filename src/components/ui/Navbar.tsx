@@ -26,19 +26,19 @@ export default function Navbar() {
               className="h-11 w-11 object-contain"
               priority
             />
-            <span className="text-2xl font-bold tracking-tight text-white">
+            <span className="text-2xl font-bold tracking-tight text-foreground">
               {SITE_CONFIG.name}
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-2">
+          <div className="hidden lg:flex items-center gap-2">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 className={cn(
                   "px-5 py-2.5 rounded-lg text-base font-medium transition-colors",
-                  pathname === link.href
+                  (link.href === "/" ? pathname === "/" : pathname.startsWith(link.href))
                     ? "text-primary bg-primary/10"
                     : "text-muted hover:text-foreground hover:bg-surface-light"
                 )}
@@ -47,15 +47,15 @@ export default function Navbar() {
               </Link>
             ))}
             <Link
-              href="/contact"
+              href="/contact?offer=audit"
               className="ml-3 px-6 py-2.5 rounded-full bg-primary hover:bg-primary-hover text-white text-base font-semibold transition-colors"
             >
-              Get Started
+              Free Audit
             </Link>
           </div>
 
           <button
-            className="md:hidden p-2 rounded-lg hover:bg-surface-light transition-colors"
+            className="lg:hidden p-2 rounded-lg hover:bg-surface-light transition-colors"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
           >
@@ -70,7 +70,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-border bg-background/95 backdrop-blur-xl"
+            className="lg:hidden border-t border-border bg-background/95 backdrop-blur-xl"
           >
             <div className="px-4 py-4 space-y-1">
               {NAV_LINKS.map((link) => (
@@ -80,7 +80,7 @@ export default function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className={cn(
                     "block px-4 py-3 rounded-lg text-sm font-medium transition-colors",
-                    pathname === link.href
+                    (link.href === "/" ? pathname === "/" : pathname.startsWith(link.href))
                       ? "text-primary bg-primary/10"
                       : "text-muted hover:text-foreground hover:bg-surface-light"
                   )}
@@ -89,11 +89,11 @@ export default function Navbar() {
                 </Link>
               ))}
               <Link
-                href="/contact"
+                href="/contact?offer=audit"
                 onClick={() => setMobileOpen(false)}
                 className="block mt-3 px-4 py-3 rounded-full bg-primary hover:bg-primary-hover text-white text-sm font-semibold text-center transition-colors"
               >
-                Get Started
+                Free Audit
               </Link>
             </div>
           </motion.div>

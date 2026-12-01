@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { SITE_CONFIG, NAV_LINKS } from "@/lib/constants";
+import { SERVICES } from "@/content/services";
+import { LinkedInIcon } from "@/components/ui/icons";
 
 export default function Footer() {
   return (
@@ -17,7 +19,7 @@ export default function Footer() {
                 height={40}
                 className="h-9 w-9 object-contain"
               />
-              <span className="text-lg font-bold text-white">{SITE_CONFIG.name}</span>
+              <span className="text-lg font-bold text-foreground">{SITE_CONFIG.name}</span>
             </Link>
             <p className="text-sm text-muted leading-relaxed">
               {SITE_CONFIG.description}
@@ -47,18 +49,16 @@ export default function Footer() {
               Services
             </h3>
             <ul className="space-y-3">
-              {["Lead Generation", "Email Automation", "Content Generation", "Voice Agents", "AI Personal Agents", "Workflow Automation", "Custom AI Integration"].map(
-                (service) => (
-                  <li key={service}>
-                    <Link
-                      href="/services"
-                      className="text-sm text-muted hover:text-primary transition-colors"
-                    >
-                      {service}
-                    </Link>
-                  </li>
-                )
-              )}
+              {SERVICES.map((service) => (
+                <li key={service.id}>
+                  <Link
+                    href={`/contact?service=${service.id}`}
+                    className="text-sm text-muted hover:text-primary transition-colors"
+                  >
+                    {service.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -68,8 +68,8 @@ export default function Footer() {
             </h3>
             <ul className="space-y-3">
               <li className="flex items-center gap-2 text-sm text-muted">
-                <Mail className="h-4 w-4 text-primary" />
-                {SITE_CONFIG.email}
+                <Mail className="h-4 w-4 text-primary shrink-0" />
+                <a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-primary">{SITE_CONFIG.email.split("@")[0]}@<wbr />{SITE_CONFIG.email.split("@")[1]}</a>
               </li>
               <li className="flex items-center gap-2 text-sm text-muted">
                 <Phone className="h-4 w-4 text-primary" />
@@ -78,6 +78,12 @@ export default function Footer() {
               <li className="flex items-center gap-2 text-sm text-muted">
                 <MapPin className="h-4 w-4 text-primary" />
                 Woodbridge, NJ
+              </li>
+              <li>
+                <a href={SITE_CONFIG.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-muted hover:text-primary transition-colors">
+                  <LinkedInIcon className="h-4 w-4 text-primary" />
+                  Follow on LinkedIn
+                </a>
               </li>
             </ul>
           </div>

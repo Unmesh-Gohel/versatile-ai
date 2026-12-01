@@ -89,7 +89,7 @@ export default function ServicesContent() {
               "Dedicated Slack/Teams channel",
             ].map((item, i) => (
               <motion.div key={item} initial={{ opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }} viewport={scrollViewport} transition={{ ...scrollTransition, duration: 0.35, delay: i * 0.05, ease: scrollEase }} className="flex items-start gap-3 py-3 border-b border-border last:border-0">
-                <CheckCircle className="h-5 w-5 text-green-400 shrink-0 mt-0.5" />
+                <CheckCircle className="h-5 w-5 text-emerald-500 shrink-0 mt-0.5" />
                 <span className="text-muted-light">{item}</span>
               </motion.div>
             ))}
