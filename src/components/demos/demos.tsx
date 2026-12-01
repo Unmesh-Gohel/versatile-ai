@@ -91,11 +91,11 @@ const speed: DemoDef = {
     const steps: Step[] = [
       { t: "0:00", title: "New form lead", tone: "blue", detail: <>{v.name} · {v.service} · {v.when}{after && " (after hours)"}</> },
       { t: "0:04", title: `AI score ${score} / 100`, tone: hot ? "green" : "amber", detail: <>Budget mentioned: {budget ? "yes" : "no"}. Timeline: {soon ? "soon" : "not clear"}. {browsing ? "Sounds like early research." : "Sounds ready to talk."}</> },
-      { t: "0:09", title: "Text sent", tone: "violet", detail: <Quote>{`Hi ${fn}, thanks for reaching out about your ${v.service.toLowerCase()}! ${hot ? "I can get you on the calendar this week. Does Tue 10 AM or Wed 4 PM work?" : "Happy to give you a ballpark. Want me to send a quick price guide?"}`}</Quote> },
-      { t: "0:12", title: "Email sent", tone: "violet", detail: hot ? "Same message plus 3 open slots from your calendar." : "Price guide and 2 past project photos." },
+      { t: "0:09", title: "Text written (not sent)", tone: "violet", detail: <Quote>{`Hi ${fn}, thanks for reaching out about your ${v.service.toLowerCase()}! ${hot ? "I can get you on the calendar this week. Does Tue 10 AM or Wed 4 PM work?" : "Happy to give you a ballpark. Want me to send a quick price guide?"}`}</Quote> },
+      { t: "0:12", title: "Email written (not sent)", tone: "violet", detail: hot ? "Same message plus 3 open slots from your calendar." : "Price guide and 2 past project photos." },
       { t: "0:29", title: hot ? "Lead replied: \"Tue works\"" : "Lead replied: \"Sure, send it\"", tone: "green" },
       hot
-        ? { t: "0:31", title: "Call booked", tone: "green", detail: "Tue 10:00 AM added to the calendar. Lead and owner both get a reminder." }
+        ? { t: "0:31", title: "Call booked (sample)", tone: "green", detail: "Tue 10:00 AM added to the calendar. Lead and owner both get a reminder." }
         : { t: "0:31", title: "Moved to nurture", tone: "amber", detail: "Guide sent. Check in on day 3, 7 and 14. Stops the second they reply." },
       { t: "0:32", title: "Logged to CRM", tone: "slate", detail: "Contact, score, messages and next step saved." },
     ];
@@ -139,17 +139,17 @@ const voice: DemoDef = {
     ];
     if (hot) {
       steps.push(
-        { t: "1:05", title: "AI calling", tone: "violet", detail: <Quote>{`AI: Hi ${fn}, this is Ava from Versatile AI. You asked about "${v.need.toLowerCase()}" a minute ago. Got 2 minutes?`}</Quote> },
+        { t: "1:05", title: "AI call (sample)", tone: "violet", detail: <Quote>{`AI: Hi ${fn}, this is Ava from Versatile AI. You asked about "${v.need.toLowerCase()}" a minute ago. Got 2 minutes?`}</Quote> },
         { t: "1:14", title: "Lead", tone: "slate", detail: <Quote>{`${fn}: Oh wow, that was fast. Yes, go ahead.`}</Quote> },
         { t: "1:20", title: "AI qualifies", tone: "violet", detail: <Quote>{`AI: How many hours a week does that eat across the team? And who besides you signs off on a project like this?`}</Quote> },
         { t: "1:41", title: "Lead", tone: "slate", detail: <Quote>{`${fn}: Probably 10 hours a week. It's just me who decides.`}</Quote> },
         { t: "1:50", title: "AI books", tone: "violet", detail: <Quote>{`AI: Perfect. Unmesh has Thursday at 11 or Friday at 2 open. Which is better?`}</Quote> },
-        { t: "1:58", title: "Meeting booked", tone: "green", detail: "Thursday 11:00 AM. Invite sent to both sides." },
+        { t: "1:58", title: "Meeting booked (sample)", tone: "green", detail: "Thursday 11:00 AM. Invite sent to both sides." },
         { t: "2:01", title: "Call summary logged", tone: "slate", detail: `10 hrs/week lost. Sole decision maker. Pain: ${v.need}.` }
       );
     } else {
       steps.push(
-        { t: "0:05", title: "Email sent", tone: "violet", detail: <Quote>{`Hi ${fn}, here are 3 simple automations small teams start with. Reply anytime if one fits.`}</Quote> },
+        { t: "0:05", title: "Email written (not sent)", tone: "violet", detail: <Quote>{`Hi ${fn}, here are 3 simple automations small teams start with. Reply anytime if one fits.`}</Quote> },
         { t: "0:06", title: "Nurture started", tone: "amber", detail: "Day 7 and day 21 check ins. A call is triggered only if they click or reply." }
       );
     }
@@ -294,7 +294,7 @@ const field: DemoDef = {
       { t: "5:03 PM", title: "Daily log written", tone: "green", detail: `Crew: ${crew ? `${crew[1]} ${crew[2]}` : "not said"}. Hours: ${hrs ? hrs[1] : "not said"}. Raw note kept word for word.` },
     ];
     flags.forEach((f) => steps.push({ t: "5:03 PM", title: `Flag: ${f.label}`, tone: f.tone, detail: f.why }));
-    if (flags.length) steps.push({ t: "5:03 PM", title: "PM emailed", tone: "violet", detail: `${flags.length} alert${flags.length > 1 ? "s" : ""} sent to the project manager right away.` });
+    if (flags.length) steps.push({ t: "5:03 PM", title: "PM email written (not sent)", tone: "violet", detail: `${flags.length} alert${flags.length > 1 ? "s" : ""} sent to the project manager right away.` });
     else steps.push({ t: "5:03 PM", title: "No alerts", tone: "green", detail: "Nothing for the PM to chase. Log saved quietly." });
     steps.push({ t: "5:03 PM", title: "Saved to the job sheet", tone: "slate", detail: "Row added. Friday report will pull from it." });
     return {
@@ -331,14 +331,14 @@ const crm: DemoDef = {
     const quote = v.budget === "$500 to $1,500" ? 1180 : v.budget === "$1,500 to $5,000" ? 3400 : 7200;
     return {
       steps: [
-        { t: "Mon 9:00", title: "Job posted", tone: "blue", detail: `${v.job} · ${v.zip} · ${v.budget}` },
+        { t: "Mon 9:00", title: "Job post (sample)", tone: "blue", detail: `${v.job} · ${v.zip} · ${v.budget}` },
         { t: "Mon 9:00", title: "Near me search", tone: "violet", detail: `${pros.length} pros within 10 miles. Closest ${pick.mi} mi.` },
         { t: "Mon 9:01", title: "AI assistant suggests", tone: "violet", detail: `${pick.n}: closest, ${pick.rating} stars, does ${v.job.toLowerCase()}. Uses safe tools only, can't move money.` },
         { t: "Mon 11:40", title: "Quote received", tone: "green", detail: `$${quote.toLocaleString()} · start Thursday` },
         { t: "Mon 12:05", title: "Homeowner accepts", tone: "green" },
         { t: "Mon 12:05", title: "Deposit held", tone: "amber", detail: "Stripe holds the money until the job is marked done." },
-        { t: "Thu 7:30", title: "Text sent", tone: "violet", detail: <Quote>{`${pick.n} is on the way. Arriving 8:00 to 8:30 AM.`}</Quote> },
-        { t: "Fri 4:10", title: "Job done, payout sent", tone: "green", detail: "Photos uploaded. Contractor paid. Review request sent." },
+        { t: "Thu 7:30", title: "Text written (not sent)", tone: "violet", detail: <Quote>{`${pick.n} is on the way. Arriving 8:00 to 8:30 AM.`}</Quote> },
+        { t: "Fri 4:10", title: "Job done, payout (sample)", tone: "green", detail: "Photos uploaded. Contractor paid. Review request sent." },
       ],
       result: <Box title="Result">Homeowner found a pro in one click. The contractor got paid without chasing a check. Every message lives on the job card.</Box>,
     };
@@ -376,7 +376,7 @@ const status: DemoDef = {
         { t: "6:58 AM", title: "Code does the math", tone: "slate", detail: "Days late, blocked, stale, no owner. The AI never guesses numbers." },
         ...items.map((i) => ({ t: "6:59 AM", title: `${i.c === "green" ? "Green" : i.c === "amber" ? "Yellow" : "Red"}: ${i.name}`, tone: i.c, detail: i.s })),
         { t: "6:59 AM", title: "AI writes the words", tone: "violet", detail: "Plain summary plus one thing to push on per project." },
-        { t: "7:00 AM", title: "Sent", tone: "green", detail: "Email to the owner, post in Teams, copy saved to Docs." },
+        { t: "7:00 AM", title: "Ready to send", tone: "green", detail: "In real life: email to the owner, post in Teams, copy saved to Docs. Here it stays on screen." },
       ] as Step[],
       result: (
         <Box title="Monday status · to: owner">
@@ -431,7 +431,7 @@ const quiz: DemoDef = {
         { t: "0:01", title: "Override rules checked", tone: "slate", detail: override || "No overrides needed." },
         { t: "0:02", title: `Routed: ${path}`, tone: "violet" },
         { t: "0:02", title: "Tagged in CRM", tone: "slate", detail: `quiz-${pts >= 30 ? "high" : pts >= 18 ? "mid" : "low"}, source: LinkedIn post link` },
-        { t: "0:03", title: "Email track started", tone: "green", detail: "Result email now. Matching case study on day 2. Call invite on day 4." },
+        { t: "0:03", title: "Email track picked", tone: "green", detail: "Result email now. Matching case study on day 2. Call invite on day 4." },
       ],
       result: (
         <Box title="What the owner sees">

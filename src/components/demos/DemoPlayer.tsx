@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Play, RotateCcw, Sparkles } from "lucide-react";
+import { CheckCircle2, Loader2, Play, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type Tone = "blue" | "green" | "amber" | "red" | "violet" | "slate";
@@ -179,6 +179,10 @@ export default function DemoPlayer({ demo, compact = false }: { demo: DemoDef; c
             </span>
           )}
         </div>
+        <div className="flex items-start gap-2 border-b border-border bg-emerald-50 px-4 py-2 text-[11px] font-medium text-emerald-800">
+          <ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0" />
+          <span>Preview only. Nothing leaves this page. No emails, texts or calls go out.</span>
+        </div>
         <div ref={logRef} data-lenis-prevent className="flex-1 max-h-[30rem] overflow-y-auto p-4 space-y-2.5">
           {!script && (
             <div className="grid h-full min-h-[16rem] place-items-center text-center">
@@ -223,9 +227,73 @@ export default function DemoPlayer({ demo, compact = false }: { demo: DemoDef; c
               {script!.result}
             </motion.div>
           )}
+          {done && <DemoLeadForm demo={demo} values={values} />}
         </div>
-        <div className="border-t border-border px-4 py-2 text-[10px] text-muted">Simulated run with sample data. The real system runs the same steps on your tools.</div>
+        <div className="border-t border-border px-4 py-2 text-[10px] text-muted">Simulated run with sample data. The real system runs these same steps on your tools.</div>
       </div>
     </div>
+  );
+}
+
+/** Optional: visitor asks for this system. Goes to /api/leads (CRM). Nothing else is sent. */
+function DemoLeadForm({ demo, values }: { demo: DemoDef; values: Values }) {
+  const [form, setForm] = useState({ name: "", email: "", company: "", hp: "" });
+  const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [error, setError] = useState("");
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    setState("sending");
+    setError("");
+    const inputs = demo.fields.map((f) => `${f.label}: ${values[f.key] ?? ""}`).join("\n");
+    try {
+      const res = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...form,
+          service: demo.id,
+          source: `demo:${demo.id}`,
+          message: `Tried the "${demo.title}" demo and wants it built.\n\nDemo inputs:\n${inputs}`.slice(0, 4500),
+        }),
+      });
+      if (!res.ok) {
+        const j = await res.json().catch(() => ({}));
+        throw new Error(j.error || "Something went wrong.");
+      }
+      setState("done");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong.");
+      setState("error");
+    }
+  };
+
+  if (state === "done") {
+    return (
+      <div className="flex items-start gap-2 rounded-xl border border-emerald-500/30 bg-emerald-50 p-4 text-sm text-emerald-800">
+        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+        <span>Got it. We will reach out within 1 business day about building this for you.</span>
+      </div>
+    );
+  }
+
+  const input = "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:border-primary/50";
+  return (
+    <form onSubmit={submit} className="rounded-xl border border-border bg-background/60 p-4">
+      <p className="text-sm font-semibold">Want this running on your tools?</p>
+      <p className="mt-0.5 text-xs text-muted">Leave your details and we will reach out. That is the only thing this sends.</p>
+      <div className="mt-3 grid gap-2 sm:grid-cols-3">
+        <input required placeholder="Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={input} aria-label="Name" />
+        <input required type="email" placeholder="Work email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={input} aria-label="Work email" />
+        <input placeholder="Company (optional)" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className={input} aria-label="Company" />
+        <input tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.hp} onChange={(e) => setForm({ ...form, hp: e.target.value })} className="hidden" />
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <button type="submit" disabled={state === "sending"} className="inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-60">
+          {state === "sending" && <Loader2 className="h-4 w-4 animate-spin" />} Build this for me
+        </button>
+        {state === "error" && <span className="text-xs text-rose-700">{error}</span>}
+      </div>
+    </form>
   );
 }

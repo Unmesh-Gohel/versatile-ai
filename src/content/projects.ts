@@ -79,7 +79,6 @@ export const PROJECTS: Project[] = [
       { label: "Runs", value: "In the browser" },
     ],
     mockup: "scorer",
-    link: { label: "View on GitHub", href: "https://github.com/Unmesh-Gohel/real-estate-leads-validator" },
   },
   {
     slug: "construction-field-reports",
@@ -127,7 +126,6 @@ export const PROJECTS: Project[] = [
       { label: "Payments", value: "Stripe Connect" },
     ],
     mockup: "crm",
-    link: { label: "View on GitHub", href: "https://github.com/Unmesh-Gohel/Contractor-CRM" },
   },
   {
     slug: "pm-status-engine",
@@ -246,7 +244,6 @@ export const PROJECTS: Project[] = [
       { label: "Output", value: "CSV" },
     ],
     mockup: "leads",
-    link: { label: "View on GitHub", href: "https://github.com/Unmesh-Gohel/business_leads_scraper" },
   },
   {
     slug: "content-engine",
@@ -316,7 +313,6 @@ export const PROJECTS: Project[] = [
       { label: "Coding", value: "ICD-10, CPT, HCPCS" },
     ],
     mockup: "agents",
-    link: { label: "View on GitHub", href: "https://github.com/Unmesh-Gohel/ai-medical-billing-app" },
   },
   {
     slug: "precinct-gap-finder",
@@ -339,6 +335,5 @@ export const PROJECTS: Project[] = [
       { label: "Output", value: "Dashboard + briefs" },
     ],
     mockup: "dashboard",
-    link: { label: "View on GitHub", href: "https://github.com/Unmesh-Gohel/nyc-precinct-gap-finder" },
   },
 ];

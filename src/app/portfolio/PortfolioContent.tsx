@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronDown, ExternalLink, Search, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Search, X } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import Mockup from "@/components/mockups/Mockup";
 import CTA from "@/components/sections/CTA";
@@ -78,11 +78,6 @@ function ProjectCard({ p, open, onToggle }: { p: Project; open: boolean; onToggl
                     <Link href={`/contact?project=${p.slug}`} className="inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-hover px-5 py-2.5 text-sm font-semibold text-white">
                       Build this for me <ArrowRight className="h-4 w-4" />
                     </Link>
-                    {p.link && (
-                      <a href={p.link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-muted-light hover:text-foreground">
-                        {p.link.label} <ExternalLink className="h-4 w-4" />
-                      </a>
-                    )}
                   </div>
                 </div>
               </motion.div>
