@@ -20,6 +20,7 @@ export const FOUNDER = {
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Portfolio", href: "/portfolio" },
+  { label: "Demos", href: "/demos" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },

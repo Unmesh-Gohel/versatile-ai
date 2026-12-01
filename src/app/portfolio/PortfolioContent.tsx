@@ -7,6 +7,7 @@ import { ArrowRight, ChevronDown, ExternalLink, Search, X } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import Mockup from "@/components/mockups/Mockup";
 import CTA from "@/components/sections/CTA";
+import DemoButton from "@/components/demos/DemoButton";
 import { INDUSTRIES, PROJECTS, type Industry, type Project } from "@/content/projects";
 import { pageHeroTransition } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -88,10 +89,13 @@ function ProjectCard({ p, open, onToggle }: { p: Project; open: boolean; onToggl
             )}
           </AnimatePresence>
 
-          <button onClick={onToggle} aria-expanded={open} className="mt-5 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-primary-light hover:text-primary-hover">
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <DemoButton demoId={p.slug} label="Try the demo" className="px-4 py-2" />
+          <button onClick={onToggle} aria-expanded={open} className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-primary-light hover:text-primary-hover">
             {open ? "Show less" : "How it works"}
             <ChevronDown className={cn("h-4 w-4 transition-transform", open && "rotate-180")} />
           </button>
+          </div>
         </div>
       </div>
     </motion.article>

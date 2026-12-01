@@ -6,6 +6,8 @@ import { ArrowRight, Check, ChevronLeft, ChevronRight, Pause, Play } from "lucid
 import Link from "next/link";
 import Mockup from "@/components/mockups/Mockup";
 import SectionHeading from "@/components/ui/SectionHeading";
+import DemoButton from "@/components/demos/DemoButton";
+import { SERVICE_DEMO } from "@/components/demos/demos";
 import { SERVICES } from "@/content/services";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +19,7 @@ export default function ServicesCarousel() {
   const [dir, setDir] = useState(1);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const [demoOpen, setDemoOpen] = useState(false);
   const touchX = useRef<number | null>(null);
   const n = SERVICES.length;
 
@@ -29,10 +32,10 @@ export default function ServicesCarousel() {
   );
 
   useEffect(() => {
-    if (paused || hovered || reduce) return;
+    if (paused || hovered || reduce || demoOpen) return;
     const id = setTimeout(() => go(i + 1, 1), INTERVAL);
     return () => clearTimeout(id);
-  }, [i, paused, hovered, reduce, go]);
+  }, [i, paused, hovered, reduce, demoOpen, go]);
 
   const s = SERVICES[i];
 
@@ -67,7 +70,7 @@ export default function ServicesCarousel() {
           className="relative mt-8 rounded-3xl border border-border bg-surface/50 p-5 sm:p-8 lg:p-10 overflow-hidden"
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
-          onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+          onTouchStart={(e) => (touchX.current = demoOpen ? null : e.touches[0].clientX)}
           onTouchEnd={(e) => {
             if (touchX.current === null) return;
             const dx = e.changedTouches[0].clientX - touchX.current;
@@ -75,6 +78,7 @@ export default function ServicesCarousel() {
             touchX.current = null;
           }}
           onKeyDown={(e) => {
+            if (demoOpen) return;
             if (e.key === "ArrowRight") go(i + 1, 1);
             if (e.key === "ArrowLeft") go(i - 1, -1);
           }}
@@ -111,9 +115,7 @@ export default function ServicesCarousel() {
                   <Link href={`/contact?service=${s.id}`} className="inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-hover px-5 py-2.5 text-sm font-semibold text-white transition-colors">
                     I want this <ArrowRight className="h-4 w-4" />
                   </Link>
-                  <Link href="/portfolio" className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-muted-light hover:text-foreground hover:border-border-light transition-colors">
-                    See real builds
-                  </Link>
+                  <DemoButton demoId={SERVICE_DEMO[s.id]} onOpenChange={setDemoOpen} />
                 </div>
               </div>
               <div className="relative">
