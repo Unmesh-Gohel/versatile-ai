@@ -97,7 +97,7 @@ export function Offers() {
                 )}
               >
                 {featured && (
-                  <span className="absolute -top-3 left-7 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white">Most picked</span>
+                  <span className="absolute -top-3 left-7 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white">Recommended</span>
                 )}
                 <div className="text-sm font-semibold text-primary-light">{o.name}</div>
                 <div className="mt-2 flex items-baseline gap-2"><span className="text-5xl font-bold">{o.tier}</span><span className="text-muted text-sm">one time</span></div>
@@ -138,7 +138,7 @@ export function FounderAd() {
             <div className="text-sm text-primary-light font-semibold">You work with the person who builds it</div>
             <h3 className="mt-1 text-2xl font-bold">{FOUNDER.name}, founder</h3>
             <p className="mt-2 text-muted max-w-2xl">
-              I post the systems I build every week on LinkedIn. The prompts, the n8n flows, the cost math. Comment the keyword and I send you the files. No fluff.
+              I post the systems I build on LinkedIn. The prompts, the n8n flows, the cost math. No fluff.
             </p>
           </div>
           <a

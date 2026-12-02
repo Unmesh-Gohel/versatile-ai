@@ -38,12 +38,12 @@ export const POSTS: Post[] = [
     slug: "follow-up-machine",
     title: "Sales dies at follow up number two",
     excerpt:
-      "80% of sales need 5 or more touches. 44% of people quit after one. Here is the 12 touch machine that never forgets.",
+      "Most deals need more than one follow up. Most people stop after one or two. Here is the 12 touch machine that never forgets.",
     date: "2026-08-31",
     category: "Sales",
     keyword: "FOLLOW",
     body: [
-      { type: "p", text: "80% of sales need 5 or more touches. 44% of people quit after one." },
+      { type: "p", text: "Most deals take more than one touch. Most people stop after one or two." },
       { type: "p", text: "Nobody quits on purpose. They get busy. The lead goes cold in a CRM tab nobody opens." },
       { type: "p", text: "So I stopped trusting memory. I built the follow up as a machine." },
       { type: "h2", text: "How the build works" },
@@ -63,7 +63,6 @@ export const POSTS: Post[] = [
       { type: "p", text: "Bad sequences keep texting people who already replied. One check kills the sequence the second someone answers." },
       { type: "quote", text: "Most sales problems are not skill problems. They are memory problems. Machines remember better than you do." },
     ],
-    sources: [{ label: "80% of sales need 5+ follow ups, 44% quit after one: widely cited follow up research" }],
   },
   {
     slug: "qualify-before-the-call",
@@ -99,7 +98,7 @@ export const POSTS: Post[] = [
     slug: "post-call-admin-killer",
     title: "Your 30 minute sales call costs you 75 minutes",
     excerpt:
-      "Sales people spend 71% of the week not selling. I automated the whole tail end of a call: notes, CRM, recap, proposal.",
+      "Sales people spend most of the week on work that is not selling. I automated the whole tail end of a call: notes, CRM, recap, proposal.",
     date: "2026-09-04",
     category: "Sales",
     keyword: "CLOSER",
@@ -122,18 +121,17 @@ export const POSTS: Post[] = [
       { type: "h2", text: "The math" },
       { type: "p", text: "20 calls a month at 45 minutes of admin is 15 hours. Take 13 of those hours back and you run more calls. More calls with the same effort is how one person beats a team." },
     ],
-    sources: [{ label: "Reps spend about 29% of time selling, 71% on other work: 2026 sales productivity reporting" }],
   },
   {
     slug: "after-hours-phone-agent",
-    title: "62% of calls to small businesses go unanswered",
+    title: "In one study, 62% of calls to small businesses went unanswered",
     excerpt:
       "Not the bad businesses. The average ones. Here is the after hours phone agent that answers, qualifies and books.",
     date: "2026-09-08",
     category: "Voice Agents",
     keyword: "PHONE",
     body: [
-      { type: "p", text: "A customer calls at 7pm. The phone rings four times and drops to voicemail. Only 6% of callers leave a message. The rest dial the next name." },
+      { type: "p", text: "A customer calls at 7pm. The phone rings four times and drops to voicemail. In a 2025 CallRail survey, 58% of callers said they hang up without leaving a voicemail, and 82% said they call a competitor." },
       { type: "p", text: "You paid for the ad. You paid for the website. Then the phone lost the sale for free." },
       { type: "h2", text: "How the build works" },
       {
@@ -153,21 +151,21 @@ export const POSTS: Post[] = [
       { type: "quote", text: "Your phone is the front door of your business. Right now yours is locked half the day." },
     ],
     sources: [
-      { label: "62% unanswered: 411 Locals study, via OnCrew", url: "https://oncrew.ai/resources/missed-call-statistics" },
-      { label: "6% leave a voicemail: YouGov survey, via Quo", url: "https://quo.com/blog/small-business-callback-statistics" },
+      { label: "62% unanswered: 411 Locals study of 85 small businesses (2016), via OnCrew", url: "https://oncrew.ai/resources/missed-call-statistics" },
+      { label: "58% leave no voicemail, 82% call a competitor: CallRail survey of 1,000 US consumers (2025), via OnCrew", url: "https://oncrew.ai/resources/missed-call-statistics" },
     ],
   },
   {
     slug: "business-hours-are-the-leak",
     title: "Closed at 5pm is a choice. Your customers never agreed to it.",
     excerpt:
-      "41% of online bookings happen after hours. Before you buy more ads, run this 5 line after hours audit.",
+      "A lot of your demand shows up after 5pm. Before you buy more ads, run this 5 line after hours audit.",
     date: "2026-09-09",
     category: "Voice Agents",
     keyword: "NIGHT",
     body: [
       { type: "p", text: "Most owners fix slow months with more ads. More calls come in. More calls hit voicemail. They bought more chances to miss." },
-      { type: "p", text: "82% of callers who reach nobody call a competitor next. 69% of missed business calls never get a callback within 48 hours. So the leak sits at the phone, not the ad account." },
+      { type: "p", text: "82% of callers say they will call a competitor if nobody answers. 69% of missed business calls never get a callback within 48 hours. So the leak sits at the phone, not the ad account." },
       { type: "h2", text: "The after hours audit I run before any build" },
       {
         type: "steps",
@@ -183,9 +181,8 @@ export const POSTS: Post[] = [
       { type: "quote", text: "More leads into a leaky phone is a faster way to lose money." },
     ],
     sources: [
-      { label: "82% call a competitor: CallRail survey, via OnCrew and Quo" },
+      { label: "82% call a competitor: CallRail survey of 1,000 US consumers (2025), via OnCrew", url: "https://oncrew.ai/resources/missed-call-statistics" },
       { label: "69% no callback in 48 hrs: Quo analysis of 16.7M calls", url: "https://quo.com/blog/small-business-callback-statistics" },
-      { label: "41% of online bookings after hours: Jobber data via CallRail" },
     ],
   },
   {
@@ -197,7 +194,7 @@ export const POSTS: Post[] = [
     category: "Voice Agents",
     keyword: "ANSWER",
     body: [
-      { type: "p", text: "Your phone rang more times than you know last week. The average small business misses 62% of its calls. Think yours is better? Prove it with the report." },
+      { type: "p", text: "Your phone rang more times than you know last week. One study of small businesses found 62% of calls went unanswered. Think yours is better? Prove it with the report." },
       { type: "h2", text: "The 5 steps" },
       {
         type: "steps",
@@ -213,6 +210,7 @@ export const POSTS: Post[] = [
       { type: "p", text: "Do step 2 before step 3. Text back takes 30 minutes and saves leads today. Most people wait on the fancy agent while calls ring out all week." },
       { type: "p", text: "This week: pull the missed call report today. The number will bug you enough to finish the rest." },
     ],
+    sources: [{ label: "62% unanswered: 411 Locals study of 85 small businesses (2016), via OnCrew", url: "https://oncrew.ai/resources/missed-call-statistics" }],
   },
   {
     slug: "one-recording-content-week",
@@ -311,7 +309,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "tracker-out-of-date",
-    title: "Your project tracker isn't lying. It's just 11 days out of date.",
+    title: "Your project tracker isn't lying. It's just out of date.",
     excerpt:
       "A Monday 7am status email with Red, Yellow, Green for every project. Code does the math. Claude does the words.",
     date: "2026-10-13",

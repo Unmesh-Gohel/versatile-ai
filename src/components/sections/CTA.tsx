@@ -19,12 +19,12 @@ export default function CTA() {
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.12),transparent_50%)]" />
           <div className="relative">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
-              Your competitors are already{" "}
-              <span className="gradient-text">automating.</span>
+              Find your biggest{" "}
+              <span className="gradient-text">time leak.</span>
             </h2>
             <p className="mt-4 text-lg text-muted max-w-xl mx-auto">
-              Every week you wait, your team spends another 5+ hours on work a
-              machine does for pennies. Let&apos;s find it and fix it.
+              If a task eats 5+ hours of your team&apos;s week, a machine can
+              probably do most of it. Let&apos;s find it and price the fix.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button href="/contact?offer=audit" size="lg">

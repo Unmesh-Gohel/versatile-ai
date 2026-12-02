@@ -28,7 +28,7 @@ export default function AboutContent() {
               <span className="gradient-text">Like Yours</span>
             </h1>
             <p className="mt-6 text-lg text-muted max-w-2xl mx-auto leading-relaxed">
-              And built to deliver results from day one.
+              And built to save real hours, not to impress.
             </p>
         </motion.div>
       </PageHero>

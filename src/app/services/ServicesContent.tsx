@@ -16,8 +16,8 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 const processSteps = [
   { step: "01", title: "Discovery Call", description: "We learn about your business, workflows, pain points, and goals to identify the highest-impact automation opportunities." },
   { step: "02", title: "Strategy & Design", description: "We map out a custom AI solution tailored to your needs — including architecture, integrations, and success metrics." },
-  { step: "03", title: "Build & Test", description: "Our team builds your solution with rigorous testing at every step. You see progress weekly with demos and feedback loops." },
-  { step: "04", title: "Launch & Optimize", description: "We deploy, monitor, and continuously optimize your system for peak performance. Your success is our ongoing commitment." },
+  { step: "03", title: "Build & Test", description: "I build it myself and test it on your real data. You see progress every week." },
+  { step: "04", title: "Launch & Optimize", description: "We launch it in your accounts, watch the first weeks closely, and tune it during the support window." },
 ];
 
 export default function ServicesContent() {
@@ -61,7 +61,7 @@ export default function ServicesContent() {
 
       <section className="py-24 lg:py-32 bg-surface/30">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading badge="Our Process" title="How We Work" description="A proven four-step process that takes you from idea to deployed AI solution in weeks, not months." />
+          <SectionHeading badge="Our Process" title="How We Work" description="Four steps from idea to a working system. Most builds take 1 to 8 weeks depending on size." />
           <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {processSteps.map((step, i) => (
               <motion.div key={step.step} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={scrollViewport} transition={{ ...scrollTransition, delay: i * 0.1, ease: scrollEase }} className="relative rounded-2xl border border-border bg-surface/60 p-6">
@@ -82,11 +82,9 @@ export default function ServicesContent() {
               "Custom solution design & architecture",
               "Full development and testing",
               "Integration with your existing tools (CRM, email, calendar)",
-              "GoHighLevel workflow integration",
               "Documentation and team training",
-              "30 days of post-launch support",
-              "Performance monitoring and optimization",
-              "Dedicated Slack/Teams channel",
+              "Post-launch support (30 days on $5K, 60 days on $10K)",
+              "You own it: runs in your accounts, with the docs and prompts",
             ].map((item, i) => (
               <motion.div key={item} initial={{ opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }} viewport={scrollViewport} transition={{ ...scrollTransition, duration: 0.35, delay: i * 0.05, ease: scrollEase }} className="flex items-start gap-3 py-3 border-b border-border last:border-0">
                 <CheckCircle className="h-5 w-5 text-emerald-500 shrink-0 mt-0.5" />

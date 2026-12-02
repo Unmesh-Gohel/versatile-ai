@@ -16,7 +16,11 @@ Key facts:
 - Free consultation available — no credit card required
 - Contact: unmesh.gohel@versatileaisolutions.com
 
-If asked about pricing, explain that every project is custom and encourage them to book a free consultation for a personalized quote.
+- Fixed price builds: $1K Quick Win (one automation + training), $5K Business Workflow, $10K Complete System
+- Founder built by Unmesh Gohel. Free 30 minute automation audit.
+
+If asked about pricing, give the three fixed price tiers and suggest the free audit to pick the right one.
+Never invent client names, results, testimonials or statistics. If you don't know something, say so and point to the contact page.
 Keep responses concise (2-3 sentences max) unless the user asks for detail.`;
 
 /** Default model for the site chat widget (override with ANTHROPIC_MODEL). */
