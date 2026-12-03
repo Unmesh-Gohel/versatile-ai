@@ -21,8 +21,8 @@ export default function CTA() {
           className="relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-surface to-accent/10 p-8 sm:p-12 md:p-16 glow"
         >
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.12),transparent_50%)]" />
-          <div className="relative grid md:grid-cols-[1.4fr_1fr] gap-10 items-center">
-            <div>
+          <div className="relative grid lg:grid-cols-[1.4fr_1fr] gap-10 items-center">
+            <div className="min-w-0">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
                 Find your biggest <span className="gradient-text">time leak.</span>
               </h2>
@@ -44,10 +44,10 @@ export default function CTA() {
                 </Button>
               </div>
             </div>
-            <div className="rounded-2xl border border-border bg-background/70 p-6 text-center">
-              <Image src={FOUNDER.imageSrc} alt={FOUNDER.imageAlt} width={112} height={112} className="mx-auto h-24 w-24 rounded-2xl object-cover border border-border" />
+            <div className="min-w-0 w-full max-w-sm mx-auto rounded-2xl border border-border bg-background/70 p-6 text-center">
+              <Image src={FOUNDER.imageSrc} alt={FOUNDER.imageAlt} width={256} height={384} sizes="160px" className="mx-auto h-60 w-40 rounded-2xl object-cover object-top border border-border" />
               <div className="mt-4 font-bold text-lg">{FOUNDER.name}, founder</div>
-              <p className="mt-1 text-sm text-muted">You talk to the person who builds it. No hand offs.</p>
+              <p className="mt-1 text-sm text-muted break-words">You talk to the person who builds it. No hand offs.</p>
               <a
                 href={SITE_CONFIG.linkedin}
                 target="_blank"
