@@ -18,7 +18,7 @@ const contactInfo = [
 ];
 
 const NEXT = [
-  { t: "You fill this out", d: "2 minutes. Tell us the one task that eats your week." },
+  { t: "You fill this out", d: "30 seconds. Your name, your email, and three quick taps on what is eating your week." },
   { t: "We prep before the call", d: "We look at your site and tools so the call isn't wasted on basics." },
   { t: "30 minute audit call", d: "We find the leak, do the hours math, and show you how we'd fix it." },
   { t: "Your quote", d: "If it's worth building, you get a scope and a price. If not, we say so." },
@@ -67,7 +67,7 @@ export default function ContactContent() {
             Tell us what eats <span className="gradient-text">your week.</span>
           </h1>
           <p className="mt-6 text-lg text-muted max-w-2xl mx-auto leading-relaxed">
-            Two quick steps. You get a free 30 minute audit and a straight answer on whether automation is worth it for you.
+            Takes 30 seconds. You get a free 30 minute audit and a straight answer on whether automation is worth it for you.
           </p>
         </motion.div>
       </PageHero>

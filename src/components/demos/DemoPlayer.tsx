@@ -237,7 +237,7 @@ export default function DemoPlayer({ demo, compact = false }: { demo: DemoDef; c
 
 /** Optional: visitor asks for this system. Goes to /api/leads (CRM). Nothing else is sent. */
 function DemoLeadForm({ demo, values }: { demo: DemoDef; values: Values }) {
-  const [form, setForm] = useState({ name: "", email: "", company: "", hp: "" });
+  const [form, setForm] = useState({ name: "", email: "", hp: "" });
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [error, setError] = useState("");
 
@@ -282,10 +282,9 @@ function DemoLeadForm({ demo, values }: { demo: DemoDef; values: Values }) {
     <form onSubmit={submit} className="rounded-xl border border-border bg-background/60 p-4">
       <p className="text-sm font-semibold">Want this running on your tools?</p>
       <p className="mt-0.5 text-xs text-muted">Leave your details and we will reach out. That is the only thing this sends.</p>
-      <div className="mt-3 grid gap-2 sm:grid-cols-3">
+      <div className="mt-3 grid gap-2 sm:grid-cols-2">
         <input required placeholder="Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={input} aria-label="Name" />
         <input required type="email" placeholder="Work email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={input} aria-label="Work email" />
-        <input placeholder="Company (optional)" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className={input} aria-label="Company" />
         <input tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.hp} onChange={(e) => setForm({ ...form, hp: e.target.value })} className="hidden" />
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-3">

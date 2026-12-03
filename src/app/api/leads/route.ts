@@ -11,11 +11,12 @@ const leadSchema = z.object({
   company: opt,
   phone: opt,
   service: opt,
-  message: z.string().trim().min(1, "Message is required").max(5000),
+  message: z.string().trim().max(5000).optional().default(""),
   // Extra qualifying fields from the 2-step form (all optional)
   website: opt,
   teamSize: opt,
   hours: opt,
+  bottleneck: opt,
   budget: opt,
   source: opt,
   offer: opt,
@@ -34,7 +35,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { hp, website, teamSize, hours, budget, source, offer, ...base } = parsed.data;
+    const { hp, website, teamSize, hours, bottleneck, budget, source, offer, ...base } = parsed.data;
 
     // Bots fill hidden fields. Pretend success, save nothing.
     if (hp) {
@@ -42,11 +43,12 @@ export async function POST(request: NextRequest) {
     }
 
     const details = [
-      ["Website", website],
+      ["Stuck most on", bottleneck],
+    ["Website", website],
       ["Team size", teamSize],
       ["Hours lost / week", hours],
       ["Budget", budget],
-      ["Found us via", source],
+      ["Source", source],
       ["Offer", offer],
     ]
       .filter(([, v]) => v)
@@ -54,7 +56,8 @@ export async function POST(request: NextRequest) {
       .join("\n");
 
     // Existing stores (Supabase, Sheets, GHL) keep their columns; extra answers ride along in the message.
-    const lead = { ...base, message: details ? `${base.message}\n\n---\n${details}` : base.message };
+    const note = base.message || "(No message left)";
+    const lead = { ...base, message: details ? `${note}\n\n---\n${details}` : note };
 
     const supabase = getSupabaseAdmin();
     if (supabase) {
@@ -96,6 +99,9 @@ export async function POST(request: NextRequest) {
             "website-lead",
             source ? tag(source) : "",
             lead.service ? tag(lead.service) : "",
+            bottleneck ? tag(`need:${bottleneck}`) : "",
+            hours ? tag(`hours:${hours}`) : "",
+            teamSize ? tag(`team:${teamSize}`) : "",
             budget ? tag(`size:${budget}`) : "",
             offer ? tag(`offer:${offer}`) : "",
           ].filter(Boolean),
