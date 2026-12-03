@@ -9,7 +9,33 @@ import { cn } from "@/lib/utils";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
-const empty = { name: "", email: "", message: "", hp: "" };
+const empty = { name: "", email: "", bottleneck: "", hours: "", teamSize: "", message: "", hp: "" };
+
+const QUESTIONS = [
+  {
+    key: "bottleneck",
+    label: "Where are you stuck the most?",
+    options: ["Getting leads", "Following up and closing", "Delivering the work", "Content and paperwork", "Not sure"],
+  },
+  { key: "hours", label: "Hours a week your team loses to it", options: ["Under 5", "5 to 10", "10 to 20", "20+"] },
+  { key: "teamSize", label: "How big is your team?", options: ["Just me", "2 to 5", "6 to 20", "21 to 50", "50+"] },
+] as const;
+
+function Chip({ on, children, onClick }: { on: boolean; children: React.ReactNode; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={on}
+      className={cn(
+        "rounded-full border px-3.5 py-2 text-sm transition-colors",
+        on ? "border-primary bg-primary/15 text-foreground" : "border-border text-muted hover:text-foreground hover:border-border-light"
+      )}
+    >
+      {children}
+    </button>
+  );
+}
 
 export default function ContactForm() {
   const params = useSearchParams();
@@ -101,9 +127,21 @@ export default function ContactForm() {
           <input id="email" name="email" type="email" required autoComplete="email" value={form.email} onChange={onChange} className={input} placeholder="jane@company.com" />
         </div>
       </div>
+      {QUESTIONS.map((q) => (
+        <div key={q.key}>
+          <div className="text-sm font-medium mb-2">{q.label}</div>
+          <div className="flex flex-wrap gap-2">
+            {q.options.map((o) => (
+              <Chip key={o} on={form[q.key] === o} onClick={() => setForm((f) => ({ ...f, [q.key]: f[q.key] === o ? "" : o }))}>
+                {o}
+              </Chip>
+            ))}
+          </div>
+        </div>
+      ))}
       <div>
         <label htmlFor="message" className="block text-sm font-medium mb-1.5">
-          What do you want automated? <span className="text-muted font-normal">(optional)</span>
+          Anything else we should know? <span className="text-muted font-normal">(optional)</span>
         </label>
         <textarea
           id="message"

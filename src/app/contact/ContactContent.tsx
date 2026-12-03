@@ -18,7 +18,7 @@ const contactInfo = [
 ];
 
 const NEXT = [
-  { t: "You fill this out", d: "30 seconds. Your name, your email, and the task that eats your week." },
+  { t: "You fill this out", d: "30 seconds. Your name, your email, and three quick taps on what is eating your week." },
   { t: "We prep before the call", d: "We look at your site and tools so the call isn't wasted on basics." },
   { t: "30 minute audit call", d: "We find the leak, do the hours math, and show you how we'd fix it." },
   { t: "Your quote", d: "If it's worth building, you get a scope and a price. If not, we say so." },

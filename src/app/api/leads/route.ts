@@ -16,6 +16,7 @@ const leadSchema = z.object({
   website: opt,
   teamSize: opt,
   hours: opt,
+  bottleneck: opt,
   budget: opt,
   source: opt,
   offer: opt,
@@ -34,7 +35,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { hp, website, teamSize, hours, budget, source, offer, ...base } = parsed.data;
+    const { hp, website, teamSize, hours, bottleneck, budget, source, offer, ...base } = parsed.data;
 
     // Bots fill hidden fields. Pretend success, save nothing.
     if (hp) {
@@ -42,7 +43,8 @@ export async function POST(request: NextRequest) {
     }
 
     const details = [
-      ["Website", website],
+      ["Stuck most on", bottleneck],
+    ["Website", website],
       ["Team size", teamSize],
       ["Hours lost / week", hours],
       ["Budget", budget],
@@ -97,6 +99,9 @@ export async function POST(request: NextRequest) {
             "website-lead",
             source ? tag(source) : "",
             lead.service ? tag(lead.service) : "",
+            bottleneck ? tag(`need:${bottleneck}`) : "",
+            hours ? tag(`hours:${hours}`) : "",
+            teamSize ? tag(`team:${teamSize}`) : "",
             budget ? tag(`size:${budget}`) : "",
             offer ? tag(`offer:${offer}`) : "",
           ].filter(Boolean),
