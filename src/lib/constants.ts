@@ -14,7 +14,7 @@ export const FOUNDER = {
   name: "Unmesh Gohel",
   role: "Founder, Versatile AI",
   imageSrc: "/founder.png",
-  imageAlt: "Unmesh Gohel, Founder of Versatile AI",
+  imageAlt: "Unmesh Gohel - Founder of Versatile AI",
 } as const;
 
 export const NAV_LINKS = [
