@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { ghlClient } from "@/lib/ghl";
+import { ghlClient, ghlConfigured } from "@/lib/ghl";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { appendContactLeadRow } from "@/lib/googleSheets";
 
@@ -82,24 +82,36 @@ export async function POST(request: NextRequest) {
       console.error("Google Sheets sync failed:", err);
     }
 
-    if (process.env.GHL_API_KEY) {
+    if (ghlConfigured()) {
       try {
-        await ghlClient.createContact({
-          firstName: lead.name.split(" ")[0],
-          lastName: lead.name.split(" ").slice(1).join(" ") || "",
+        const [firstName, ...rest] = lead.name.split(/\s+/);
+        const tag = (t: string) => t.toLowerCase().replace(/[^a-z0-9:_-]+/g, "-").slice(0, 60);
+        const res = await ghlClient.upsertContact({
+          firstName,
+          lastName: rest.join(" "),
           email: lead.email,
-          phone: lead.phone || "",
-          companyName: lead.company || "",
-          tags: ["website-lead", lead.service || "general", budget ? `budget:${budget}` : "", offer ? `offer:${offer}` : ""].filter(Boolean),
-          source: "website",
-          customFields: [
-            { key: "service_interest", value: lead.service || "Not specified" },
-            { key: "message", value: lead.message },
-          ],
+          phone: lead.phone || undefined,
+          companyName: lead.company || undefined,
+          tags: [
+            "website-lead",
+            source ? tag(source) : "",
+            lead.service ? tag(lead.service) : "",
+            budget ? tag(`size:${budget}`) : "",
+            offer ? tag(`offer:${offer}`) : "",
+          ].filter(Boolean),
+          source: source ? `website (${source})` : "website",
         });
+        const contactId = res.contact?.id;
+        if (contactId) {
+          await ghlClient
+            .addNote(contactId, `Website lead${lead.service ? ` (${lead.service})` : ""}\n\n${lead.message}`)
+            .catch((err) => console.error("GHL note failed:", err));
+        }
       } catch (err) {
         console.error("GHL sync failed:", err);
       }
+    } else {
+      console.warn("GHL not configured: set GHL_API_KEY and GHL_LOCATION_ID to send leads to GoHighLevel.");
     }
 
     console.log("New lead received:", {
