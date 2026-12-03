@@ -14,7 +14,7 @@ export function FeaturedWork() {
     <section className="py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-          <SectionHeading align="left" badge="Recent builds" title="Systems, not slide decks" description="Real builds with the cost math. Savings marked (est.) are estimates from each build's own numbers, not client results." />
+          <SectionHeading align="left" badge="Recent builds" title="Systems, not slide decks" description="Real builds with the cost math. Numbers marked (est.) are estimates, not client results." />
           <Link href="/portfolio" className="inline-flex items-center gap-2 text-primary-light font-semibold hover:text-primary-hover shrink-0">
             See all {PROJECTS.length} builds <ArrowRight className="h-4 w-4" />
           </Link>

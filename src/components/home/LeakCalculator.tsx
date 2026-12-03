@@ -78,9 +78,9 @@ export default function LeakCalculator() {
     <section id="leak-calculator" className="py-24 lg:py-32 scroll-mt-24 bg-surface/30 border-y border-border">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          badge="Free tools"
+          badge="Free tool"
           title="How much is robot work costing you?"
-          description="Move the sliders. This is the same math we run on every discovery call."
+          description="Move the sliders to see what manual work costs you."
         />
 
         <div className="mt-14 grid lg:grid-cols-5 gap-6">
