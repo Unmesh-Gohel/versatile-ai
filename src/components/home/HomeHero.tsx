@@ -107,7 +107,7 @@ export default function HomeHero() {
             transition={{ duration: 0.6, delay: 0.12 }}
             className="mt-6 text-lg sm:text-xl text-muted-light max-w-xl leading-relaxed"
           >
-            If your team loses 5+ hours a week to copy, paste, chase and remind, we find that work and build AI systems that do it for a few cents a task. You keep the people for the work only people can do.
+            We find the busywork eating 5+ hours of your team&apos;s week. Then we build AI systems that do it for you.
           </motion.p>
 
           <motion.ul
@@ -116,7 +116,7 @@ export default function HomeHero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mt-6 space-y-2 text-sm sm:text-base text-muted-light"
           >
-            {["Fixed price. You know the cost before we start.", "Built by the founder. No junior hand offs.", "You see the payback math before you pay."].map((t) => (
+            {["Built by the founder. No hand offs.", "You see the payback math before you pay."].map((t) => (
               <li key={t} className="flex gap-2"><CheckCircle2 className="h-5 w-5 text-primary shrink-0" />{t}</li>
             ))}
           </motion.ul>
@@ -135,7 +135,6 @@ export default function HomeHero() {
               See what it costs you
             </Button>
           </motion.div>
-          <p className="mt-3 text-sm text-muted">30 minutes. We find your biggest leak. You keep the plan either way.</p>
         </div>
 
         <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.15 }}>
