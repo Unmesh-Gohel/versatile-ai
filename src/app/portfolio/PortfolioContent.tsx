@@ -119,12 +119,6 @@ export default function PortfolioContent() {
     };
   }, []);
 
-  const counts = useMemo(() => {
-    const c: Record<string, number> = { All: PROJECTS.length };
-    for (const p of PROJECTS) c[p.industry] = (c[p.industry] ?? 0) + 1;
-    return c;
-  }, []);
-
   const list = useMemo(() => {
     const term = q.trim().toLowerCase();
     return PROJECTS.filter((p) => (filter === "All" || p.industry === filter) && (!term || [p.title, p.oneLiner, p.industry, ...p.stack].join(" ").toLowerCase().includes(term)));
@@ -178,7 +172,7 @@ export default function PortfolioContent() {
                       filter === f ? "bg-primary border-primary text-white" : "border-border text-muted hover:text-foreground"
                     )}
                   >
-                    {f} <span className="opacity-70">{counts[f] ?? 0}</span>
+                    {f}
                   </button>
                 ))}
               </div>
