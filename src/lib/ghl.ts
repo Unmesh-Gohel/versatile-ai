@@ -6,13 +6,13 @@
  *   GHL_LOCATION_ID   — the GHL location/sub-account ID
  */
 
-const GHL_BASE_URL = "https://services.leadconnectorhq.com";
+const GHL_BASE_URL = process.env.GHL_BASE_URL || "https://services.leadconnectorhq.com";
 
 type ContactPayload = {
   firstName: string;
   lastName: string;
   email: string;
-  phone: string;
+  phone?: string;
   companyName?: string;
   tags?: string[];
   source?: string;
@@ -56,7 +56,36 @@ async function ghlFetch(path: string, options: RequestInit = {}) {
   return res.json();
 }
 
+export function ghlConfigured() {
+  return Boolean(process.env.GHL_API_KEY && process.env.GHL_LOCATION_ID);
+}
+
 export const ghlClient = {
+  /**
+   * Create the contact, or update it if the email/phone already exists.
+   * Plain create fails on repeat leads when the location blocks duplicates.
+   */
+  async upsertContact(data: ContactPayload): Promise<{ contact?: { id?: string }; new?: boolean }> {
+    const locationId = process.env.GHL_LOCATION_ID;
+    return ghlFetch("/contacts/upsert", {
+      method: "POST",
+      body: JSON.stringify({ locationId, ...data }),
+    });
+  },
+
+  async addNote(contactId: string, body: string) {
+    return ghlFetch(`/contacts/${contactId}/notes`, {
+      method: "POST",
+      body: JSON.stringify({ body }),
+    });
+  },
+
+  /** Read-only check that the key and location work. Creates nothing. */
+  async ping() {
+    const locationId = process.env.GHL_LOCATION_ID;
+    return ghlFetch(`/contacts/?locationId=${locationId}&limit=1`);
+  },
+
   async createContact(data: ContactPayload) {
     const locationId = process.env.GHL_LOCATION_ID;
     return ghlFetch("/contacts/", {
