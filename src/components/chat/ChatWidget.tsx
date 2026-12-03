@@ -19,7 +19,7 @@ export default function ChatWidget() {
       id: "welcome",
       role: "assistant",
       content:
-        "Hi! I'm the Versatile AI assistant. How can I help you today? Ask me about our services, pricing, or how AI can help your business.",
+        "Hey. Ask me what we build, what it costs, or if your task is worth automating.",
     },
   ]);
   const [isLoading, setIsLoading] = useState(false);
@@ -68,7 +68,7 @@ export default function ChatWidget() {
           id: (Date.now() + 1).toString(),
           role: "assistant",
           content:
-            "I'm sorry, I'm having trouble connecting right now. Please try again or contact us directly at unmesh.gohel@versatileaisolutions.com.",
+            "Chat is down for a second. Try again, or email unmesh.gohel@versatileaisolutions.com.",
         },
       ]);
     } finally {

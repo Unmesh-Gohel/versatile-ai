@@ -64,10 +64,10 @@ const violet = "bg-accent/15 text-violet-700";
 
 function Leads() {
   const rows = [
-    ["Harbor Realty", "Owner", 9, "PURSUE", "$10K"],
-    ["Oak Street Team", "Founder", 9, "PURSUE", "$10K"],
-    ["Northside Homes", "Broker", 8, "PURSUE", "$5K"],
-    ["Pine & Co", "Founder", 8, "LATER", "$5K"],
+    ["Harbor Realty", "Owner", 9, "PURSUE", "System"],
+    ["Oak Street Team", "Founder", 9, "PURSUE", "System"],
+    ["Northside Homes", "Broker", 8, "PURSUE", "Workflow"],
+    ["Pine & Co", "Founder", 8, "LATER", "Workflow"],
     ["Metro Commercial", "Broker", 9, "PASS", "-"],
   ] as const;
   return (
@@ -208,7 +208,7 @@ function Quiz() {
       {["Under 2", "2 to 5", "5 to 10", "10+"].map((o, i) => (
         <div key={o} className={cn("rounded-lg border px-2 py-1.5", i === 2 ? "border-primary bg-primary/10 text-foreground" : "border-border text-muted-light")}>{o}</div>
       ))}
-      <div className="flex justify-between pt-1"><Pill c={violet}>Score so far: 24 / 40</Pill><Pill c={blue}>Path: $5K workflow</Pill></div>
+      <div className="flex justify-between pt-1"><Pill c={violet}>Score so far: 24 / 40</Pill><Pill c={blue}>Path: Business Workflow</Pill></div>
     </div>
   );
 }

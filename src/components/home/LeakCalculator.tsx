@@ -60,18 +60,18 @@ export default function LeakCalculator() {
   const [rate, setRate] = useState(45);
   const [checks, setChecks] = useState([true, true, false, false]);
 
-  const { weekly, yearly, payback } = useMemo(() => {
+  const { weekly, yearly, monthly } = useMemo(() => {
     const saved = people * hours * 0.75; // assume the build removes ~75% of the manual time
     const weekly = saved * rate;
-    return { weekly, yearly: weekly * 52, payback: weekly > 0 ? 5000 / weekly : Infinity };
+    return { weekly, yearly: weekly * 52, monthly: (weekly * 52) / 12 };
   }, [people, hours, rate]);
 
   const score = checks.filter(Boolean).length;
   const verdict =
     score === 4
-      ? { t: "Automate it first.", d: "It passes all 4 pillars. This is a $5K workflow that should pay back fast.", c: "text-emerald-800 border-emerald-500/30 bg-emerald-500/10" }
+      ? { t: "Automate it first.", d: "It passes all 4 pillars. This is worth a full workflow build and should pay back fast.", c: "text-emerald-800 border-emerald-500/30 bg-emerald-500/10" }
       : score === 3
-      ? { t: "Close. Worth a look.", d: "Three out of four. A $1K quick win or a tighter scope usually fixes it.", c: "text-amber-800 border-amber-500/30 bg-amber-500/10" }
+      ? { t: "Close. Worth a look.", d: "Three out of four. A quick win or a tighter scope usually fixes it.", c: "text-amber-800 border-amber-500/30 bg-amber-500/10" }
       : { t: "Keep a human on it.", d: "Not enough pain to automate yet. Fix the process first, then revisit.", c: "text-muted-light border-border bg-surface/80" };
 
   return (
@@ -104,8 +104,8 @@ export default function LeakCalculator() {
                 </motion.div>
               </div>
               <div className="rounded-2xl border border-border bg-surface/80 p-4">
-                <div className="text-xs text-muted">A $5K build pays back in</div>
-                <div className="mt-1 text-2xl font-bold tabular-nums">{payback < 100 ? `${payback.toFixed(1)} wks` : "—"}</div>
+                <div className="text-xs text-muted">Per month</div>
+                <div className="mt-1 text-2xl font-bold tabular-nums">{fmt(monthly)}</div>
               </div>
             </div>
             <p className="mt-4 text-xs text-muted">Assumes the system removes about 75% of the manual time. Your real number comes from your real workflow.</p>

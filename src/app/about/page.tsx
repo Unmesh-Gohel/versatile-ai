@@ -4,7 +4,7 @@ import AboutContent from "./AboutContent";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about Versatile AI — our mission, team, and approach to building intelligent automation systems for modern businesses.",
+    "Meet Unmesh Gohel, the network engineer who builds every Versatile AI system himself. Fixed price, founder built, for small businesses.",
 };
 
 export default function AboutPage() {

@@ -21,14 +21,14 @@ const NEXT = [
   { t: "You fill this out", d: "2 minutes. Tell us the one task that eats your week." },
   { t: "We prep before the call", d: "We look at your site and tools so the call isn't wasted on basics." },
   { t: "30 minute audit call", d: "We find the leak, do the hours math, and show you how we'd fix it." },
-  { t: "Fixed price plan", d: "If it's worth building, you get a scope and a price. If not, we say so." },
+  { t: "Your quote", d: "If it's worth building, you get a scope and a price. If not, we say so." },
 ];
 
 const FAQ = [
   { q: "Do I need to switch tools?", a: "No. We build on what you already pay for: GoHighLevel, HubSpot, Google Workspace, Microsoft 365, Slack and more. New tools only when they clearly save money." },
   { q: "Which AI do you use?", a: "The right one for the job. Claude, OpenAI, Microsoft Copilot and open source models. If your team already pays for one, we start there." },
   { q: "What if the AI makes a mistake?", a: "Every build has guardrails. Code checks the AI's output, nothing important sends without a human OK unless you want it to, and if the AI is down the work still gets logged." },
-  { q: "How long does a build take?", a: "A $1K quick win is about a week. A $5K workflow is usually 2 to 4 weeks. A $10K system is 4 to 8 weeks." },
+  { q: "How long does a build take?", a: "It depends on the job. You get a clear plan for your build on the audit call, before you pay anything." },
   { q: "Who owns it when it's done?", a: "You do. It runs in your accounts, and you get the docs, prompts and logins." },
 ];
 

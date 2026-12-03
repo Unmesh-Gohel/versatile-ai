@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 export function PromoTicker() {
   const items = [
     "Free 30 minute automation audit",
-    "Fixed price builds from $1K",
+    "One clear quote before any work starts",
     "Founder built, no junior hand offs",
     "Works with GoHighLevel, HubSpot, Google and Microsoft 365",
     "Claude, OpenAI and Copilot, picked for the job",
@@ -56,7 +56,7 @@ export function AuditAd() {
               30 minutes on a call. We map your lead flow and ops, find the one leak costing you the most, and show you the payback math. You keep the plan whether you hire us or not.
             </p>
             <ul className="mt-5 grid sm:grid-cols-2 gap-2 text-sm text-muted-light">
-              {["Your top 3 time sucks, ranked", "Hours and dollars lost each week", "Which tools you already pay for can fix it", "A fixed price quote if you want one"].map((t) => (
+              {["Your top 3 time sucks, ranked", "Hours and dollars lost each week", "Which tools you already pay for can fix it", "A clear quote if you want one"].map((t) => (
                 <li key={t} className="flex gap-2"><Check className="h-4 w-4 text-emerald-500 mt-0.5 shrink-0" />{t}</li>
               ))}
             </ul>
@@ -75,15 +75,15 @@ export function AuditAd() {
   );
 }
 
-/** Pricing ladder: $1K / $5K / $10K. */
+/** Three build sizes. Pricing is quoted per project. */
 export function Offers() {
   return (
     <section id="pricing" className="py-24 lg:py-32 scroll-mt-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          badge="Simple pricing"
+          badge="Ways to work together"
           title="Three ways to buy back your time"
-          description="Fixed price. Clear scope. You see the payback math before you pay a dollar."
+          description="Every business is different, so every quote is too. Tell me what eats your week and I will send you a price and the payback math before you commit."
         />
         <div className="mt-14 grid md:grid-cols-3 gap-6">
           {OFFERS.map((o) => {
@@ -100,7 +100,7 @@ export function Offers() {
                   <span className="absolute -top-3 left-7 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white">Recommended</span>
                 )}
                 <div className="text-sm font-semibold text-primary-light">{o.name}</div>
-                <div className="mt-2 flex items-baseline gap-2"><span className="text-5xl font-bold">{o.tier}</span><span className="text-muted text-sm">one time</span></div>
+                <div className="mt-2 text-2xl font-bold">Contact me for pricing</div>
                 <div className="mt-2 font-medium">{o.tagline}</div>
                 <p className="mt-3 text-sm text-muted"><b className="text-muted-light">Best if:</b> {o.for}</p>
                 <ul className="mt-6 space-y-3 text-sm flex-1">
