@@ -136,7 +136,7 @@ export function FounderAd() {
           <Image src={FOUNDER.imageSrc} alt={FOUNDER.imageAlt} width={112} height={112} className="h-24 w-24 sm:h-28 sm:w-28 rounded-2xl object-cover border border-border" />
           <div>
             <div className="text-sm text-primary-light font-semibold">You work with the person who builds it</div>
-            <h3 className="mt-1 text-2xl font-bold">{FOUNDER.name}, Founder</h3>
+            <h3 className="mt-1 text-2xl font-bold">{FOUNDER.name} - Founder</h3>
             <p className="mt-2 text-muted max-w-2xl">
               I post the systems I build on LinkedIn. The prompts, the n8n flows, the cost math. No fluff.
             </p>
