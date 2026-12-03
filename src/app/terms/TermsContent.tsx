@@ -45,11 +45,11 @@ const sections = [
     content: [
       {
         subtitle: "Our Property",
-        text: `All content on the ${SITE_CONFIG.name} website — including text, graphics, logos, icons, images, software, and the underlying code — is the property of ${SITE_CONFIG.name} or its licensors and is protected by intellectual property laws. You may not reproduce, distribute, modify, or create derivative works from any content on our site without our prior written permission.`,
+        text: `All content on the ${SITE_CONFIG.name} website, including text, graphics, logos, icons, images, software, and the underlying code, is the property of ${SITE_CONFIG.name} or its licensors and is protected by intellectual property laws. You may not reproduce, distribute, modify, or create derivative works from any content on our site without our prior written permission.`,
       },
       {
         subtitle: "Client Deliverables",
-        text: "Unless otherwise specified in a separate service agreement, upon full payment, clients receive a license to use the custom solutions, automations, and AI systems we build for them. The specific intellectual property terms — including ownership, licensing scope, and usage rights — are defined in individual client agreements.",
+        text: "Unless otherwise specified in a separate service agreement, upon full payment, clients receive a license to use the custom solutions, automations, and AI systems we build for them. The specific intellectual property terms, including ownership, licensing scope, and usage rights, are defined in individual client agreements.",
       },
       {
         subtitle: "Feedback",
@@ -122,7 +122,7 @@ const sections = [
     title: "10. Indemnification",
     content: [
       {
-        text: `You agree to indemnify, defend, and hold harmless ${SITE_CONFIG.name} and its officers, directors, employees, and agents from and against any claims, liabilities, damages, losses, and expenses — including reasonable attorney's fees — arising out of or in any way connected with your use of our Services, your violation of these Terms, or your violation of any rights of a third party.`,
+        text: `You agree to indemnify, defend, and hold harmless ${SITE_CONFIG.name} and its officers, directors, employees, and agents from and against any claims, liabilities, damages, losses, and expenses, including reasonable attorney's fees, arising out of or in any way connected with your use of our Services, your violation of these Terms, or your violation of any rights of a third party.`,
       },
     ],
   },

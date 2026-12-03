@@ -417,11 +417,11 @@ const quiz: DemoDef = {
       ({ "Just me": 2, "2 to 4": 5, "5 to 20": 9, "21 to 50": 10 } as Record<string, number>)[v.team] +
       ({ "Under $2K": 2, "$2K to $7K": 7, "$7K+": 10 } as Record<string, number>)[v.budget] +
       ({ "Mostly email and paper": 2, "Google or Microsoft 365": 6, "A CRM plus 365": 8 } as Record<string, number>)[v.tools];
-    let path = pts >= 30 ? "$10K Complete System" : pts >= 18 ? "$5K Business Workflow" : "$1K Quick Win";
+    let path = pts >= 30 ? "Complete System" : pts >= 18 ? "Business Workflow" : "Quick Win";
     let override = "";
-    if (v.budget === "Under $2K" && path !== "$1K Quick Win") {
-      path = "$1K Quick Win";
-      override = "Budget rule moved it down to $1K.";
+    if (v.budget === "Under $2K" && path !== "Quick Win") {
+      path = "Quick Win";
+      override = "Budget rule moved it down to a Quick Win.";
     }
     if (v.hours === "Under 5") override = "Under 5 hours a week. Honest answer: maybe don't automate yet.";
     return {

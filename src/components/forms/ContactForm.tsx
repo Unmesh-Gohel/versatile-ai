@@ -12,7 +12,7 @@ type FormState = "idle" | "submitting" | "success" | "error";
 
 const TEAM = ["Just me", "2 to 5", "6 to 20", "21 to 50", "50+"];
 const HOURS = ["Under 5", "5 to 10", "10 to 20", "20+", "Not sure"];
-const BUDGET = ["$1K quick win", "$5K workflow", "$10K full system", "Not sure yet"];
+const BUDGET = ["Quick Win (one task)", "Business Workflow", "Complete System", "Not sure yet"];
 
 const empty = {
   service: "",
@@ -65,7 +65,7 @@ export default function ContactForm() {
       if (service && SERVICES.some((s) => s.id === service)) next.service = SERVICES.find((s) => s.id === service)!.name;
       if (plan) {
         const o = OFFERS.find((x) => x.id === plan);
-        if (o) next.budget = BUDGET.find((b) => b.startsWith(o.tier)) ?? "";
+        if (o) next.budget = BUDGET.find((b) => b.startsWith(o.name)) ?? "";
       }
       const notes: string[] = [];
       if (offer === "audit") notes.push("I'd like the free automation audit.");
@@ -173,7 +173,7 @@ export default function ContactForm() {
                 </select>
               </div>
               <div>
-                <label htmlFor="budget" className="block text-sm font-medium mb-1.5">Budget in mind</label>
+                <label htmlFor="budget" className="block text-sm font-medium mb-1.5">What size of build?</label>
                 <select id="budget" name="budget" value={form.budget} onChange={onChange} className={input}>
                   <option value="">Pick one</option>
                   {BUDGET.map((t) => <option key={t}>{t}</option>)}

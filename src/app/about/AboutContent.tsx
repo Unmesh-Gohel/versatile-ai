@@ -21,14 +21,14 @@ export default function AboutContent() {
           transition={pageHeroTransition}
         >
             <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 mb-4">
-              About Us
+              About
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.15]">
-              AI Built for Businesses{" "}
-              <span className="gradient-text">Like Yours</span>
+              Built for owners who are{" "}
+              <span className="gradient-text">out of hours</span>
             </h1>
             <p className="mt-6 text-lg text-muted max-w-2xl mx-auto leading-relaxed">
-              And built to save real hours, not to impress.
+              One person builds your system. The same person picks up when you call.
             </p>
         </motion.div>
       </PageHero>
@@ -43,24 +43,19 @@ export default function AboutContent() {
             className="space-y-6 text-muted leading-relaxed text-base sm:text-lg"
           >
             <p>
-              Most AI solutions are designed for enterprises with large IT teams
-              and unlimited budgets. We built Versatile AI for everyone else —
-              the growing small and mid-sized businesses that need real
-              efficiency gains without the enterprise price tag or the
-              months-long rollout.
+              Big companies have IT teams to set up AI. Most small businesses
+              don&apos;t. So the owner and a few key people end up doing the same
+              copy and paste work every week. That&apos;s who I build for.
             </p>
             <p>
-              We work closely with business owners to understand your operations,
-              identify where time and money are being lost, and deploy
-              AI-powered workflows that eliminate those bottlenecks fast. From
-              automating repetitive back-office tasks to building intelligent
-              customer-facing processes, we implement solutions that work in the
-              real world — not just in a demo.
+              First I look at how work moves through your business. Where do leads
+              wait? Where do people retype the same thing? Where do things get
+              dropped when it gets busy? Then I build a system for the worst spot,
+              test it on your real data, and hand it over in your own accounts.
             </p>
             <p className="text-muted-light font-medium">
-              No massive budget required. No overpromised timelines. Just
-              practical AI that gives your team hours back every week and puts
-              measurable savings on your bottom line.
+              Fixed price. You see the cost and the payback math before we start.
+              If it&apos;s not worth automating, I&apos;ll tell you.
             </p>
           </motion.div>
         </div>
@@ -104,27 +99,23 @@ export default function AboutContent() {
 
                 <div className="space-y-5 text-muted leading-relaxed">
                   <p>
-                    I&apos;ve spent my career as a network engineer — solving
-                    complex infrastructure problems, connecting systems, and making
-                    sure everything runs reliably behind the scenes. Along the way,
-                    I kept seeing the same thing: small business owners buried in
-                    manual, repetitive work that was eating their time and holding
-                    back their growth.
+                    I&apos;ve spent my career as a network engineer. My job was to
+                    connect systems and keep them running. Along the way I kept
+                    seeing the same thing: small business owners stuck doing the
+                    same manual work every week, with no time left to grow.
                   </p>
                   <p>
-                    That&apos;s what led me to Versatile AI. I realized the same
-                    problem-solving mindset that keeps networks running smoothly
-                    applies directly to business processes — and that today&apos;s AI
-                    tools make it possible to automate those processes in ways that
-                    weren&apos;t realistic even a few years ago.
+                    Running a business is a lot like running a network. Work comes
+                    in, gets passed along, and breaks where nobody is watching.
+                    Today&apos;s AI tools can take over a lot of that work. A few
+                    years ago that wasn&apos;t cheap enough for a small business.
+                    Now it is.
                   </p>
                   <p>
-                    I started this agency because I genuinely care about helping
-                    small and medium-sized businesses compete on a level playing
-                    field. You shouldn&apos;t need a Fortune 500 budget to run an
-                    efficient operation. My goal is to understand your business like
-                    you do — and then build the AI systems that give you your time
-                    back.
+                    So I started Versatile AI. You shouldn&apos;t need a big
+                    company budget to stop doing robot work. I learn how your
+                    business runs, then I build the system that gives you your
+                    time back.
                   </p>
                 </div>
               </div>

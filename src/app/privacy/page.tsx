@@ -4,7 +4,7 @@ import PrivacyContent from "./PrivacyContent";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Learn how Versatile AI collects, uses, and protects your personal information when you use our services and website.",
+    "What info Versatile AI collects, why, and how we keep it safe.",
 };
 
 export default function PrivacyPage() {

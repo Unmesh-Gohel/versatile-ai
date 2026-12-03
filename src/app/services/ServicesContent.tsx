@@ -14,10 +14,10 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 };
 
 const processSteps = [
-  { step: "01", title: "Discovery Call", description: "We learn about your business, workflows, pain points, and goals to identify the highest-impact automation opportunities." },
-  { step: "02", title: "Strategy & Design", description: "We map out a custom AI solution tailored to your needs — including architecture, integrations, and success metrics." },
-  { step: "03", title: "Build & Test", description: "I build it myself and test it on your real data. You see progress every week." },
-  { step: "04", title: "Launch & Optimize", description: "We launch it in your accounts, watch the first weeks closely, and tune it during the support window." },
+  { step: "01", title: "Free audit call", description: "30 minutes. You tell me what eats your week. I find the task that costs you the most." },
+  { step: "02", title: "Plan and price", description: "I map how the system will work with your tools. You get a clear quote and the payback math." },
+  { step: "03", title: "Build & Test", description: "I build it myself and test it on your real data. You see progress as it comes together." },
+  { step: "04", title: "Launch and tune", description: "It goes live in your accounts. I watch the first weeks closely and fix what needs fixing." },
 ];
 
 export default function ServicesContent() {
@@ -26,13 +26,13 @@ export default function ServicesContent() {
       <PageHero>
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={pageHeroTransition}>
             <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 mb-4">
-              Our Services
+              Services
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
-              AI Solutions That <span className="gradient-text">Drive Results</span>
+              What I can <span className="gradient-text">build for you</span>
             </h1>
             <p className="mt-6 text-lg text-muted max-w-2xl mx-auto leading-relaxed">
-              From intelligent agents to full-stack automation, we build systems that transform how your business operates.
+              Pick the job that eats the most hours. I build a system that does it for you.
             </p>
         </motion.div>
       </PageHero>
@@ -61,7 +61,7 @@ export default function ServicesContent() {
 
       <section className="py-24 lg:py-32 bg-surface/30">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading badge="Our Process" title="How We Work" description="Four steps from idea to a working system. Most builds take 1 to 8 weeks depending on size." />
+          <SectionHeading badge="The process" title="How it works" description="Four steps from idea to a working system." />
           <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {processSteps.map((step, i) => (
               <motion.div key={step.step} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={scrollViewport} transition={{ ...scrollTransition, delay: i * 0.1, ease: scrollEase }} className="relative rounded-2xl border border-border bg-surface/60 p-6">
@@ -76,14 +76,14 @@ export default function ServicesContent() {
 
       <section className="py-24 lg:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading badge="What's Included" title="Every Engagement Includes" />
+          <SectionHeading badge="What you get" title="Every build comes with" />
           <div className="mt-12 max-w-2xl mx-auto">
             {[
-              "Custom solution design & architecture",
-              "Full development and testing",
-              "Integration with your existing tools (CRM, email, calendar)",
-              "Documentation and team training",
-              "Post-launch support (30 days on $5K, 60 days on $10K)",
+              "A plan built around your tools",
+              "The full build, tested on your data",
+              "Hooked into your CRM, email and calendar",
+              "Docs and a training session for your team",
+              "Support after launch",
               "You own it: runs in your accounts, with the docs and prompts",
             ].map((item, i) => (
               <motion.div key={item} initial={{ opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }} viewport={scrollViewport} transition={{ ...scrollTransition, duration: 0.35, delay: i * 0.05, ease: scrollEase }} className="flex items-start gap-3 py-3 border-b border-border last:border-0">

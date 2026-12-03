@@ -36,7 +36,6 @@ function ProjectCard({ p, open, onToggle }: { p: Project; open: boolean; onToggl
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="rounded-full bg-primary/10 border border-primary/20 px-2.5 py-1 font-semibold text-primary-light">{p.industry}</span>
             <span className="rounded-full border border-border px-2.5 py-1 text-muted">{p.status}</span>
-            {p.tier && <span className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 text-violet-700">{p.tier} tier</span>}
           </div>
           <h3 className="mt-3 text-xl sm:text-2xl font-bold">{p.title}</h3>
           <p className="mt-2 text-muted-light">{p.oneLiner}</p>

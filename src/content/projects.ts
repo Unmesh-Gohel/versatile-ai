@@ -20,7 +20,6 @@ export type Project = {
   slug: string;
   title: string;
   industry: Industry;
-  tier?: "$1K" | "$5K" | "$10K";
   status: "Built and tested" | "Running weekly" | "Open source" | "Internal tool";
   oneLiner: string;
   problem: string;
@@ -36,7 +35,6 @@ export const PROJECTS: Project[] = [
     slug: "realtor-lead-engine",
     title: "Realtor Lead Engine",
     industry: "Real Estate",
-    tier: "$5K",
     status: "Running weekly",
     oneLiner: "Finds brokerages with leaky lead flow, scores them, and writes the first email.",
     problem:
@@ -45,7 +43,7 @@ export const PROJECTS: Project[] = [
       "Weekly Clay search for NJ residential brokerages with 2 to 50 staff",
       "Claude filters out commercial, lending and developer noise and logs why",
       "Finds the decision maker, their work email and a recent hook",
-      "Scores each lead on the 4 Pillars and picks a tier",
+      "Scores each lead on the 4 Pillars and picks a build size",
       "Drafts a short, personal first email for each lead",
     ],
     stack: ["Clay", "Claude", "Google Sheets", "Gmail"],
@@ -60,7 +58,6 @@ export const PROJECTS: Project[] = [
     slug: "buyer-lead-scorer",
     title: "Buyer Lead Scorer + Cost Benefit Analyzer",
     industry: "Real Estate",
-    tier: "$1K",
     status: "Open source",
     oneLiner: "Upload a CRM export. See who buys in 30 days, what each lead is worth, and the case for automating follow up.",
     problem:
@@ -84,7 +81,6 @@ export const PROJECTS: Project[] = [
     slug: "construction-field-reports",
     title: "Construction Field Reports",
     industry: "Construction & Trades",
-    tier: "$5K",
     status: "Built and tested",
     oneLiner: "A 2 minute voice note from the foreman becomes a clean daily log, money alerts, and a Friday owner report.",
     problem:
@@ -100,7 +96,6 @@ export const PROJECTS: Project[] = [
     numbers: [
       { label: "AI cost per log", value: "about 2 cents" },
       { label: "Hours saved (est.)", value: "17 / week" },
-      { label: "Payback on $5K (est.)", value: "6.5 weeks" },
     ],
     mockup: "dailylog",
   },
@@ -131,7 +126,6 @@ export const PROJECTS: Project[] = [
     slug: "pm-status-engine",
     title: "PM Status Engine (Claude and Copilot)",
     industry: "Professional Services",
-    tier: "$5K",
     status: "Built and tested",
     oneLiner: "Every Monday at 7am the owner gets one email: every project in Red, Yellow or Green, and what to push on.",
     problem:
@@ -147,7 +141,6 @@ export const PROJECTS: Project[] = [
     numbers: [
       { label: "AI cost per year", value: "$2 to $10" },
       { label: "Hours saved (est.)", value: "7.5 / week" },
-      { label: "Payback on $5K (est.)", value: "11 weeks" },
     ],
     mockup: "status",
   },
@@ -155,14 +148,13 @@ export const PROJECTS: Project[] = [
     slug: "agency-questionnaire",
     title: "AI Readiness Quiz Funnel",
     industry: "Professional Services",
-    tier: "$5K",
     status: "Internal tool",
     oneLiner: "A 10 question quiz that scores a business and sends it to the right offer with the right follow up.",
     problem:
       "Most discovery calls start from zero. The owner doesn't know what to automate first, and neither do you until minute 20.",
     build: [
       "10 questions, 8 of them scored, max 40 points",
-      "Score bands route to the $1K, $5K or $10K path",
+      "Score bands route to the right size of build",
       "Override rules for budget, size and readiness",
       "n8n captures, scores, tags and starts the right email track",
       "UTM links per post feed a daily digest",
@@ -179,7 +171,6 @@ export const PROJECTS: Project[] = [
     slug: "inbox-triage",
     title: "Shared Inbox Triage Agent",
     industry: "B2B Services",
-    tier: "$5K",
     status: "Built and tested",
     oneLiner: "Reads every email to info@ within 5 minutes, tags it, drafts the reply and logs it. Never hits send.",
     problem:
@@ -195,7 +186,6 @@ export const PROJECTS: Project[] = [
     numbers: [
       { label: "AI cost per email", value: "about $0.004" },
       { label: "Hours saved (est.)", value: "8.75 / week" },
-      { label: "Payback on $5K (est.)", value: "14 weeks" },
     ],
     mockup: "inbox",
   },
@@ -203,7 +193,6 @@ export const PROJECTS: Project[] = [
     slug: "lead-qualification-voice",
     title: "Lead Qualification + AI Outbound Calls",
     industry: "B2B Services",
-    tier: "$10K",
     status: "Built and tested",
     oneLiner: "A form fill gets scored and an AI voice agent calls the lead back while they still care.",
     problem:
@@ -226,7 +215,6 @@ export const PROJECTS: Project[] = [
     slug: "local-lead-scraper",
     title: "Local Business Lead Finder",
     industry: "B2B Services",
-    tier: "$1K",
     status: "Open source",
     oneLiner: "Type a keyword and a zip code. Get a list of local businesses with contacts and a personal opener.",
     problem:
@@ -249,7 +237,6 @@ export const PROJECTS: Project[] = [
     slug: "content-engine",
     title: "Content Engine",
     industry: "Content & Media",
-    tier: "$5K",
     status: "Internal tool",
     oneLiner: "One transcript in. LinkedIn post, email, community post and video copy out, ready for review.",
     problem:
@@ -294,7 +281,6 @@ export const PROJECTS: Project[] = [
     slug: "medical-billing-agents",
     title: "AI Medical Billing System",
     industry: "Healthcare",
-    tier: "$10K",
     status: "Open source",
     oneLiner: "8 AI agents that cover billing end to end, from intake forms to coding, claims and denials.",
     problem:
