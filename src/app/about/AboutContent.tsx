@@ -73,19 +73,19 @@ export default function AboutContent() {
             <div className="flex flex-col sm:flex-row sm:items-start gap-8 sm:gap-10">
               <div className="shrink-0 flex justify-center sm:justify-start">
                 {!photoFailed ? (
-                  <div className="relative h-44 w-44 sm:h-52 sm:w-52 overflow-hidden rounded-2xl border border-border bg-background shadow-lg ring-1 ring-white/5">
+                  <div className="relative h-60 w-40 sm:h-72 sm:w-48 overflow-hidden rounded-2xl border border-border bg-background shadow-lg ring-1 ring-white/5">
                     <Image
                       src={FOUNDER.imageSrc}
                       alt={FOUNDER.imageAlt}
                       fill
-                      sizes="(max-width: 640px) 176px, 208px"
+                      sizes="(max-width: 640px) 160px, 192px"
                       className="object-cover object-top"
                       priority
                       onError={() => setPhotoFailed(true)}
                     />
                   </div>
                 ) : (
-                  <div className="flex h-44 w-44 sm:h-52 sm:w-52 shrink-0 items-center justify-center rounded-2xl border border-border bg-primary/10">
+                  <div className="flex h-60 w-40 sm:h-72 sm:w-48 shrink-0 items-center justify-center rounded-2xl border border-border bg-primary/10">
                     <User className="h-20 w-20 text-primary/80 sm:h-24 sm:w-24" strokeWidth={1.25} aria-hidden />
                   </div>
                 )}
