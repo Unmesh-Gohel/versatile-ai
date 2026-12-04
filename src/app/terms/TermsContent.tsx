@@ -6,174 +6,143 @@ import PageHero from "@/components/ui/PageHero";
 import { SITE_CONFIG } from "@/lib/constants";
 import { pageHeroTransition, scrollEase, scrollTransition, scrollViewport } from "@/lib/motion";
 
-const effectiveDate = "April 10, 2026";
+const effectiveDate = "December 4, 2026";
 
 const sections = [
   {
     id: "acceptance",
-    title: "1. Acceptance of Terms",
+    title: "1. Agreeing to These Terms",
     content: [
       {
-        text: `By accessing or using the ${SITE_CONFIG.name} website (${SITE_CONFIG.url}) and any services provided by ${SITE_CONFIG.name} ("Services"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, you may not access or use our website or Services. These Terms apply to all visitors, users, clients, and others who access or use our Services.`,
+        text: `These terms cover your use of the ${SITE_CONFIG.name} website and services. By using the site, sending a form or working with us, you agree to them. If you do not agree, please do not use the site.`,
       },
     ],
   },
   {
-    id: "services-description",
-    title: "2. Description of Services",
+    id: "services",
+    title: "2. What We Do",
     content: [
       {
-        text: `${SITE_CONFIG.name} provides AI-powered automation solutions, including but not limited to: custom AI agent development, workflow and process automation, lead generation and qualification systems, email automation, content generation, voice agents, AI personal assistants, and custom AI integrations. The specific scope, deliverables, and terms of each engagement are defined in individual service agreements or statements of work between ${SITE_CONFIG.name} and the client.`,
+        text: "We build AI automation systems for businesses. The exact work, price and timing for any project are set in a separate written proposal or agreement. If that agreement says something different from these terms, the agreement wins.",
       },
     ],
   },
   {
-    id: "user-obligations",
-    title: "3. User Obligations",
+    id: "demos-chat",
+    title: "3. Demos, Chat Bot and Free Audit",
     content: [
       {
-        text: "When using our website and Services, you agree to:",
+        subtitle: "Demos",
+        text: "The demos on our site use sample data. They show what a system could do. They do not send real emails, texts or calls, and results on the page are examples, not promises.",
       },
       {
-        text: "Provide accurate and complete information when submitting inquiries or entering into service agreements. Use our Services only for lawful purposes and in compliance with all applicable laws and regulations. Not attempt to gain unauthorized access to our systems, networks, or data. Not use our Services to develop competing AI or automation products without our prior written consent. Not misrepresent your identity or affiliation when communicating with us. Not interfere with or disrupt the integrity or performance of our website or Services.",
+        subtitle: "Chat bot",
+        text: "Our chat bot is AI. It can be wrong. It cannot give prices, make promises or sign you up for anything. For anything important, talk to us directly.",
+      },
+      {
+        subtitle: "Free audit",
+        text: "The free automation audit is a no-cost call to look at your work and see if automation fits. There is no obligation to buy anything.",
       },
     ],
   },
   {
-    id: "intellectual-property",
-    title: "4. Intellectual Property",
+    id: "sms",
+    title: "4. Text Message (SMS) Terms",
     content: [
       {
-        subtitle: "Our Property",
-        text: `All content on the ${SITE_CONFIG.name} website, including text, graphics, logos, icons, images, software, and the underlying code, is the property of ${SITE_CONFIG.name} or its licensors and is protected by intellectual property laws. You may not reproduce, distribute, modify, or create derivative works from any content on our site without our prior written permission.`,
+        text: `If you give us your phone number and agree to get texts, ${SITE_CONFIG.name} may send you text messages about your request, appointments and projects. Agreeing to texts is never required to buy from us.`,
       },
       {
-        subtitle: "Client Deliverables",
-        text: "Unless otherwise specified in a separate service agreement, upon full payment, clients receive a license to use the custom solutions, automations, and AI systems we build for them. The specific intellectual property terms, including ownership, licensing scope, and usage rights, are defined in individual client agreements.",
+        text: "Message frequency varies. Message and data rates may apply. Reply STOP to stop getting texts at any time. Reply HELP for help, or email us. Carriers are not liable for delayed or undelivered messages.",
       },
       {
-        subtitle: "Feedback",
-        text: `Any feedback, suggestions, or ideas you provide regarding our Services may be used by ${SITE_CONFIG.name} without any obligation to you. By submitting feedback, you grant us a non-exclusive, royalty-free, perpetual, and irrevocable license to use, modify, and incorporate such feedback into our Services.`,
+        text: "We do not share your phone number or text opt-in with anyone for their marketing. See our Privacy Policy for details.",
       },
     ],
   },
   {
-    id: "ai-specific-terms",
-    title: "5. AI-Specific Terms",
+    id: "use-of-site",
+    title: "5. Using Our Site",
     content: [
       {
-        subtitle: "AI-Generated Output",
-        text: "Our Services may involve AI-generated content, responses, or decisions. While we strive for accuracy and quality, AI outputs may occasionally contain errors or inaccuracies. You acknowledge that AI-generated outputs should be reviewed by qualified humans before being used in critical business decisions, legal matters, or any context where errors could cause harm.",
+        text: "Please do not misuse the site. That means no spam through our forms, no trying to break in or overload the site, and no copying our content to pass off as your own.",
+      },
+    ],
+  },
+  {
+    id: "ownership",
+    title: "6. Who Owns What",
+    content: [
+      {
+        subtitle: "Our site",
+        text: "The text, design, demos and code on this site belong to Versatile AI.",
       },
       {
-        subtitle: "Third-Party AI Providers",
-        text: "Our solutions may utilize third-party AI models and services (such as OpenAI, Anthropic, and others). Your use of our Services is also subject to the terms and acceptable use policies of these third-party providers. We are not responsible for changes in third-party AI provider terms, pricing, or availability.",
+        subtitle: "Your project",
+        text: "What you own in a project we build for you is set in your project agreement. You always keep ownership of your own business data.",
       },
+    ],
+  },
+  {
+    id: "ai",
+    title: "7. About AI",
+    content: [
       {
-        subtitle: "Data Usage in AI Systems",
-        text: `Any data you provide for use in AI systems we build will be handled in accordance with our Privacy Policy. We do not use client data to train AI models for other clients without explicit consent. You retain ownership of your business data at all times.`,
+        text: "The systems we build use AI services from other companies. AI can make mistakes, so important outputs should be checked by a person. We are not responsible for changes to outside AI services, their prices or their uptime.",
       },
     ],
   },
   {
     id: "payment",
-    title: "6. Payment Terms",
+    title: "8. Payment",
     content: [
       {
-        text: "Payment terms for our Services are defined in individual service agreements or proposals. Unless otherwise agreed in writing: all fees are quoted in US dollars, invoices are due upon receipt or as specified in your agreement, and late payments may incur interest at the rate of 1.5% per month or the maximum rate permitted by law, whichever is lower. We reserve the right to suspend Services for overdue accounts.",
+        text: "Prices and payment terms are set in your proposal or agreement. All prices are in US dollars. We may pause work on accounts that are past due.",
       },
     ],
   },
   {
-    id: "confidentiality",
-    title: "7. Confidentiality",
+    id: "no-guarantees",
+    title: "9. No Guarantees",
     content: [
       {
-        text: `Both parties agree to maintain the confidentiality of any proprietary or sensitive information exchanged during the course of our engagement. This includes, but is not limited to, business strategies, technical specifications, client data, and system architectures. Confidentiality obligations survive the termination of any service agreement for a period of two (2) years.`,
+        text: "We work hard to get you results, but we cannot promise specific numbers like saved hours, revenue or leads. Estimates on our site, like the leak calculator, are rough guides. The site is provided \"as is\".",
       },
     ],
   },
   {
-    id: "warranties-disclaimers",
-    title: "8. Warranties and Disclaimers",
+    id: "liability",
+    title: "10. Limits on Liability",
     content: [
       {
-        text: `Our website and Services are provided on an "as is" and "as available" basis. To the fullest extent permitted by law, ${SITE_CONFIG.name} disclaims all warranties, express or implied, including but not limited to implied warranties of merchantability, fitness for a particular purpose, and non-infringement.`,
-      },
-      {
-        text: `We do not warrant that: our website or Services will be uninterrupted, error-free, or completely secure; the results obtained from using our Services will be accurate or reliable; or any defects in our Services will be corrected within a specific timeframe. While we use commercially reasonable efforts to deliver high-quality solutions, the nature of AI technology means that outputs and performance may vary.`,
-      },
-    ],
-  },
-  {
-    id: "limitation-of-liability",
-    title: "9. Limitation of Liability",
-    content: [
-      {
-        text: `To the maximum extent permitted by applicable law, ${SITE_CONFIG.name}, its officers, directors, employees, and agents shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, business opportunities, or goodwill, arising out of or in connection with your use of our website or Services.`,
-      },
-      {
-        text: `Our total aggregate liability for any claims arising from or related to these Terms or our Services shall not exceed the total amount paid by you to ${SITE_CONFIG.name} during the twelve (12) months preceding the claim.`,
-      },
-    ],
-  },
-  {
-    id: "indemnification",
-    title: "10. Indemnification",
-    content: [
-      {
-        text: `You agree to indemnify, defend, and hold harmless ${SITE_CONFIG.name} and its officers, directors, employees, and agents from and against any claims, liabilities, damages, losses, and expenses, including reasonable attorney's fees, arising out of or in any way connected with your use of our Services, your violation of these Terms, or your violation of any rights of a third party.`,
-      },
-    ],
-  },
-  {
-    id: "termination",
-    title: "11. Termination",
-    content: [
-      {
-        text: `We may terminate or suspend your access to our website or Services immediately, without prior notice, for any reason, including if you breach these Terms. Upon termination, your right to use our Services will cease immediately. Provisions of these Terms that by their nature should survive termination shall survive, including intellectual property rights, disclaimers, indemnification, and limitations of liability.`,
-      },
-      {
-        text: "Termination of specific service engagements is governed by the terms of individual client agreements.",
+        text: "To the extent the law allows, Versatile AI is not liable for indirect or lost-profit damages. Our total liability for any claim is limited to what you paid us for the work the claim is about.",
       },
     ],
   },
   {
     id: "governing-law",
-    title: "12. Governing Law and Disputes",
+    title: "11. Governing Law",
     content: [
       {
-        text: "These Terms are governed by and construed in accordance with the laws of the State of New Jersey, United States, without regard to its conflict of law provisions. Any disputes arising under or in connection with these Terms shall be subject to the exclusive jurisdiction of the state and federal courts located in Middlesex County, New Jersey.",
-      },
-      {
-        text: "Before initiating any formal legal proceedings, both parties agree to attempt to resolve disputes through good-faith negotiation for a period of at least thirty (30) days.",
+        text: "These terms follow the laws of New Jersey, USA. If we ever disagree, we will first try to sort it out in good faith for 30 days. If that does not work, any case will be handled in the courts of Middlesex County, New Jersey.",
       },
     ],
   },
   {
     id: "changes",
-    title: "13. Changes to These Terms",
+    title: "12. Changes to These Terms",
     content: [
       {
-        text: `We reserve the right to modify these Terms at any time. Changes will be effective upon posting to this page with an updated effective date. Your continued use of our website or Services after any modifications constitutes your acceptance of the revised Terms. We encourage you to review these Terms periodically.`,
-      },
-    ],
-  },
-  {
-    id: "miscellaneous",
-    title: "14. Miscellaneous",
-    content: [
-      {
-        text: "If any provision of these Terms is held to be invalid or unenforceable, the remaining provisions shall continue in full force and effect. Our failure to enforce any right or provision of these Terms shall not be considered a waiver of that right or provision. These Terms, together with any applicable service agreements, constitute the entire agreement between you and Versatile AI regarding the use of our Services.",
+        text: "If we change these terms, we will post the new version here and update the date at the top.",
       },
     ],
   },
   {
     id: "contact",
-    title: "15. Contact Us",
+    title: "13. Contact Us",
     content: [
       {
-        text: "If you have any questions about these Terms of Service, please contact us at:",
+        text: "Questions about these terms? Reach us here:",
       },
       {
         text: `Versatile AI\nWoodbridge, NJ\nEmail: ${SITE_CONFIG.email}\nPhone: ${SITE_CONFIG.phone}`,
@@ -195,11 +164,10 @@ export default function TermsContent() {
               Legal
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
-              Terms of <span className="gradient-text">Service</span>
+              Terms and <span className="gradient-text">Conditions</span>
             </h1>
             <p className="mt-6 text-lg text-muted max-w-2xl mx-auto leading-relaxed">
-              Please review the following terms and conditions that govern your
-              use of {SITE_CONFIG.name} services and website.
+              The rules for using our site and working with us, in plain English.
             </p>
             <p className="mt-3 text-sm text-muted">
               Effective Date: {effectiveDate}

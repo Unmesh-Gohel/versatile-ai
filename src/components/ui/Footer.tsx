@@ -93,12 +93,12 @@ export default function Footer() {
           <p className="text-xs text-muted">
             &copy; {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.
           </p>
-          <div className="flex gap-6">
+          <div className="flex gap-6 sm:mr-20">
             <Link href="/privacy" className="text-xs text-muted hover:text-primary transition-colors">
               Privacy Policy
             </Link>
             <Link href="/terms" className="text-xs text-muted hover:text-primary transition-colors">
-              Terms of Service
+              Terms and Conditions
             </Link>
           </div>
         </div>
