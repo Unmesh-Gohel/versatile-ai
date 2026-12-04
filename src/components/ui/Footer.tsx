@@ -73,7 +73,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2 text-sm text-muted">
                 <Phone className="h-4 w-4 text-primary" />
-                {SITE_CONFIG.phone}
+                <a href={`tel:+${SITE_CONFIG.phone.replace(/\D/g, "")}`} className="hover:text-primary">{SITE_CONFIG.phone}</a>
               </li>
               <li className="flex items-center gap-2 text-sm text-muted">
                 <MapPin className="h-4 w-4 text-primary" />

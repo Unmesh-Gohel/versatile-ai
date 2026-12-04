@@ -116,8 +116,8 @@ export default function BlogContent() {
 
           <div className="mt-16 rounded-3xl border border-border bg-surface/50 p-8 flex flex-col md:flex-row items-center gap-6 justify-between">
             <div>
-              <p className="text-lg font-semibold">I post new builds on LinkedIn</p>
-              <p className="text-muted">Comment the keyword on a post and I will send you the prompts and flows. Free.</p>
+              <p className="text-lg font-semibold">New builds go up on LinkedIn first</p>
+              <p className="text-muted">See how each system works, what it costs to run, and where it breaks.</p>
             </div>
             <a href={SITE_CONFIG.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#0a66c2] hover:bg-[#004182] px-6 py-3 text-sm font-semibold text-white">
               <LinkedInIcon className="h-4 w-4" /> Follow Unmesh

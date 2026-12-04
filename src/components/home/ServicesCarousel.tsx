@@ -120,7 +120,7 @@ export default function ServicesCarousel() {
               </div>
               <div className="relative">
                 <div className="absolute inset-0 -z-10 translate-x-3 translate-y-3 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 blur-xl" />
-                <Mockup kind={s.mockup} />
+                <Mockup kind={s.mockup} label={false} />
                 <p className="mt-2 text-[11px] text-muted text-right">Example screen</p>
               </div>
             </motion.div>

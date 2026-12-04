@@ -16,7 +16,7 @@ export const SERVICES: Service[] = [
     name: "Speed to Lead",
     headline: "Every lead gets an answer in under a minute.",
     pain: "Leads that wait an hour go cold. Many teams call back the next day.",
-    does: ["Replies by text and email in seconds", "Scores the lead and books the call", "Follows up 12 times so you don't have to remember"],
+    does: ["Replies by text and email in seconds", "Scores the lead and books the call", "Follows up 5 times so you don't have to remember"],
     mockup: "speed",
   },
   {

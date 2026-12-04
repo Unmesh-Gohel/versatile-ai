@@ -59,6 +59,10 @@ export async function POST(request: NextRequest) {
     const note = base.message || "(No message left)";
     const lead = { ...base, message: details ? `${note}\n\n---\n${details}` : note };
 
+    // Track whether the lead landed anywhere we can see it later. If every store fails,
+    // tell the visitor instead of showing "Got it" and losing the lead.
+    let saved = false;
+
     const supabase = getSupabaseAdmin();
     if (supabase) {
       const { error } = await supabase.from("contact_leads").insert({
@@ -77,10 +81,11 @@ export async function POST(request: NextRequest) {
           { status: 500 }
         );
       }
+      saved = true;
     }
 
     try {
-      await appendContactLeadRow(lead);
+      if (await appendContactLeadRow(lead)) saved = true;
     } catch (err) {
       console.error("Google Sheets sync failed:", err);
     }
@@ -108,6 +113,7 @@ export async function POST(request: NextRequest) {
           source: source ? `website (${source})` : "website",
         });
         const contactId = res.contact?.id;
+        if (contactId) saved = true;
         if (contactId) {
           await ghlClient
             .addNote(contactId, `Website lead${lead.service ? ` (${lead.service})` : ""}\n\n${lead.message}`)
@@ -118,6 +124,14 @@ export async function POST(request: NextRequest) {
       }
     } else {
       console.warn("GHL not configured: set GHL_API_KEY and GHL_LOCATION_ID to send leads to GoHighLevel.");
+    }
+
+    if (!saved && (supabase || ghlConfigured())) {
+      console.error("Lead not saved anywhere:", { name: lead.name, email: lead.email, source });
+      return NextResponse.json(
+        { error: "We could not save your message" },
+        { status: 502 }
+      );
     }
 
     console.log("New lead received:", {

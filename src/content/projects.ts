@@ -20,7 +20,7 @@ export type Project = {
   slug: string;
   title: string;
   industry: Industry;
-  status: "Built and tested" | "Running weekly" | "Open source" | "Internal tool";
+  status: "Built and tested" | "Running weekly" | "Internal tool";
   oneLiner: string;
   problem: string;
   build: string[];
@@ -58,7 +58,7 @@ export const PROJECTS: Project[] = [
     slug: "buyer-lead-scorer",
     title: "Buyer Lead Scorer + Cost Benefit Analyzer",
     industry: "Real Estate",
-    status: "Open source",
+    status: "Built and tested",
     oneLiner: "Upload a CRM export. See who buys in 30 days, what each lead is worth, and the case for automating follow up.",
     problem:
       "Agents sit on hundreds of buyer leads and treat them all the same. The hot ones go cold while the tire kickers get the calls.",
@@ -103,7 +103,7 @@ export const PROJECTS: Project[] = [
     slug: "contractor-crm",
     title: "Contractor CRM & Marketplace",
     industry: "Construction & Trades",
-    status: "Open source",
+    status: "Built and tested",
     oneLiner: "Home improvement CRM and marketplace with an AI assistant, near me search, and contractor payouts.",
     problem:
       "Homeowners can't find the right trade fast, and small contractors run their jobs out of texts and spreadsheets.",
@@ -215,7 +215,7 @@ export const PROJECTS: Project[] = [
     slug: "local-lead-scraper",
     title: "Local Business Lead Finder",
     industry: "B2B Services",
-    status: "Open source",
+    status: "Built and tested",
     oneLiner: "Type a keyword and a zip code. Get a list of local businesses with contacts and a personal opener.",
     problem:
       "Buying lead lists is expensive and stale. Building them by hand eats a whole day.",
@@ -231,7 +231,7 @@ export const PROJECTS: Project[] = [
       { label: "Input", value: "keyword + zip" },
       { label: "Output", value: "CSV" },
     ],
-    mockup: "leads",
+    mockup: "localleads",
   },
   {
     slug: "content-engine",
@@ -275,13 +275,13 @@ export const PROJECTS: Project[] = [
       { label: "Output", value: "Hooks library" },
       { label: "Dashboards", value: "4" },
     ],
-    mockup: "dashboard",
+    mockup: "hooks",
   },
   {
     slug: "medical-billing-agents",
     title: "AI Medical Billing System",
     industry: "Healthcare",
-    status: "Open source",
+    status: "Built and tested",
     oneLiner: "8 AI agents that cover billing end to end, from intake forms to coding, claims and denials.",
     problem:
       "Billing teams retype intake forms, hunt for codes, and chase denied claims by hand. Every mistake delays cash.",
@@ -295,7 +295,7 @@ export const PROJECTS: Project[] = [
     stack: ["Python", "FastAPI", "CrewAI", "RAG", "FHIR"],
     numbers: [
       { label: "Agents", value: "8" },
-      { label: "Built for", value: "HIPAA workflows" },
+      { label: "Built with", value: "Patient privacy in mind" },
       { label: "Coding", value: "ICD-10, CPT, HCPCS" },
     ],
     mockup: "agents",
@@ -304,7 +304,7 @@ export const PROJECTS: Project[] = [
     slug: "precinct-gap-finder",
     title: "NYC Precinct Gap Finder",
     industry: "Public Sector",
-    status: "Open source",
+    status: "Built and tested",
     oneLiner: "Scores all 77 NYPD precincts on 311 service gaps and writes a plain English brief for the worst ones.",
     problem:
       "City data is public but hard to read. Comparing precincts fairly means comparing the same complaint types.",

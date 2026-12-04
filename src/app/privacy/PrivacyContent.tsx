@@ -26,10 +26,6 @@ const sections = [
         text: "When you fill out a form on our site (like the contact form or the \"Build this for me\" form after a demo), we collect your name, your email, and your answers. If you give us your phone number or company name in a form, email or call, we collect that too.",
       },
       {
-        subtitle: "Chat bot conversations",
-        text: "If you use the chat bot on our site, we receive what you type so the bot can answer. The chat bot is run by an AI service. We do not ask for or need personal details in the chat.",
-      },
-      {
         subtitle: "Demos",
         text: "Our demos are previews. What you type into a demo is used to show you a sample result on the page. A demo does not send emails, texts or calls. Nothing from a demo reaches us unless you choose to send the \"Build this for me\" form.",
       },
@@ -83,7 +79,7 @@ const sections = [
         text: "We never sell your information. We only share it with the service providers we need to run our business, and only so they can do that job for us:",
       },
       {
-        text: "GoHighLevel, our customer system and email tool.\nOur website host.\nThe AI service that runs our chat bot.\nEmail and calendar tools we use to reply and book calls.",
+        text: "GoHighLevel, our customer system and email tool.\nOur website host.\nEmail and calendar tools we use to reply and book calls.",
       },
       {
         text: "We may also share information if the law requires it, or if we sell or merge the business. Phone numbers and text message consent are never shared for anyone's marketing (see section 5).",

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/ui/Footer";
-import ChatWidget from "@/components/chat/ChatWidget";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import { SITE_CONFIG } from "@/lib/constants";
 import "./globals.css";
@@ -60,7 +59,6 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
         </SmoothScroll>
-        <ChatWidget />
       </body>
     </html>
   );

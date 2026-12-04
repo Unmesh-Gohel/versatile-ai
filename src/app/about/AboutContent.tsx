@@ -45,17 +45,17 @@ export default function AboutContent() {
             <p>
               Big companies have IT teams to set up AI. Most small businesses
               don&apos;t. So the owner and a few key people end up doing the same
-              copy and paste work every week. That&apos;s who I build for.
+              copy and paste work every week. That&apos;s who we build for.
             </p>
             <p>
-              First I look at how work moves through your business. Where do leads
+              First we look at how work moves through your business. Where do leads
               wait? Where do people retype the same thing? Where do things get
-              dropped when it gets busy? Then I build a system for the worst spot,
+              dropped when it gets busy? Then we build a system for the worst spot,
               test it on your real data, and hand it over in your own accounts.
             </p>
             <p className="text-muted-light font-medium">
               Fixed price. You see the cost and the payback math before we start.
-              If it&apos;s not worth automating, I&apos;ll tell you.
+              If it&apos;s not worth automating, we&apos;ll tell you.
             </p>
           </motion.div>
         </div>

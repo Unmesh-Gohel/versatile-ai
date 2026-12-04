@@ -79,7 +79,7 @@ export const SERVICES = [
     id: "other",
     title: "Other",
     description:
-      "Got a problem that isn't on this list? Tell me about it. If it's worth automating, I'll build it.",
+      "Got a problem that isn't on this list? Tell us about it. If it's worth automating, we'll build it.",
     icon: "Sparkles",
   },
 ] as const;
