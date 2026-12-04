@@ -13,13 +13,13 @@ export default function Footer() {
           <div className="md:col-span-1">
             <Link href="/" className="flex items-center gap-2.5 mb-4">
               <Image
-                src="/logo.png"
-                alt={`${SITE_CONFIG.name} logo`}
-                width={40}
-                height={40}
-                className="h-9 w-9 object-contain"
+                src="/brand/logo-horizontal.svg"
+                alt={SITE_CONFIG.name}
+                width={161}
+                height={32}
+                className="h-8 w-auto"
+                unoptimized
               />
-              <span className="text-lg font-bold text-foreground">{SITE_CONFIG.name}</span>
             </Link>
             <p className="text-sm text-muted leading-relaxed">
               {SITE_CONFIG.description}
