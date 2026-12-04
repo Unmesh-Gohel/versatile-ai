@@ -8,6 +8,8 @@ import { LinkedInIcon } from "@/components/ui/icons";
 import { POSTS, getPost, readTime, sortedPosts, type Block } from "@/content/posts";
 import { SITE_CONFIG } from "@/lib/constants";
 import { formatDate } from "@/lib/utils";
+import { pageMeta } from "@/lib/seo";
+import { articleSchema, breadcrumbSchema, ldJson } from "@/lib/schema";
 
 export function generateStaticParams() {
   return POSTS.map((p) => ({ slug: p.slug }));
@@ -17,11 +19,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  return {
+  return pageMeta({
     title: post.title,
     description: post.excerpt,
-    openGraph: { title: post.title, description: post.excerpt, type: "article", publishedTime: post.date },
-  };
+    path: `/blog/${post.slug}`,
+    type: "article",
+    publishedTime: post.date,
+  });
 }
 
 function Render({ b }: { b: Block }) {
@@ -70,15 +74,26 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
   return (
     <div className="pt-24">
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(articleSchema(post))} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={ldJson(
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog" },
+            { name: post.title, path: `/blog/${post.slug}` },
+          ]),
+        )}
+      />
       <PageHero className="py-16 lg:py-20">
         <div className="max-w-3xl mx-auto">
           <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-muted hover:text-foreground"><ArrowLeft className="h-4 w-4" /> All posts</Link>
           <div className="mt-6"><span className="rounded-full bg-primary/10 border border-primary/20 px-3 py-1 text-xs font-semibold text-primary-light">{post.category}</span></div>
           <h1 className="mt-5 text-3xl sm:text-5xl font-bold tracking-tight leading-tight">{post.title}</h1>
           <div className="mt-5 flex items-center justify-center gap-4 text-sm text-muted">
-            <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" />{formatDate(post.date)}</span>
+            <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" /><time dateTime={post.date}>{formatDate(post.date)}</time></span>
             <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" />{readTime(post)}</span>
-            <span>by Unmesh Gohel</span>
+            <span>by <Link href="/about" rel="author" className="underline-offset-2 hover:underline hover:text-foreground">Unmesh Gohel</Link></span>
           </div>
         </div>
       </PageHero>
@@ -112,6 +127,11 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             </ul>
           </div>
         )}
+        <p className="mt-10 text-sm text-muted">
+          Want to see how this works in a real build?{" "}
+          <Link href="/portfolio" className="font-semibold text-primary hover:underline">See AI automation examples by industry</Link>{" "}
+          or read the <Link href="/#faq" className="font-semibold text-primary hover:underline">AI automation FAQ</Link>.
+        </p>
       </article>
 
       <section className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pb-8">

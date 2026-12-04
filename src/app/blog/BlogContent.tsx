@@ -36,7 +36,7 @@ export default function BlogContent() {
   return (
     <div className="pt-24">
       <PageHero>
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={pageHeroTransition}>
+        <motion.div initial={{ opacity: 1, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={pageHeroTransition}>
           <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 mb-4">
             Blog
           </span>
@@ -44,7 +44,7 @@ export default function BlogContent() {
             The builds, <span className="gradient-text">step by step.</span>
           </h1>
           <p className="mt-6 text-lg text-muted max-w-2xl mx-auto leading-relaxed">
-            How each system works, what it costs to run, and where most people get it wrong. Written for owners, not engineers.
+            How each AI automation system works, what it costs to run, and where most people get it wrong. Written for owners, not engineers.
           </p>
         </motion.div>
       </PageHero>
