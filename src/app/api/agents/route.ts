@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { SERVICES, SITE_CONFIG } from "@/lib/constants";
+import { SITE_CONFIG } from "@/lib/constants";
+import { SERVICES } from "@/content/services";
 
 const agentRequestSchema = z.object({
   action: z.enum(["get_services", "get_info", "submit_lead"]),
@@ -33,7 +34,7 @@ export async function POST(request: NextRequest) {
     switch (action) {
       case "get_services":
         return NextResponse.json({
-          services: SERVICES.map((s) => ({ id: s.id, title: s.title, description: s.description })),
+          services: SERVICES.map((s) => ({ id: s.id, title: s.name, description: s.headline })),
         });
 
       case "get_info":

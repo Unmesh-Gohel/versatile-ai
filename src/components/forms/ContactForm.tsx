@@ -11,7 +11,11 @@ import { cn } from "@/lib/utils";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
-const empty = { name: "", email: "", bottleneck: "", hours: "", teamSize: "", message: "", hp: "" };
+const empty = { name: "", email: "", phone: "", smsConsent: false, bottleneck: "", hours: "", teamSize: "", message: "", hp: "" };
+
+/** Shown next to the SMS box and saved with the lead as proof of consent. Keep in sync with Privacy section 5 and Terms section 4. */
+const SMS_CONSENT_TEXT =
+  "Yes, Versatile AI can text me about my request, appointments and projects. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.";
 
 const QUESTIONS = [
   {
@@ -82,7 +86,7 @@ export default function ContactForm() {
       const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, ...context, source: "contact-form" }),
+        body: JSON.stringify({ ...form, ...context, source: "contact-form", smsConsentText: form.smsConsent ? SMS_CONSENT_TEXT : undefined, page: window.location.href }),
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -128,6 +132,39 @@ export default function ContactForm() {
           <label htmlFor="email" className="block text-sm font-medium mb-1.5">Email</label>
           <input id="email" name="email" type="email" required autoComplete="email" value={form.email} onChange={onChange} className={input} placeholder="jane@company.com" />
         </div>
+      </div>
+
+      <div>
+        <label htmlFor="phone" className="block text-sm font-medium mb-1.5">
+          Phone <span className="text-muted font-normal">(optional)</span>
+        </label>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          required={form.smsConsent}
+          value={form.phone}
+          onChange={onChange}
+          className={input}
+          placeholder="(732) 555-0123"
+        />
+        <label htmlFor="smsConsent" className="mt-3 flex items-start gap-2.5 text-xs text-muted leading-relaxed cursor-pointer">
+          <input
+            id="smsConsent"
+            name="smsConsent"
+            type="checkbox"
+            checked={form.smsConsent}
+            onChange={(e) => setForm((f) => ({ ...f, smsConsent: e.target.checked }))}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--color-primary)]"
+          />
+          <span>
+            {SMS_CONSENT_TEXT} See our{" "}
+            <Link href="/privacy#sms" className="underline underline-offset-2 hover:text-primary">Privacy Policy</Link> and{" "}
+            <Link href="/terms#sms" className="underline underline-offset-2 hover:text-primary">Terms</Link>.
+          </span>
+        </label>
       </div>
       {QUESTIONS.map((q) => (
         <div key={q.key}>
