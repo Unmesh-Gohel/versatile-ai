@@ -1,9 +1,9 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Clock, Mail, MapPin, Phone } from "lucide-react";
-import ContactForm from "@/components/forms/ContactForm";
+import GhlForm from "@/components/forms/GhlForm";
 import PageHero from "@/components/ui/PageHero";
 import { LinkedInIcon } from "@/components/ui/icons";
 import { SITE_CONFIG } from "@/lib/constants";
@@ -18,7 +18,7 @@ const contactInfo = [
 ];
 
 const NEXT = [
-  { t: "You fill this out", d: "30 seconds. Your name, your email, and three quick taps on what is eating your week." },
+  { t: "You fill this out", d: "30 seconds. Tell us who you are and what is eating your week." },
   { t: "We prep before the call", d: "We look at your site and tools so the call isn't wasted on basics." },
   { t: "30 minute audit call", d: "We find the leak, do the hours math, and show you how we'd fix it." },
   { t: "Your quote", d: "If it's worth building, you get a scope and a price. If not, we say so." },
@@ -82,9 +82,7 @@ export default function ContactContent() {
               transition={{ ...scrollTransition, ease: scrollEase }}
               className="lg:col-span-3 rounded-3xl border border-border bg-surface/60 p-6 sm:p-8 order-1"
             >
-              <Suspense fallback={<div className="h-96" />}>
-                <ContactForm />
-              </Suspense>
+              <GhlForm />
             </motion.div>
 
             <div className="lg:col-span-2 space-y-8 order-2">

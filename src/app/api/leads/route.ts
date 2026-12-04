@@ -20,25 +20,8 @@ const leadSchema = z.object({
   budget: opt,
   source: opt,
   offer: opt,
-  // SMS opt-in from the contact form. Unchecked by default and never required.
-  smsConsent: z.boolean().optional(),
-  smsConsentText: z.string().max(1000).optional(),
-  page: opt,
   hp: z.string().optional(), // honeypot
-}).refine((d) => !d.smsConsent || (d.phone ?? "").replace(/\D/g, "").length >= 10, {
-  message: "Add a phone number to get texts",
-  path: ["phone"],
 });
-
-/** US numbers typed as 10 digits (or 1 + 10) become +1XXXXXXXXXX. Anything else is passed through as typed. */
-function normalizePhone(raw?: string) {
-  const v = raw?.trim();
-  if (!v) return undefined;
-  const digits = v.replace(/\D/g, "");
-  if (digits.length === 10) return `+1${digits}`;
-  if (digits.length === 11 && digits.startsWith("1")) return `+${digits}`;
-  return v;
-}
 
 export async function POST(request: NextRequest) {
   try {
@@ -52,9 +35,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { hp, website, teamSize, hours, bottleneck, budget, source, offer, smsConsent, smsConsentText, page, ...rest } = parsed.data;
-    const base = { ...rest, phone: normalizePhone(rest.phone) };
-    const consentAt = new Date().toISOString();
+    const { hp, website, teamSize, hours, bottleneck, budget, source, offer, ...base } = parsed.data;
 
     // Bots fill hidden fields. Pretend success, save nothing.
     if (hp) {
@@ -69,15 +50,6 @@ export async function POST(request: NextRequest) {
       ["Budget", budget],
       ["Source", source],
       ["Offer", offer],
-      ["Phone", base.phone],
-      [
-        "SMS consent",
-        smsConsent
-          ? `YES, checked on ${page || "website form"} at ${consentAt}. Text shown: "${smsConsentText ?? ""}"`
-          : base.phone
-            ? "NO (gave a phone number but did not opt in to texts)"
-            : undefined,
-      ],
     ]
       .filter(([, v]) => v)
       .map(([k, v]) => `${k}: ${v}`)
@@ -130,7 +102,6 @@ export async function POST(request: NextRequest) {
           companyName: lead.company || undefined,
           tags: [
             "website-lead",
-            smsConsent ? "sms-opt-in" : "",
             source ? tag(source) : "",
             lead.service ? tag(lead.service) : "",
             bottleneck ? tag(`need:${bottleneck}`) : "",
