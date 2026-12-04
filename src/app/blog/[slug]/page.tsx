@@ -92,8 +92,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         {post.keyword && (
           <div className="mt-12 rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/10 to-accent/10 p-6 flex flex-col sm:flex-row gap-5 sm:items-center">
             <div className="flex-1">
-              <div className="font-bold text-lg text-foreground">Want the files behind this build?</div>
-              <div className="text-muted text-sm mt-1">Comment <b className="text-foreground">{post.keyword}</b> on my LinkedIn post and I will send them. Or just ask on a call.</div>
+              <div className="font-bold text-lg text-foreground">Want this built for your business?</div>
+              <div className="text-muted text-sm mt-1">Book a free 30 minute audit and we will show you how it would work with your tools. Or follow along on LinkedIn for more builds.</div>
             </div>
             <div className="flex gap-2 shrink-0">
               <a href={SITE_CONFIG.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#0a66c2] px-4 py-2.5 text-sm font-semibold text-white"><LinkedInIcon className="h-4 w-4" /> LinkedIn</a>

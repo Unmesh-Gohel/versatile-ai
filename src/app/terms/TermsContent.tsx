@@ -28,16 +28,12 @@ const sections = [
     ],
   },
   {
-    id: "demos-chat",
-    title: "3. Demos, Chat Bot and Free Audit",
+    id: "demos",
+    title: "3. Demos and Free Audit",
     content: [
       {
         subtitle: "Demos",
         text: "The demos on our site use sample data. They show what a system could do. They do not send real emails, texts or calls, and results on the page are examples, not promises.",
-      },
-      {
-        subtitle: "Chat bot",
-        text: "Our chat bot is AI. It can be wrong. It cannot give prices, make promises or sign you up for anything. For anything important, talk to us directly.",
       },
       {
         subtitle: "Free audit",

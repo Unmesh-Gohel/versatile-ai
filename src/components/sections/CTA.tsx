@@ -27,7 +27,7 @@ export default function CTA() {
                 Find your biggest <span className="gradient-text">time leak.</span>
               </h2>
               <p className="mt-4 text-lg text-muted-light max-w-xl">
-                Book a free 30 minute audit. You leave with a plan, whether you hire me or not.
+                Book a free 30 minute audit. You leave with a plan, whether you hire us or not.
               </p>
               <ul className="mt-6 space-y-2 text-muted-light">
                 {["Your top 3 time sucks, ranked", "What they cost you each week", "How to fix them with tools you already pay for"].map((t) => (
@@ -40,7 +40,7 @@ export default function CTA() {
                   <ArrowRight className="h-4 w-4" />
                 </Button>
                 <Button href="/contact" variant="secondary" size="lg">
-                  Contact me for pricing
+                  Contact us for pricing
                 </Button>
               </div>
             </div>

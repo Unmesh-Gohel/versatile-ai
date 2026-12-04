@@ -535,7 +535,7 @@ const content: DemoDef = {
       result: (
         <div className="space-y-3">
           <Box title="LinkedIn">
-            <Quote>{`${hook}\n\n${point}.\n\nThe fix isn't more people. It's a system that never sleeps.\n\nComment "INBOX" and I'll send you the build.`}</Quote>
+            <Quote>{`${hook}\n\n${point}.\n\nThe fix isn't more people. It's a system that never sleeps.\n\nComment "INBOX" if you want one for your business.`}</Quote>
           </Box>
           <Box title="Email subject">
             <Quote>{`${v.topic} (and the 5 minute fix)`}</Quote>

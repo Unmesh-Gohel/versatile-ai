@@ -102,7 +102,7 @@ export default function ContactForm() {
         <CheckCircle className="h-16 w-16 text-emerald-500 mb-4" />
         <h3 className="text-2xl font-bold mb-2">Got it. Talk soon.</h3>
         <p className="text-muted max-w-md">
-          Unmesh reads every one of these himself. Expect a reply within 1 business day.
+          We read every one of these ourselves. Expect a reply within 1 business day.
         </p>
         <button onClick={() => setState("idle")} className="mt-6 text-sm text-primary hover:text-primary-light transition-colors">
           Send another message

@@ -83,7 +83,7 @@ export function Offers() {
         <SectionHeading
           badge="Ways to work together"
           title="Three ways to buy back your time"
-          description="Every business is different, so every quote is too. Tell me what eats your week and I will send you a price and the payback math before you commit."
+          description="Every business is different, so every quote is too. Tell us what eats your week and we will send you a price and the payback math before you commit."
         />
         <div className="mt-14 grid md:grid-cols-3 gap-6">
           {OFFERS.map((o) => {
@@ -100,7 +100,7 @@ export function Offers() {
                   <span className="absolute -top-3 left-7 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white">Recommended</span>
                 )}
                 <div className="text-sm font-semibold text-primary-light">{o.name}</div>
-                <div className="mt-2 text-2xl font-bold">Contact me for pricing</div>
+                <div className="mt-2 text-2xl font-bold">Contact us for pricing</div>
                 <div className="mt-2 font-medium">{o.tagline}</div>
                 <p className="mt-3 text-sm text-muted"><b className="text-muted-light">Best if:</b> {o.for}</p>
                 <ul className="mt-6 space-y-3 text-sm flex-1">
@@ -138,7 +138,7 @@ export function FounderAd() {
             <div className="text-sm text-primary-light font-semibold">You work with the person who builds it</div>
             <h3 className="mt-1 text-2xl font-bold">{FOUNDER.name} - Founder</h3>
             <p className="mt-2 text-muted max-w-2xl">
-              I post the systems I build on LinkedIn. The prompts, the n8n flows, the cost math. No fluff.
+              Unmesh posts the systems we build on LinkedIn. The prompts, the n8n flows, the cost math. No fluff.
             </p>
           </div>
           <a

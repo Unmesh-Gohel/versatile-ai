@@ -38,7 +38,7 @@ export const POSTS: Post[] = [
     slug: "follow-up-machine",
     title: "Sales dies at follow up number two",
     excerpt:
-      "Most deals need more than one follow up. Most people stop after one or two. Here is the 12 touch machine that never forgets.",
+      "Most deals need more than one follow up. Most people stop after one or two. Here is the 5 touch machine that never forgets.",
     date: "2026-08-31",
     category: "Sales",
     keyword: "FOLLOW",
@@ -57,7 +57,7 @@ export const POSTS: Post[] = [
           "No reply by day 14? The lead moves to a 90 day nurture.",
         ],
       },
-      { type: "p", text: "Write once. Runs forever. 12 touches. Zero reminders. Zero sticky notes." },
+      { type: "p", text: "Write once. Runs forever. 5 touches. Zero reminders. Zero sticky notes." },
       { type: "list", items: ["Tools: n8n, GoHighLevel, Claude for the personal line", "Run cost: pennies per lead"] },
       { type: "h2", text: "The stop rule matters most" },
       { type: "p", text: "Bad sequences keep texting people who already replied. One check kills the sequence the second someone answers." },

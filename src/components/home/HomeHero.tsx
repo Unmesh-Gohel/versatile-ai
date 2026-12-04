@@ -13,7 +13,7 @@ const FEED = [
   { t: "Weekly status sent", d: "3 projects · 1 red, 1 yellow" },
   { t: "Refund email escalated", d: "info@ · Teams alert to owner" },
   { t: "LinkedIn post drafted", d: "From Monday's 20 min recording" },
-  { t: "12th follow up sent", d: "Stopped 2 others that replied" },
+  { t: "5th follow up sent", d: "Stopped 2 others that replied" },
   { t: "Contract renewal caught", d: "Cancel window closes in 9 days" },
 ];
 

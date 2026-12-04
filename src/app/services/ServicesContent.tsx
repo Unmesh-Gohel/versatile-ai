@@ -15,10 +15,10 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 };
 
 const processSteps = [
-  { step: "01", title: "Free audit call", description: "30 minutes. You tell me what eats your week. I find the task that costs you the most." },
-  { step: "02", title: "Plan and price", description: "I map how the system will work with your tools. You get a clear quote and the payback math." },
-  { step: "03", title: "Build and test", description: "I build it myself and test it on your real data. You see progress as it comes together." },
-  { step: "04", title: "Launch and tune", description: "It goes live in your accounts. I watch the first weeks closely and fix what needs fixing." },
+  { step: "01", title: "Free audit call", description: "30 minutes. You tell us what eats your week. We find the task that costs you the most." },
+  { step: "02", title: "Plan and price", description: "We map how the system will work with your tools. You get a clear quote and the payback math." },
+  { step: "03", title: "Build and test", description: "The founder builds it and tests it on your real data. You see progress as it comes together." },
+  { step: "04", title: "Launch and tune", description: "It goes live in your accounts. We watch the first weeks closely and fix what needs fixing." },
 ];
 
 export default function ServicesContent() {
@@ -30,10 +30,10 @@ export default function ServicesContent() {
               Services
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
-              What I can <span className="gradient-text">build for you</span>
+              What we can <span className="gradient-text">build for you</span>
             </h1>
             <p className="mt-6 text-lg text-muted max-w-2xl mx-auto leading-relaxed">
-              Pick the job that eats the most hours. I build a system that does it for you.
+              Pick the job that eats the most hours. We build a system that does it for you.
             </p>
         </motion.div>
       </PageHero>
