@@ -104,7 +104,7 @@ export default function ChatWidget() {
           >
             <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-surface-light">
               <div className="flex items-center gap-2">
-                <Image src="/logo.png" alt="Versatile AI" width={32} height={32} className="h-8 w-8 object-contain" />
+                <Image src="/brand/app-icon.svg" alt="Versatile AI" width={32} height={32} className="h-8 w-8" unoptimized />
                 <div>
                   <p className="text-sm font-semibold text-foreground">Versatile AI</p>
                   <p className="text-[10px] text-emerald-600">Online</p>
