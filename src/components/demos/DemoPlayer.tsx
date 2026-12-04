@@ -281,7 +281,11 @@ function DemoLeadForm({ demo, values }: { demo: DemoDef; values: Values }) {
   return (
     <form onSubmit={submit} className="rounded-xl border border-border bg-background/60 p-4">
       <p className="text-sm font-semibold">Want this running on your tools?</p>
-      <p className="mt-0.5 text-xs text-muted">Leave your details and we will reach out. That is the only thing this sends.</p>
+      <p className="mt-0.5 text-xs text-muted">
+        Leave your details and we will reach out. That is the only thing this sends. See our{" "}
+        <a href="/privacy" className="underline underline-offset-2 hover:text-primary">Privacy Policy</a> and{" "}
+        <a href="/terms" className="underline underline-offset-2 hover:text-primary">Terms</a>.
+      </p>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         <input required placeholder="Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={input} aria-label="Name" />
         <input required type="email" placeholder="Work email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={input} aria-label="Work email" />

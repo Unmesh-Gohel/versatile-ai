@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { CheckCircle, Loader2, Send } from "lucide-react";
 import { SERVICES, OFFERS } from "@/content/services";
 import { PROJECTS } from "@/content/projects";
@@ -167,7 +168,11 @@ export default function ContactForm() {
           <><Send className="h-4 w-4" /> Send it</>
         )}
       </button>
-      <p className="text-xs text-muted">No spam. We only use this to reply to you.</p>
+      <p className="text-xs text-muted">
+        No spam. We only use this to reply to you. By sending, you agree to our{" "}
+        <Link href="/privacy" className="underline underline-offset-2 hover:text-primary">Privacy Policy</Link> and{" "}
+        <Link href="/terms" className="underline underline-offset-2 hover:text-primary">Terms</Link>.
+      </p>
     </form>
   );
 }
