@@ -12,6 +12,7 @@
     "@ai-sdk/anthropic": "^3.0.68",
     "@ai-sdk/openai": "^3.0.52",
     "@supabase/supabase-js": "^2.104.0",
+    "@vercel/analytics": "^2.0.1",
     "ai": "^6.0.154",
     "framer-motion": "^12.38.0",
     "google-auth-library": "^10.6.2",
