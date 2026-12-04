@@ -152,7 +152,7 @@ export default function TermsContent() {
     <div className="pt-24">
       <PageHero>
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 1, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={pageHeroTransition}
         >

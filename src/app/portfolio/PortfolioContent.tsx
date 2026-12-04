@@ -142,7 +142,7 @@ export default function PortfolioContent() {
   return (
     <div className="pt-24">
       <PageHero>
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={pageHeroTransition}>
+        <motion.div initial={{ opacity: 1, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={pageHeroTransition}>
           <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 mb-4">
             Portfolio
           </span>
@@ -150,7 +150,7 @@ export default function PortfolioContent() {
             {PROJECTS.length} systems built. <span className="gradient-text">Pick your industry.</span>
           </h1>
           <p className="mt-6 text-lg text-muted max-w-2xl mx-auto leading-relaxed">
-            Every build here is real, tested and documented with its cost math. No made up case studies. Press &ldquo;Try the demo&rdquo; on any build to run it with sample data.
+            Every AI automation build here is real, tested and documented with its cost math. No made up case studies. Press &ldquo;Try the demo&rdquo; on any build to run it with sample data.
           </p>
           <div className="mt-6 flex justify-center">
             <DemoButton demoId="speed-to-lead" label="Try the Speed to Lead demo" />

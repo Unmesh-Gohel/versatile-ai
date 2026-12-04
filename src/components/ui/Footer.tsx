@@ -77,7 +77,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2 text-sm text-muted">
                 <MapPin className="h-4 w-4 text-primary" />
-                Woodbridge, NJ
+                Woodbridge, NJ · Serving the US
               </li>
               <li>
                 <a href={SITE_CONFIG.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-muted hover:text-primary transition-colors">
@@ -94,6 +94,9 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.
           </p>
           <div className="flex gap-6 sm:mr-20">
+            <Link href="/#faq" className="text-xs text-muted hover:text-primary transition-colors">
+              FAQ
+            </Link>
             <Link href="/privacy" className="text-xs text-muted hover:text-primary transition-colors">
               Privacy Policy
             </Link>

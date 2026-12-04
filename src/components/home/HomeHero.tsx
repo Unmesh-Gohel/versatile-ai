@@ -92,23 +92,16 @@ export default function HomeHero() {
             </span>
           </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.05 }}
+          {/* Plain h1 and p (no fade in) so the main text paints right away. Better LCP. */}
+          <h1
             className="mt-6 text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05]"
           >
             Stop hiring people to do <span className="gradient-text">robot work.</span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.12 }}
-            className="mt-6 text-lg sm:text-xl text-muted-light max-w-xl leading-relaxed"
-          >
-            We find the busywork eating 5+ hours of your team&apos;s week. Then we build AI systems that do it for you.
-          </motion.p>
+          <p className="mt-6 text-lg sm:text-xl text-muted-light max-w-xl leading-relaxed">
+            We&apos;re an AI automation agency for growing US businesses. We find the busywork eating 5+ hours of your team&apos;s week. Then we build AI systems that do it for you.
+          </p>
 
           <motion.ul
             initial={{ opacity: 0 }}
