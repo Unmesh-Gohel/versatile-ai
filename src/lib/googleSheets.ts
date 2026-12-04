@@ -45,9 +45,10 @@ function getSheetsConfig():
  * Appends one row to the configured spreadsheet. Best-effort: throws on failure so callers can log.
  * Requires the sheet to be shared with the service account email (Editor).
  */
-export async function appendContactLeadRow(lead: ContactLeadRow): Promise<void> {
+/** Appends the lead. Returns false when Sheets is not configured, true when the row was written. */
+export async function appendContactLeadRow(lead: ContactLeadRow): Promise<boolean> {
   const config = getSheetsConfig();
-  if (!config) return;
+  if (!config) return false;
 
   const key =
     typeof config.credentials.private_key === "string"
@@ -95,4 +96,5 @@ export async function appendContactLeadRow(lead: ContactLeadRow): Promise<void> 
     const text = await res.text();
     throw new Error(`Sheets API ${res.status}: ${text.slice(0, 500)}`);
   }
+  return true;
 }

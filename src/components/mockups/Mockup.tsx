@@ -18,7 +18,9 @@ export type MockupKind =
   | "content"
   | "dashboard"
   | "agents"
-  | "speed";
+  | "speed"
+  | "hooks"
+  | "localleads";
 
 export function MockupFrame({
   title,
@@ -93,7 +95,6 @@ function Leads() {
           ))}
         </tbody>
       </table>
-      <p className="mt-2 text-[10px] text-muted">Sample data</p>
     </div>
   );
 }
@@ -130,7 +131,6 @@ function Scorer() {
       <div className="mt-3 rounded-lg border border-primary/30 bg-primary/10 p-2 text-muted-light">
         Commission at risk in Hot leads: <b className="text-foreground">$41,600</b>. Payback on follow up automation: <b className="text-foreground">5 weeks</b>.
       </div>
-      <p className="text-[10px] text-muted">Sample data</p>
     </div>
   );
 }
@@ -326,6 +326,58 @@ function Speed() {
   );
 }
 
+function Hooks() {
+  const rows = [
+    ["\"I quit hiring for this\"", "Hook", "3.4x avg views"],
+    ["Before / after of one workflow", "Format", "2.8x avg views"],
+    ["Cost math in the first 5 sec", "Hook", "2.1x avg views"],
+    ["Tool list carousels", "Topic", "0.6x avg views"],
+  ] as const;
+  return (
+    <div className="space-y-3">
+      <div className="flex gap-2"><Stat label="Channels" value="12" /><Stat label="Videos read" value="240" /><Stat label="Hooks saved" value="38" /></div>
+      <div className="space-y-1.5">
+        {rows.map((r) => (
+          <div key={r[0]} className="flex items-center justify-between gap-2 rounded-lg border border-border bg-surface/80 px-2 py-1.5">
+            <span className="truncate text-foreground">{r[0]}</span>
+            <span className="flex shrink-0 items-center gap-1.5"><Pill c={blue}>{r[1]}</Pill><span className={cn("font-semibold", r[2].startsWith("0") ? "text-rose-600" : "text-emerald-700")}>{r[2]}</span></span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function LocalLeads() {
+  const rows = [
+    ["Main St Plumbing", "08830", "Phone, email", "Ready"],
+    ["Edison Auto Care", "08817", "Phone", "Ready"],
+    ["Clean Smile Dental", "08830", "Phone, email", "Ready"],
+    ["Raritan HVAC Co", "08863", "Website only", "Enrich"],
+  ] as const;
+  return (
+    <div>
+      <div className="mb-3 rounded-lg border border-border bg-surface/80 px-2 py-1.5 text-muted-light">Search: <b className="text-foreground">plumber, dentist, hvac</b> near <b className="text-foreground">08830</b></div>
+      <table className="w-full">
+        <thead className="text-muted">
+          <tr className="text-left"><th className="font-medium pb-1">Business</th><th className="font-medium hidden sm:table-cell">Zip</th><th className="font-medium">Contact</th><th className="font-medium">Status</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r[0]} className="border-t border-border/70">
+              <td className="py-1.5 text-foreground">{r[0]}</td>
+              <td className="hidden sm:table-cell text-muted">{r[1]}</td>
+              <td className="text-muted-light">{r[2]}</td>
+              <td><Pill c={r[3] === "Ready" ? green : yellow}>{r[3]}</Pill></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-2 text-muted-light">Export: leads.csv with a personal opener per row</p>
+    </div>
+  );
+}
+
 const MAP: Record<MockupKind, { title: string; C: () => React.ReactElement }> = {
   leads: { title: "lead-engine / weekly run", C: Leads },
   scorer: { title: "buyer-lead-scorer", C: Scorer },
@@ -339,13 +391,17 @@ const MAP: Record<MockupKind, { title: string; C: () => React.ReactElement }> = 
   dashboard: { title: "insights / dashboard", C: Dashboard },
   agents: { title: "billing-agents / status", C: Agents },
   speed: { title: "speed-to-lead / timeline", C: Speed },
+  hooks: { title: "creator-research / hooks", C: Hooks },
+  localleads: { title: "lead-finder / results", C: LocalLeads },
 };
 
-export default function Mockup({ kind, className }: { kind: MockupKind; className?: string }) {
+/** Every coded screen uses made up names and numbers, so it is labeled "Sample data" unless the caller labels it. */
+export default function Mockup({ kind, className, label = true }: { kind: MockupKind; className?: string; label?: boolean }) {
   const { title, C } = MAP[kind];
   return (
     <MockupFrame title={title} className={className}>
       <C />
+      {label && <p className="mt-2 text-[10px] text-muted">Sample data</p>}
     </MockupFrame>
   );
 }

@@ -58,7 +58,7 @@ export const POSTS: Post[] = [
         ],
       },
       { type: "p", text: "Write once. Runs forever. 12 touches. Zero reminders. Zero sticky notes." },
-      { type: "list", items: ["Tools: n8n, GoHighLevel, Claude for the personal line", "Build time: 2 days", "Run cost: pennies per lead"] },
+      { type: "list", items: ["Tools: n8n, GoHighLevel, Claude for the personal line", "Run cost: pennies per lead"] },
       { type: "h2", text: "The stop rule matters most" },
       { type: "p", text: "Bad sequences keep texting people who already replied. One check kills the sequence the second someone answers." },
       { type: "quote", text: "Most sales problems are not skill problems. They are memory problems. Machines remember better than you do." },
@@ -73,7 +73,7 @@ export const POSTS: Post[] = [
     category: "Sales",
     keyword: "SCORE",
     body: [
-      { type: "p", text: "A call with the wrong person costs you 45 minutes. Two a day and you burn 7 hours a week. Nobody pays you for those hours." },
+      { type: "p", text: "A call with the wrong person costs you 45 minutes. Two a day and you burn 7.5 hours a week. Nobody pays you for those hours." },
       { type: "p", text: "So I built a scoring step before anything reaches my calendar." },
       { type: "h2", text: "How the build works" },
       {
@@ -88,7 +88,7 @@ export const POSTS: Post[] = [
         ],
       },
       { type: "p", text: "No lead gets thrown away. Weak fits go to a slower track instead of your calendar." },
-      { type: "list", items: ["Tools: n8n, a CRM, the Claude API", "Build time: one weekend"] },
+      { type: "list", items: ["Tools: n8n, a CRM, the Claude API"] },
       { type: "h2", text: "Two numbers move fast" },
       { type: "p", text: "Show rate goes up, because the people booking care. Close rate goes up for the same reason." },
       { type: "quote", text: "Chasing everyone is how you stay busy and broke." },
@@ -98,7 +98,7 @@ export const POSTS: Post[] = [
     slug: "post-call-admin-killer",
     title: "Your 30 minute sales call costs you 75 minutes",
     excerpt:
-      "Sales people spend most of the week on work that is not selling. I automated the whole tail end of a call: notes, CRM, recap, proposal.",
+      "Sales reps say 70% of their time goes to work that is not selling. I automated the whole tail end of a call: notes, CRM, recap, proposal.",
     date: "2026-09-04",
     category: "Sales",
     keyword: "CLOSER",
@@ -120,6 +120,9 @@ export const POSTS: Post[] = [
       { type: "p", text: "You review and hit send. Total time: 4 minutes. Nothing goes out without your eyes on the draft. The system writes. You keep the judgment." },
       { type: "h2", text: "The math" },
       { type: "p", text: "20 calls a month at 45 minutes of admin is 15 hours. Take 13 of those hours back and you run more calls. More calls with the same effort is how one person beats a team." },
+    ],
+    sources: [
+      { label: "70% of rep time on non-selling tasks: Salesforce State of Sales, 6th edition (2024), 5,500 sales pros", url: "https://www.salesforce.com/news/stories/sales-ai-statistics-2024/" },
     ],
   },
   {
@@ -145,7 +148,7 @@ export const POSTS: Post[] = [
           "The caller gets a confirmation text before the call ends.",
         ],
       },
-      { type: "list", items: ["Tools: n8n, GoHighLevel, a voice agent, the Claude API", "Build time: about a week", "Run cost: pennies per minute of talk time"] },
+      { type: "list", items: ["Tools: n8n, GoHighLevel, a voice agent, the Claude API", "Run cost: pennies per minute of talk time"] },
       { type: "h2", text: "The one thing most people get wrong" },
       { type: "p", text: "They make the agent sell. Wrong job. The agent books and routes. Humans close." },
       { type: "quote", text: "Your phone is the front door of your business. Right now yours is locked half the day." },
@@ -235,7 +238,7 @@ export const POSTS: Post[] = [
           "You edit for 20 minutes and schedule the week.",
         ],
       },
-      { type: "list", items: ["Tools: n8n, the Claude API, GoHighLevel for email", "Build time: a weekend", "Run cost: under $20 a month"] },
+      { type: "list", items: ["Tools: n8n, the Claude API, GoHighLevel for email", "Run cost: under $20 a month"] },
       { type: "quote", text: "Content is not a writing problem. It is a packaging problem. Record once. Package five times." },
     ],
     sources: [
@@ -247,7 +250,7 @@ export const POSTS: Post[] = [
     slug: "make-less-squeeze-more",
     title: "Making more content is the slowest way to grow",
     excerpt:
-      "46% of marketers say repurposing beats making new content. Here is the squeeze framework I run on every idea.",
+      "46% of marketers say repurposing gets better results than making new content. Here is the squeeze framework I run on every idea.",
     date: "2026-09-16",
     category: "Content",
     keyword: "REMIX",
@@ -265,7 +268,7 @@ export const POSTS: Post[] = [
           "Nothing gets made once and buried.",
         ],
       },
-      { type: "p", text: "94% of marketers repurpose content. 65% say it is their most cost effective play." },
+      { type: "p", text: "94% of marketers repurpose content. 46% say it gets them the best results, more than making new content (33%). 65% say it is their most cost effective play." },
       { type: "quote", text: "Make less. Squeeze more." },
     ],
     sources: [{ label: "46% / 33% / 65%: ReferralRock content repurposing survey", url: "https://referralrock.com/blog/content-repurposing-tips-from-experts/" }],

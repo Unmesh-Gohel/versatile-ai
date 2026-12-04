@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 /** Button that opens a system's interactive demo in a modal. */
 export default function DemoButton({
   demoId,
-  label = "Try the live demo",
+  label = "Try the demo",
   className,
   onOpenChange,
 }: {
@@ -89,7 +89,7 @@ export default function DemoButton({
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <span className="text-xs font-semibold uppercase tracking-wider text-primary-light">Live demo</span>
+                      <span className="text-xs font-semibold uppercase tracking-wider text-primary-light">Demo with sample data</span>
                       <h2 className="mt-1 text-xl sm:text-2xl font-bold">{demo.title}</h2>
                     </div>
                     <button onClick={() => set(false)} aria-label="Close demo" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border text-muted hover:text-foreground">

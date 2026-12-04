@@ -231,7 +231,7 @@ export const PROJECTS: Project[] = [
       { label: "Input", value: "keyword + zip" },
       { label: "Output", value: "CSV" },
     ],
-    mockup: "leads",
+    mockup: "localleads",
   },
   {
     slug: "content-engine",
@@ -275,7 +275,7 @@ export const PROJECTS: Project[] = [
       { label: "Output", value: "Hooks library" },
       { label: "Dashboards", value: "4" },
     ],
-    mockup: "dashboard",
+    mockup: "hooks",
   },
   {
     slug: "medical-billing-agents",

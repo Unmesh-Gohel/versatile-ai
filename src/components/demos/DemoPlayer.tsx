@@ -172,7 +172,7 @@ export default function DemoPlayer({ demo, compact = false }: { demo: DemoDef; c
             <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
           </span>
-          <span className="ml-1 truncate font-mono text-[11px] text-muted">{demo.id} / live run</span>
+          <span className="ml-1 truncate font-mono text-[11px] text-muted">{demo.id} / sample run</span>
           {running && (
             <span className="ml-auto inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700">
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" /> running

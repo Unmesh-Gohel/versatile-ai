@@ -6,6 +6,7 @@ import Link from "next/link";
 import { CheckCircle, Loader2, Send } from "lucide-react";
 import { SERVICES, OFFERS } from "@/content/services";
 import { PROJECTS } from "@/content/projects";
+import { SITE_CONFIG } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 type FormState = "idle" | "submitting" | "success" | "error";
@@ -155,7 +156,12 @@ export default function ContactForm() {
         />
       </div>
 
-      {state === "error" && <p className="text-sm text-rose-600">{error}. Please try again or email us directly.</p>}
+      {state === "error" && (
+        <p className="text-sm text-rose-600">
+          {error}. Please try again or email{" "}
+          <a href={`mailto:${SITE_CONFIG.email}`} className="underline underline-offset-2">{SITE_CONFIG.email}</a>.
+        </p>
+      )}
 
       <button
         type="submit"

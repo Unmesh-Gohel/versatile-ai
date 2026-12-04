@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Target, Mail, PenTool, Mic, Bot, Workflow, Plug, Sparkles, ArrowRight, CheckCircle } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -16,7 +17,7 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 const processSteps = [
   { step: "01", title: "Free audit call", description: "30 minutes. You tell me what eats your week. I find the task that costs you the most." },
   { step: "02", title: "Plan and price", description: "I map how the system will work with your tools. You get a clear quote and the payback math." },
-  { step: "03", title: "Build & Test", description: "I build it myself and test it on your real data. You see progress as it comes together." },
+  { step: "03", title: "Build and test", description: "I build it myself and test it on your real data. You see progress as it comes together." },
   { step: "04", title: "Launch and tune", description: "It goes live in your accounts. I watch the first weeks closely and fix what needs fixing." },
 ];
 
@@ -49,9 +50,9 @@ export default function ServicesContent() {
                   </div>
                   <h3 className="text-xl font-bold mb-3">{service.title}</h3>
                   <p className="text-muted leading-relaxed mb-4">{service.description}</p>
-                  <div className="flex items-center gap-1 text-primary text-sm font-medium group-hover:gap-2 transition-all">
-                    Learn more <ArrowRight className="h-4 w-4" />
-                  </div>
+                  <Link href="/contact?offer=audit" className="inline-flex items-center gap-1 text-primary text-sm font-medium hover:gap-2 transition-all">
+                    Ask about this <ArrowRight className="h-4 w-4" />
+                  </Link>
                 </motion.div>
               );
             })}
@@ -94,7 +95,7 @@ export default function ServicesContent() {
           </div>
           <div className="mt-10 text-center">
             <Button href="/contact" size="lg">
-              Get a Custom Quote <ArrowRight className="h-4 w-4" />
+              Get a custom quote <ArrowRight className="h-4 w-4" />
             </Button>
           </div>
         </div>
