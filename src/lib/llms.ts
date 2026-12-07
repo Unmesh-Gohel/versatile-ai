@@ -3,7 +3,8 @@
  * Built from the same content files as the pages, so it never drifts from the site.
  */
 import { FOUNDER, SITE_CONFIG } from "@/lib/constants";
-import { SERVICES } from "@/content/services";
+import { OFFERS, SERVICES } from "@/content/services";
+import { SERVICE_DETAILS } from "@/content/serviceDetails";
 import { PROJECTS } from "@/content/projects";
 import { sortedPosts, type Block } from "@/content/posts";
 import { FAQS } from "@/content/faq";
@@ -22,14 +23,22 @@ function header() {
     `- Founder: ${FOUNDER.name} (${U}/about), ${FOUNDER.linkedin}`,
     `- Location: ${locality}, ${region}, USA. Serves clients across the US, remotely.`,
     `- Contact: ${SITE_CONFIG.email}, ${SITE_CONFIG.phone}, ${U}/contact`,
-    "- Pricing: fixed price per build, quoted after a free 30 minute audit. No public price list.",
+    `- Pricing: fixed price per build. ${OFFERS.map((o) => `${o.name} from $${o.price.toLocaleString("en-US")} (${o.tagline.toLowerCase()})`).join("; ")}. Exact price and payback math after a free 30 minute audit.`,
     "- Builds on: CRMs (incl. GoHighLevel), Google Workspace, Microsoft 365, phone systems, Claude, ChatGPT and Copilot.",
     "",
   ];
 }
 
 function services() {
-  return ["## Services", "", ...SERVICES.map((s) => `- ${s.name}: ${s.headline} ${s.does.join(". ")}.`), ""];
+  return [
+    "## Services",
+    "",
+    ...SERVICES.map((s) => {
+      const d = SERVICE_DETAILS.find((x) => x.id === s.id);
+      return d ? `- [${s.name}](${U}/services/${s.id}): ${d.answer}` : `- ${s.name}: ${s.headline} ${s.does.join(". ")}.`;
+    }),
+    "",
+  ];
 }
 
 function pages() {
@@ -37,6 +46,7 @@ function pages() {
     "## Main pages",
     "",
     `- [Home](${U}/): What we automate and a free audit offer`,
+    `- [Services and pricing](${U}/services): Every service, how it works and what it costs`,
     `- [Portfolio](${U}/portfolio): AI automation systems we have built and tested, by industry`,
     `- [Blog](${U}/blog): How AI automation systems work, with the cost math`,
     `- [About](${U}/about): About founder ${FOUNDER.name}`,
@@ -101,10 +111,29 @@ export function llmsFullTxt() {
     `URL: ${U}/blog/${p.slug}`,
     `Author: ${FOUNDER.name} · Published: ${p.date} · Topic: ${p.category}`,
     "",
-    p.excerpt,
-    "",
+    ...(p.question && p.answer ? [`Q: ${p.question}`, `A: ${p.answer}`, ""] : [p.excerpt, ""]),
     ...p.body.map(blockText).flatMap((t) => [t, ""]),
+    ...(p.faqs?.length ? p.faqs.flatMap((f) => [`Q: ${f.q}`, `A: ${f.a}`, ""]) : []),
     ...(p.sources?.length ? ["Sources:", ...p.sources.map((s) => `- ${s.label}${s.url ? ` (${s.url})` : ""}`), ""] : []),
   ]);
-  return [...header(), ...services(), ...faq(), "# Blog posts (full text)", "", ...posts].join("\n");
+  const serviceText = SERVICE_DETAILS.flatMap((d) => {
+    const name = SERVICES.find((x) => x.id === d.id)?.name ?? d.id;
+    const offer = OFFERS.find((o) => o.id === d.tier);
+    return [
+      `## ${name}`,
+      "",
+      `URL: ${U}/services/${d.id}`,
+      "",
+      `Q: ${d.question}`,
+      `A: ${d.answer}`,
+      "",
+      "How it works:",
+      ...d.steps.map((x, i) => `${i + 1}. ${x}`),
+      "",
+      `Cost: usually a ${offer?.name} build, from $${offer?.price.toLocaleString("en-US")}. ${d.scopeNote}`,
+      "",
+      ...d.faqs.flatMap((f) => [`Q: ${f.q}`, `A: ${f.a}`, ""]),
+    ];
+  });
+  return [...header(), ...services(), ...faq(), "# Services (full text)", "", ...serviceText, "# Blog posts (full text)", "", ...posts].join("\n");
 }

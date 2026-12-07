@@ -69,11 +69,13 @@ export const SERVICES: Service[] = [
   },
 ];
 
+/** Build tiers. `price` is the starting fixed price in USD, shown as "from $X" on the site. */
 export const OFFERS = [
   {
     id: "starter",
     name: "Quick Win",
     tagline: "One automation + training",
+    price: 1000,
     for: "You want a fast win and your team needs to learn the tools.",
     includes: [
       "One workflow built on tools you already pay for",
@@ -87,6 +89,7 @@ export const OFFERS = [
     id: "workflow",
     name: "Business Workflow",
     tagline: "Kill one bottleneck, end to end",
+    price: 5000,
     for: "One job eats 5+ hours a week and breaks when people get busy.",
     includes: [
       "Full multi step workflow: intake, AI, storage, alerts",
@@ -101,6 +104,7 @@ export const OFFERS = [
     id: "system",
     name: "Complete System",
     tagline: "Lead gen to delivery, connected",
+    price: 10000,
     for: "You're scaling and every department has the same leaks.",
     includes: [
       "Up to 3 connected workflows across sales, ops and content",

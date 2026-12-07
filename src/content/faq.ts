@@ -3,7 +3,7 @@
  * Each answer opens with a one or two sentence direct answer, so search engines and AI tools
  * can quote it as is.
  *
- * Rules: plain words, no em-dashes, no prices, no timelines, no client claims.
+ * Rules: plain words, no em-dashes, no timelines, no client claims. Prices only from OFFERS.
  */
 
 export type Faq = {
@@ -30,8 +30,8 @@ export const FAQS: Faq[] = [
   },
   {
     q: "How much does AI automation cost?",
-    a: "Every build gets a fixed price after a free audit. You see the cost and the payback math before we start, and if a task is not worth automating we will tell you. Contact us for pricing on your project.",
-    link: { href: "/contact?offer=audit", label: "Book a free audit" },
+    a: "Every build is a fixed price. A Quick Win (one automation plus training) starts at $1,000, a Business Workflow that kills one bottleneck end to end starts at $5,000, and a Complete System starts at $10,000. You see the exact cost and the payback math after a free audit, and if a task is not worth automating we will tell you.",
+    link: { href: "/services", label: "See services and pricing" },
   },
   {
     q: "What is the difference between an automation and an AI agent?",

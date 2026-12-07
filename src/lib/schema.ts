@@ -3,7 +3,8 @@
  * who we are, what we do and who wrote what. Only facts that are on the site go here.
  */
 import { FOUNDER, SITE_CONFIG } from "@/lib/constants";
-import { SERVICES } from "@/content/services";
+import { OFFERS, SERVICES } from "@/content/services";
+import type { ServiceDetail } from "@/content/serviceDetails";
 import type { Faq } from "@/content/faq";
 import type { Post } from "@/content/posts";
 
@@ -60,6 +61,7 @@ export function siteGraph() {
             itemOffered: {
               "@type": "Service",
               name: s.name,
+              url: `${URL}/services/${s.id}`,
               description: `${s.headline} ${s.does.join(". ")}.`,
               provider: { "@id": ORG_ID },
               areaServed: { "@type": "Country", name: "United States" },
@@ -124,7 +126,7 @@ export function articleSchema(post: Post) {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated ?? post.date,
     inLanguage: "en-US",
     articleSection: post.category,
     url,
@@ -136,6 +138,44 @@ export function articleSchema(post: Post) {
       ? { citation: post.sources.filter((s) => s.url).map((s) => ({ "@type": "CreativeWork", name: s.label, url: s.url })) }
       : {}),
   };
+}
+
+/** One service page: the Service itself with its starting price, plus how it works as HowTo. */
+export function serviceSchema(name: string, d: ServiceDetail) {
+  const url = `${URL}/services/${d.id}`;
+  const offer = OFFERS.find((o) => o.id === d.tier);
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": `${url}#service`,
+      name,
+      serviceType: name,
+      description: d.answer,
+      url,
+      provider: { "@id": ORG_ID },
+      areaServed: { "@type": "Country", name: "United States" },
+      ...(offer
+        ? {
+            offers: {
+              "@type": "Offer",
+              name: offer.name,
+              priceCurrency: "USD",
+              price: offer.price,
+              priceSpecification: { "@type": "PriceSpecification", minPrice: offer.price, priceCurrency: "USD" },
+              url: `${URL}/contact?service=${d.id}`,
+            },
+          }
+        : {}),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "@id": `${url}#howto`,
+      name: `How ${name} works`,
+      step: d.steps.map((text, i) => ({ "@type": "HowToStep", position: i + 1, name: `Step ${i + 1}`, text })),
+    },
+  ];
 }
 
 /** Safe JSON for a <script type="application/ld+json"> tag (per the Next.js JSON-LD guide). */

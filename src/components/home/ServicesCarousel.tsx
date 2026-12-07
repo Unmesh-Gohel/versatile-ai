@@ -116,6 +116,9 @@ export default function ServicesCarousel() {
                     I want this <ArrowRight className="h-4 w-4" />
                   </Link>
                   <DemoButton demoId={SERVICE_DEMO[s.id]} onOpenChange={setDemoOpen} />
+                  <Link href={`/services/${s.id}`} className="inline-flex items-center gap-1 px-2 py-2.5 text-sm font-semibold text-primary hover:underline">
+                    How it works and cost
+                  </Link>
                 </div>
               </div>
               <div className="relative">
