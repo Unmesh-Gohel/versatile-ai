@@ -22,6 +22,16 @@ export type Post = {
   keyword?: string;
   body: Block[];
   sources?: { label: string; url?: string }[];
+  /** AEO: <title> phrased the way people search. Falls back to `title`. */
+  seoTitle?: string;
+  /** AEO: the question this post answers, shown as the "Short answer" heading. */
+  question?: string;
+  /** AEO: 40 to 60 word direct answer, shown at the top and quotable on its own. */
+  answer?: string;
+  /** AEO: short Q and A at the end, also marked up as FAQPage schema. */
+  faqs?: { q: string; a: string }[];
+  /** Date of the last real content change (YYYY-MM-DD). */
+  updated?: string;
 };
 
 export const CATEGORIES = [
@@ -36,6 +46,16 @@ export type Category = (typeof CATEGORIES)[number];
 export const POSTS: Post[] = [
   {
     slug: "follow-up-machine",
+    seoTitle: "How Many Times Should You Follow Up With a Lead? The 5 Touch System",
+    question: "How many times should you follow up with a sales lead?",
+    answer:
+      "Plan on 5 touches over 14 days: day 0, 2, 5, 9 and 14. Most people stop after one or two because they forget, not because the lead said no. Automate the sequence in your CRM so it never forgets, and stop it the moment the lead replies on any channel.",
+    faqs: [
+      { q: "What is the best follow up schedule for leads?", a: "Day 0 with a text in under 60 seconds and an email, then day 2, 5, 9 and 14. No reply by day 14 moves the lead to a 90 day nurture track." },
+      { q: "How do I stop automated follow ups from annoying people?", a: "Add one stop rule: a reply on any channel ends the sequence right away. Bad sequences keep texting people who already answered." },
+      { q: "What tools do I need to automate follow up?", a: "A CRM like GoHighLevel, an automation tool like n8n, and an AI model like Claude to write the personal line. Run cost is pennies per lead." },
+    ],
+    updated: "2026-12-07",
     title: "Sales dies at follow up number two",
     excerpt:
       "Most deals need more than one follow up. Most people stop after one or two. Here is the 5 touch machine that never forgets.",
@@ -66,6 +86,16 @@ export const POSTS: Post[] = [
   },
   {
     slug: "qualify-before-the-call",
+    seoTitle: "How to Qualify Leads Before a Sales Call With AI Lead Scoring",
+    question: "How do you qualify leads before they book a sales call?",
+    answer:
+      "Put a scoring step in front of your calendar. AI reads each form or email and scores company size, role, budget signal and urgency from 0 to 10. Leads that score 7 or higher get a booking link. Lower scores get a useful resource and a nurture track, so no lead is thrown away.",
+    faqs: [
+      { q: "What should an AI lead score look at?", a: "Company size, the person's role, any budget signal and how urgent the need is. Each one scores 0 to 10, and the reason behind every score is logged." },
+      { q: "What happens to leads that score low?", a: "They get a resource and go to a slower nurture track instead of your calendar. Nobody gets thrown away." },
+      { q: "Does lead scoring improve show rates?", a: "It tends to, because the people who book are the ones who care. Close rate usually moves for the same reason." },
+    ],
+    updated: "2026-12-07",
     title: "Your calendar is full and your bank account is not",
     excerpt:
       "Booked calls are a vanity metric. Here is the scoring step I put in front of my calendar so bad fits never land on it.",
@@ -96,6 +126,16 @@ export const POSTS: Post[] = [
   },
   {
     slug: "post-call-admin-killer",
+    seoTitle: "How to Automate Sales Call Notes, CRM Updates and Follow Up Emails",
+    question: "How do you automate the admin after a sales call?",
+    answer:
+      "Send the call recording to AI the moment the meeting ends. It writes the summary, pain points and next steps, updates the CRM, drafts a recap email in your voice and starts a proposal from what was said. You review and hit send. 45 minutes of typing becomes about 4 minutes of review.",
+    faqs: [
+      { q: "How much time do sales reps spend on admin?", a: "Salesforce's 2024 State of Sales report found reps spend about 70% of their time on work that is not selling." },
+      { q: "Does the AI send the recap email for me?", a: "No. It drafts the recap and the proposal. Nothing goes out without your eyes on it." },
+      { q: "How many hours can this save?", a: "At 20 calls a month with 45 minutes of admin each, that is 15 hours. Automation takes back about 13 of them." },
+    ],
+    updated: "2026-12-07",
     title: "Your 30 minute sales call costs you 75 minutes",
     excerpt:
       "Sales reps say 70% of their time goes to work that is not selling. I automated the whole tail end of a call: notes, CRM, recap, proposal.",
@@ -127,6 +167,16 @@ export const POSTS: Post[] = [
   },
   {
     slug: "after-hours-phone-agent",
+    seoTitle: "AI Answering Service for Small Business: Stop Losing After Hours Calls",
+    question: "How can a small business answer calls after hours?",
+    answer:
+      "Use an AI voice agent. When a call rings out or comes in after hours, it picks up, asks for the name, job, address and urgency, books a slot on your calendar and logs a summary in your CRM. The caller gets a confirmation text before hanging up. It books. Your people close.",
+    faqs: [
+      { q: "How many small business calls go unanswered?", a: "In one study of 85 small businesses, 62% of calls went unanswered (411 Locals, 2016)." },
+      { q: "What do callers do when nobody answers?", a: "In a 2025 CallRail survey of 1,000 US consumers, 58% said they hang up without leaving a voicemail, and 82% said they call a competitor." },
+      { q: "Should the AI voice agent try to sell?", a: "No. Its job is to answer, collect details and book. Humans close." },
+    ],
+    updated: "2026-12-07",
     title: "In one study, 62% of calls to small businesses went unanswered",
     excerpt:
       "Not the bad businesses. The average ones. Here is the after hours phone agent that answers, qualifies and books.",
@@ -160,6 +210,15 @@ export const POSTS: Post[] = [
   },
   {
     slug: "business-hours-are-the-leak",
+    seoTitle: "After Hours Call Audit: Find the Leads You Lose After 5pm",
+    question: "How do you find out how many leads you lose after hours?",
+    answer:
+      "Run a 5 line audit. Pull last month's call log, count the calls outside business hours, count how many reached a person or an agent, multiply the missed ones by your average job value, and put that total next to your monthly ad spend. Fix the bigger number first.",
+    faqs: [
+      { q: "Should I buy more ads or fix missed calls first?", a: "Fix missed calls first if the after hours number is bigger. More ads into a phone that does not answer just buys more chances to miss." },
+      { q: "How many missed calls get a callback?", a: "A Quo analysis of 16.7 million calls found 69% of missed business calls never got a callback within 48 hours." },
+    ],
+    updated: "2026-12-07",
     title: "Closed at 5pm is a choice. Your customers never agreed to it.",
     excerpt:
       "A lot of your demand shows up after 5pm. Before you buy more ads, run this 5 line after hours audit.",
@@ -190,6 +249,15 @@ export const POSTS: Post[] = [
   },
   {
     slug: "fix-missed-calls-in-one-week",
+    seoTitle: "How to Fix Missed Calls in One Week: A 5 Step Plan",
+    question: "How do you stop missing business calls?",
+    answer:
+      "Do it in this order. Pull your missed call report, then turn on missed call text back (about 30 minutes in GoHighLevel). Next add an AI voice agent for after hours, push every call into your CRM with an AI summary, and read the transcripts every Friday for 10 minutes.",
+    faqs: [
+      { q: "What is missed call text back?", a: "An automation that texts the caller right after a missed call so the lead does not go cold. It takes about 30 minutes to set up in GoHighLevel." },
+      { q: "Should I set up text back or a voice agent first?", a: "Text back first. It saves leads the same day. Most people wait on the fancy agent while calls ring out all week." },
+    ],
+    updated: "2026-12-07",
     title: "Fix missed calls in one week, in the right order",
     excerpt:
       "A missed call text back takes 30 minutes to set up. Most owners never do it. Here is the 5 step plan.",
@@ -217,6 +285,16 @@ export const POSTS: Post[] = [
   },
   {
     slug: "one-recording-content-week",
+    seoTitle: "How to Repurpose One Recording Into a Week of Content With AI",
+    question: "How do you turn one recording into a week of content?",
+    answer:
+      "Record one 20 minute talk a week on your phone. An automation picks up the file, sends the transcript to AI with one prompt per format, and returns a LinkedIn post, an email and 3 short clip scripts. Every draft lands in one review doc. You edit for 20 minutes and schedule the week.",
+    faqs: [
+      { q: "How long does it take to write a blog post?", a: "About 3 hours and 20 minutes on average, according to Orbit Media's blogger survey." },
+      { q: "Does the content post automatically?", a: "No. Drafts land in one review doc and nothing posts without your OK." },
+      { q: "What does a content engine cost to run?", a: "Under $20 a month using n8n, the Claude API and GoHighLevel for email." },
+    ],
+    updated: "2026-12-07",
     title: "One 20 minute recording runs my entire content week",
     excerpt:
       "A post, an email and 3 short clips from one take. Here is the content engine built on n8n and Claude.",
@@ -248,6 +326,15 @@ export const POSTS: Post[] = [
   },
   {
     slug: "make-less-squeeze-more",
+    seoTitle: "Content Repurposing Strategy: Why Making Less Content Grows Faster",
+    question: "Is repurposing content better than creating new content?",
+    answer:
+      "For most owners, yes. In a ReferralRock survey, 46% of marketers said repurposing gets better results than making new content, versus 33% for new. Turn one idea into one long recording, cut it into a post, an email and clips, and rebuild your best performers in a new format after 60 days.",
+    faqs: [
+      { q: "How many marketers repurpose content?", a: "94% of marketers repurpose content, and 65% say it is their most cost effective play (ReferralRock survey)." },
+      { q: "When should I repost old content?", a: "Anything that got strong comments can be rebuilt in a new format after about 60 days. Most of your audience missed it the first time." },
+    ],
+    updated: "2026-12-07",
     title: "Making more content is the slowest way to grow",
     excerpt:
       "46% of marketers say repurposing gets better results than making new content. Here is the squeeze framework I run on every idea.",
@@ -275,6 +362,16 @@ export const POSTS: Post[] = [
   },
   {
     slug: "foreman-change-order",
+    seoTitle: "AI Construction Daily Logs: Catch Change Orders From a Voice Note",
+    question: "How can contractors use AI for daily logs?",
+    answer:
+      "The foreman records a 2 minute voice note at the end of the day. AI turns it into a structured daily log in Google Sheets and flags change orders, RFIs, safety issues and delays. Any flag emails the PM right away, and a draft owner report is ready each Friday. AI cost is about 1.6 cents per log.",
+    faqs: [
+      { q: "What does AI catch in a foreman's notes?", a: "Change orders, RFIs, safety issues and delays. A note like \"owner asked us to move the wall\" becomes a flag instead of getting buried." },
+      { q: "Does the owner report send itself?", a: "No. AI drafts it Friday at 2pm and the PM reviews it before it goes anywhere." },
+      { q: "How much does AI daily logging cost?", a: "About $0.016 per log. Five crews for a year comes to about $21." },
+    ],
+    updated: "2026-12-07",
     title: "Your foreman already told you about the change order",
     excerpt:
       "He just told you in a text you never read. A 2 minute voice note becomes a clean daily log and a money alert for about 2 cents.",
@@ -312,6 +409,16 @@ export const POSTS: Post[] = [
   },
   {
     slug: "tracker-out-of-date",
+    seoTitle: "How to Automate Weekly Project Status Reports (Red, Yellow, Green)",
+    question: "How do you automate weekly project status reports?",
+    answer:
+      "Have a script read your project tracker every Monday before anyone logs in. Code does the date math and sets each project to Red, Yellow or Green. AI writes the summary: the top 3 things to know, plus what is late, stuck or quiet. One email lands by 7am. If the AI is down, a facts only report still goes out.",
+    faqs: [
+      { q: "Why should code, not AI, do the date math?", a: "So the report is never wrong about dates. AI writes the words, code does the math, and a task is never called 3 days late when it is 7." },
+      { q: "Does it work on Microsoft 365?", a: "Yes. Same rules with Excel, an Office Script, Power Automate and Copilot. On Google it runs on Sheets, Apps Script and Claude." },
+      { q: "What does it cost to run?", a: "Under $2 a year in AI cost on the Claude version and about $10 a year on the Copilot version." },
+    ],
+    updated: "2026-12-07",
     title: "Your project tracker isn't lying. It's just out of date.",
     excerpt:
       "A Monday 7am status email with Red, Yellow, Green for every project. Code does the math. Claude does the words.",
@@ -337,6 +444,16 @@ export const POSTS: Post[] = [
   },
   {
     slug: "info-inbox-where-leads-die",
+    seoTitle: "AI Email Triage for a Shared info@ Inbox: Tag, Draft and Log Every Email",
+    question: "How do you stop leads getting lost in a shared inbox?",
+    answer:
+      "Put an AI agent on the inbox. Every 5 minutes it pulls new mail, tags each email as a lead, support, billing or spam, drafts a reply for a human to send, and logs who wrote, what they want, the deadline and the owner. Urgent or unclear emails get flagged in Teams right away.",
+    faqs: [
+      { q: "Does the AI reply to emails on its own?", a: "No. It drafts the reply and a human sends it." },
+      { q: "What does AI email triage cost?", a: "About half a cent per email in our tested build." },
+      { q: "What if the AI is down?", a: "The email still gets logged and flagged for a human. Nothing is dropped." },
+    ],
+    updated: "2026-12-07",
     title: "Your info@ inbox is where leads go to die",
     excerpt:
       "An AI that reads every email within 5 minutes, tags it, drafts the reply and logs it. It never hits send.",
@@ -363,6 +480,15 @@ export const POSTS: Post[] = [
   },
   {
     slug: "automate-before-you-hire",
+    seoTitle: "Should I Hire or Automate? The 4 Pillars Test",
+    question: "Should you hire someone or automate the task?",
+    answer:
+      "Run the 4 Pillars Test. If a task repeats the same steps, eats 5 or more hours a week, breaks when people get busy, and would grow revenue or cut cost as you scale, automate it first. Then hire for work that needs a human brain, like sales calls, strategy and relationships.",
+    faqs: [
+      { q: "What tasks should a small business automate first?", a: "Ones that pass all 4 pillars: repetitive, a time suck, error prone and scalable. Lead follow up, missed calls, inbox triage, status reports and content repurposing usually pass." },
+      { q: "What should I still hire people for?", a: "Work that needs judgment and relationships: sales calls, strategy, and taking care of key clients." },
+    ],
+    updated: "2026-12-07",
     title: "Stop hiring people to do robot work",
     excerpt:
       "Before you hire for a task, run the 4 Pillars Test. If it passes all four, automate it first.",

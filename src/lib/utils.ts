@@ -9,3 +9,8 @@ export function formatDate(dateString: string): string {
     day: "numeric",
   });
 }
+
+/** 5000 -> "$5,000" */
+export function formatUsd(n: number): string {
+  return `$${n.toLocaleString("en-US")}`;
+}

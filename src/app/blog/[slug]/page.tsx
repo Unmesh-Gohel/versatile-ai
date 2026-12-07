@@ -9,7 +9,8 @@ import { POSTS, getPost, readTime, sortedPosts, type Block } from "@/content/pos
 import { SITE_CONFIG } from "@/lib/constants";
 import { formatDate } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
-import { articleSchema, breadcrumbSchema, ldJson } from "@/lib/schema";
+import { articleSchema, breadcrumbSchema, faqSchema, ldJson } from "@/lib/schema";
+import { SERVICE_DETAILS } from "@/content/serviceDetails";
 
 export function generateStaticParams() {
   return POSTS.map((p) => ({ slug: p.slug }));
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = getPost(slug);
   if (!post) return {};
   return pageMeta({
-    title: post.title,
+    title: post.seoTitle ?? post.title,
     description: post.excerpt,
     path: `/blog/${post.slug}`,
     type: "article",
@@ -70,11 +71,15 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const all = sortedPosts();
   const idx = all.findIndex((p) => p.slug === slug);
   const next = all[(idx + 1) % all.length];
+  const service = SERVICE_DETAILS.find((d) => d.relatedPosts[0] === post.slug) ?? SERVICE_DETAILS.find((d) => d.relatedPosts.includes(post.slug));
   const related = all.filter((p) => p.category === post.category && p.slug !== slug).slice(0, 2);
 
   return (
     <div className="pt-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(articleSchema(post))} />
+      {post.faqs && post.faqs.length > 0 && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(faqSchema(post.faqs))} />
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={ldJson(
@@ -92,6 +97,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <h1 className="mt-5 text-3xl sm:text-5xl font-bold tracking-tight leading-tight">{post.title}</h1>
           <div className="mt-5 flex items-center justify-center gap-4 text-sm text-muted">
             <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" /><time dateTime={post.date}>{formatDate(post.date)}</time></span>
+            {post.updated && post.updated !== post.date && (
+              <span>Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time></span>
+            )}
             <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" />{readTime(post)}</span>
             <span>by <Link href="/about" rel="author" className="underline-offset-2 hover:underline hover:text-foreground">Unmesh Gohel</Link></span>
           </div>
@@ -99,10 +107,40 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       </PageHero>
 
       <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pb-16 prose-va">
-        <p className="!text-xl !text-foreground font-medium">{post.excerpt}</p>
+        {post.question && post.answer ? (
+          <section className="rounded-2xl border border-primary/30 bg-primary/5 p-6 mb-8" aria-labelledby="short-answer">
+            <div className="text-xs font-semibold text-primary-light">Short answer</div>
+            <h2 id="short-answer" className="!mt-1 !text-xl">{post.question}</h2>
+            <p className="!text-lg !text-foreground !mb-0">{post.answer}</p>
+          </section>
+        ) : (
+          <p className="!text-xl !text-foreground font-medium">{post.excerpt}</p>
+        )}
         {post.body.map((b, i) => (
           <Render key={i} b={b} />
         ))}
+
+        {post.faqs && post.faqs.length > 0 && (
+          <>
+            <h2>Questions people ask</h2>
+            <div className="mt-4 space-y-5">
+              {post.faqs.map((f) => (
+                <div key={f.q}>
+                  <h3 className="text-lg font-semibold text-foreground">{f.q}</h3>
+                  <p className="!mt-2">{f.a}</p>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        {service && (
+          <p className="mt-8 text-muted">
+            Want this built? See how{" "}
+            <Link href={`/services/${service.id}`} className="font-semibold text-primary hover:underline">{service.term}</Link>{" "}
+            works and what it costs.
+          </p>
+        )}
 
         {post.keyword && (
           <div className="mt-12 rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/10 to-accent/10 p-6 flex flex-col sm:flex-row gap-5 sm:items-center">
