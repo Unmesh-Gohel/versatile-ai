@@ -8,6 +8,7 @@ import PageHero from "@/components/ui/PageHero";
 import Mockup from "@/components/mockups/Mockup";
 import CTA from "@/components/sections/CTA";
 import DemoButton from "@/components/demos/DemoButton";
+import { GitHubIcon } from "@/components/ui/icons";
 import { INDUSTRIES, PROJECTS, type Industry, type Project } from "@/content/projects";
 import { pageHeroTransition } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -77,6 +78,11 @@ function ProjectCard({ p, open, onToggle }: { p: Project; open: boolean; onToggl
                     <Link href={`/contact?project=${p.slug}`} className="inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-hover px-5 py-2.5 text-sm font-semibold text-white">
                       Build this for me <ArrowRight className="h-4 w-4" />
                     </Link>
+                    {p.link && (
+                      <a href={p.link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-primary/40 px-5 py-2.5 text-sm font-semibold text-primary-light hover:bg-primary/10">
+                        <GitHubIcon className="h-4 w-4" /> {p.link.label}
+                      </a>
+                    )}
                   </div>
                 </div>
               </motion.div>
