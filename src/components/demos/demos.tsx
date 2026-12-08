@@ -701,7 +701,42 @@ const scraper: DemoDef = {
   },
 };
 
-export const DEMOS: DemoDef[] = [speed, voice, realtor, scraper, scorer, field, crm, status, quiz, inbox, content, research, billing, precinct];
+/* ---------- 15. FDNY gap finder ---------- */
+
+const fdny: DemoDef = {
+  id: "fdny-gap-finder",
+  title: "NYC FDNY Gap Finder",
+  stack: "Python + NYC Open Data + Claude",
+  intro: "Pick a borough. See how its neighborhoods get ranked on FDNY response time and firehouse workload.",
+  fields: [{ key: "boro", label: "Borough", type: "select", options: ["Bronx", "Brooklyn", "Manhattan", "Queens", "Staten Island"] }],
+  presets: [{ label: "Default", values: { boro: "Bronx" } }],
+  run: (v) => {
+    const r = rng(v.boro);
+    const rows = ["A", "B", "C", "D"]
+      .map((d) => ({ d: `District ${d}`, fire: (3.4 + r() * 2.2).toFixed(1), med: (5 + r() * 2.6).toFixed(1), load: Math.round(2000 + r() * 7000) }))
+      .sort((a, b) => Number(b.fire) + b.load / 2000 - (Number(a.fire) + a.load / 2000));
+    return {
+      steps: [
+        { t: "0:00", title: "FDNY runs pulled", tone: "blue", detail: `Medians for ${v.boro} asked from NYC Open Data, no bulk download.` },
+        { t: "0:30", title: "Firehouse list joined", tone: "slate", detail: "Each firehouse matched to its neighborhood." },
+        { t: "0:50", title: "3 gaps scored", tone: "violet", detail: "Building fire response, medical call response, and runs per firehouse." },
+        { t: "1:05", title: "Neighborhoods ranked", tone: "slate", detail: "Each one compared with all 59 in the city." },
+        { t: "1:30", title: "Briefs written", tone: "green", detail: "Plain English summary for the worst ones, every number checked." },
+      ],
+      result: (
+        <div className="space-y-3">
+          <Table head={["Neighborhood (sample)", "Building fire (min)", "Medical (min)", "Runs per firehouse"]} rows={rows.map((x) => [x.d, x.fire, x.med, x.load.toLocaleString()])} />
+          <Box title={`Brief · ${rows[0].d}`}>
+            The first truck reaches a building fire here in {rows[0].fire} minutes, and each firehouse handles {rows[0].load.toLocaleString()} runs. Worth a look first.
+          </Box>
+          <p className="text-xs text-muted">Sample numbers. The real run uses live city data.</p>
+        </div>
+      ),
+    };
+  },
+};
+
+export const DEMOS: DemoDef[] = [speed, voice, realtor, scraper, scorer, field, crm, status, quiz, inbox, content, research, billing, precinct, fdny];
 
 export function getDemo(id: string) {
   return DEMOS.find((d) => d.id === id);
