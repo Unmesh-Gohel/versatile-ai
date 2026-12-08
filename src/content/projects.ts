@@ -302,6 +302,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "precinct-gap-finder",
+    link: { label: "View the code", href: "https://github.com/Unmesh-Gohel/nyc-precinct-gap-finder" },
     title: "NYC Precinct Gap Finder",
     industry: "Public Sector",
     status: "Built and tested",
@@ -346,6 +347,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "311-service-gap-finder",
+    link: { label: "View the code", href: "https://github.com/Unmesh-Gohel/nyc-public-sector-ai/tree/main/projects/311-service-gap-finder" },
     title: "NYC 311 Service Gap Finder",
     industry: "Public Sector",
     status: "Built and tested",
@@ -368,6 +370,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "heat-season-tenant-watch",
+    link: { label: "View the code", href: "https://github.com/Unmesh-Gohel/nyc-public-sector-ai/tree/main/projects/heat-season-tenant-watch" },
     title: "NYC Heat Season Tenant Watch",
     industry: "Public Sector",
     status: "Built and tested",
@@ -390,6 +393,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "permit-wait-tracker",
+    link: { label: "View the code", href: "https://github.com/Unmesh-Gohel/nyc-public-sector-ai/tree/main/projects/permit-wait-tracker" },
     title: "NYC Permit Wait Tracker",
     industry: "Public Sector",
     status: "Built and tested",
@@ -412,6 +416,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "city-contract-explainer",
+    link: { label: "View the code", href: "https://github.com/Unmesh-Gohel/nyc-public-sector-ai/tree/main/projects/city-contract-explainer" },
     title: "NYC City Contract Explainer",
     industry: "Public Sector",
     status: "Built and tested",
@@ -434,6 +439,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "restaurant-inspection-prioritizer",
+    link: { label: "View the code", href: "https://github.com/Unmesh-Gohel/nyc-public-sector-ai/tree/main/projects/restaurant-inspection-prioritizer" },
     title: "NYC Restaurant Inspection Prioritizer",
     industry: "Public Sector",
     status: "Built and tested",
@@ -456,6 +462,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "consumer-complaint-spike-finder",
+    link: { label: "View the code", href: "https://github.com/Unmesh-Gohel/nyc-public-sector-ai/tree/main/projects/consumer-complaint-spike-finder" },
     title: "NYC Consumer Complaint Spike Finder",
     industry: "Public Sector",
     status: "Built and tested",
@@ -478,6 +485,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "small-business-pulse",
+    link: { label: "View the code", href: "https://github.com/Unmesh-Gohel/nyc-public-sector-ai/tree/main/projects/small-business-pulse" },
     title: "NYC Small Business Pulse",
     industry: "Public Sector",
     status: "Built and tested",
