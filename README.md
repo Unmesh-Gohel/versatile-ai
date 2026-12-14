@@ -56,3 +56,9 @@ pm2 save && pm2 startup
 ```
 
 Configure Nginx to reverse proxy port 3000.
+
+
+---
+
+**Built by [Unmesh Gohel](https://www.linkedin.com/in/unmesh-gohel-496044a0), founder of [Versatile AI](https://www.versatileaisolutions.com).**
+I build AI automation systems for growing businesses. Want something like this for your team? [Book a call](https://www.versatileaisolutions.com).
