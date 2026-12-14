@@ -45,7 +45,7 @@ export default function ServicesCarousel() {
         <SectionHeading
           badge="What we build"
           title="Pick the bottleneck. We kill it."
-          description="Seven systems we build again and again."
+          description="Six systems we build again and again."
         />
 
         {/* Tabs */}

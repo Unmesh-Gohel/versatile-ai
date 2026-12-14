@@ -714,7 +714,6 @@ export const SERVICE_DEMO: Record<string, string> = {
   prospecting: "realtor-lead-engine",
   inbox: "inbox-triage",
   "ops-reporting": "pm-status-engine",
-  "field-ops": "construction-field-reports",
   content: "content-engine",
 };
 
