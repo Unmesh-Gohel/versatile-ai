@@ -13,17 +13,17 @@ export default function AboutContent() {
   const [photoFailed, setPhotoFailed] = useState(false);
 
   return (
-    <div className="pt-24">
+    <div className="pt-16 lg:pt-[6.5rem]">
       <PageHero>
         <motion.div
           initial={{ opacity: 1, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={pageHeroTransition}
         >
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 mb-4">
+            <span className="eyebrow mb-4">
               About
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.15]">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.025em] text-balance leading-[1.15]">
               Built for owners who are{" "}
               <span className="gradient-text">out of hours</span>
             </h1>
@@ -33,7 +33,7 @@ export default function AboutContent() {
         </motion.div>
       </PageHero>
 
-      <section className="py-24 lg:py-32">
+      <section className="py-20 lg:py-28">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -61,14 +61,14 @@ export default function AboutContent() {
         </div>
       </section>
 
-      <section className="py-24 lg:py-32 bg-surface/30">
+      <section className="py-20 lg:py-28 bg-subtle">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={scrollViewport}
             transition={{ ...scrollTransition, ease: scrollEase }}
-            className="rounded-2xl border border-border bg-surface/60 p-8 sm:p-10"
+            className="rounded-2xl border border-border bg-surface p-8 sm:p-10"
           >
             <div className="flex flex-col sm:flex-row sm:items-start gap-8 sm:gap-10">
               <div className="shrink-0 flex justify-center sm:justify-start">

@@ -37,7 +37,7 @@ function Faq() {
   return (
     <div className="space-y-2">
       {FAQ.map((f, i) => (
-        <div key={f.q} className="rounded-xl border border-border bg-surface/50">
+        <div key={f.q} className="rounded-xl border border-border bg-surface">
           <button onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-medium">
             {f.q}
             <ChevronDown className={cn("h-4 w-4 shrink-0 text-muted transition-transform", open === i && "rotate-180")} />
@@ -57,13 +57,13 @@ function Faq() {
 
 export default function ContactContent() {
   return (
-    <div className="pt-24">
+    <div className="pt-16 lg:pt-[6.5rem]">
       <PageHero className="py-16 lg:py-20">
         <motion.div initial={{ opacity: 1, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={pageHeroTransition}>
-          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 mb-4">
+          <span className="eyebrow mb-4">
             Contact
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.025em] text-balance">
             Tell us what eats <span className="gradient-text">your week.</span>
           </h1>
           <p className="mt-6 text-lg text-muted max-w-2xl mx-auto leading-relaxed">
@@ -80,7 +80,7 @@ export default function ContactContent() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={scrollViewport}
               transition={{ ...scrollTransition, ease: scrollEase }}
-              className="lg:col-span-3 rounded-3xl border border-border bg-surface/60 p-6 sm:p-8 order-1"
+              className="lg:col-span-3 rounded-2xl border border-border bg-surface p-6 sm:p-8 order-1"
             >
               <GhlForm />
             </motion.div>
@@ -101,7 +101,7 @@ export default function ContactContent() {
                 </ol>
               </div>
 
-              <div className="rounded-2xl border border-border bg-surface/50 p-5 space-y-4">
+              <div className="rounded-2xl border border-border bg-surface p-5 space-y-4">
                 {contactInfo.map((item) => (
                   <div key={item.label} className="flex items-start gap-3">
                     <item.icon className="h-5 w-5 text-primary mt-0.5 shrink-0" />

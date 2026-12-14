@@ -40,7 +40,7 @@ export default function ServicesCarousel() {
   const s = SERVICES[i];
 
   return (
-    <section id="services" className="py-24 lg:py-32 scroll-mt-24">
+    <section id="services" className="pt-16 pb-20 lg:pt-20 lg:pb-28 scroll-mt-24 lg:scroll-mt-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="What we build"
@@ -67,7 +67,7 @@ export default function ServicesCarousel() {
         </div>
 
         <div
-          className="relative mt-8 rounded-3xl border border-border bg-surface/50 p-5 sm:p-8 lg:p-10 overflow-hidden"
+          className="relative mt-8 rounded-2xl border border-border bg-surface p-5 sm:p-8 lg:p-10 overflow-hidden"
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
           onTouchStart={(e) => (touchX.current = demoOpen ? null : e.touches[0].clientX)}
@@ -86,7 +86,6 @@ export default function ServicesCarousel() {
           aria-roledescription="carousel"
           aria-label={`${s.name}, slide ${i + 1} of ${n}`}
         >
-          <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-accent/10 blur-3xl pointer-events-none" />
           <AnimatePresence mode="wait" custom={dir}>
             <motion.div
               key={s.id}
@@ -101,7 +100,7 @@ export default function ServicesCarousel() {
                 <span className="text-xs font-semibold uppercase tracking-wider text-primary-light">
                   {String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")} · {s.name}
                 </span>
-                <h3 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">{s.headline}</h3>
+                <h3 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.02em]">{s.headline}</h3>
                 <p className="mt-4 text-muted leading-relaxed"><b className="text-muted-light">The problem:</b> {s.pain}</p>
                 <ul className="mt-6 space-y-3">
                   {s.does.map((d) => (
@@ -112,14 +111,14 @@ export default function ServicesCarousel() {
                   ))}
                 </ul>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <Link href={`/contact?service=${s.id}`} className="inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-hover px-5 py-2.5 text-sm font-semibold text-white transition-colors">
+                  <Link href={`/contact?service=${s.id}`} className="inline-flex items-center gap-2 rounded-lg bg-primary hover:bg-primary-hover px-5 py-2.5 text-sm font-semibold text-white transition-colors">
                     I want this <ArrowRight className="h-4 w-4" />
                   </Link>
                   <DemoButton demoId={SERVICE_DEMO[s.id]} onOpenChange={setDemoOpen} />
                 </div>
               </div>
               <div className="relative">
-                <div className="absolute inset-0 -z-10 translate-x-3 translate-y-3 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 blur-xl" />
+                <div className="absolute inset-0 -z-10 translate-x-3 translate-y-3 rounded-xl bg-primary/10 blur-xl" />
                 <Mockup kind={s.mockup} label={false} />
                 <p className="mt-2 text-[11px] text-muted text-right">Example screen</p>
               </div>

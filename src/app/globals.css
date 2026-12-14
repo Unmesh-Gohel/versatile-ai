@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #f8fafc;
+  --color-background: #ffffff;
+  --color-subtle: #f8fafc;
   --color-foreground: #0f172a;
   --color-primary: #2563eb;
   --color-primary-hover: #1d4ed8;
@@ -27,10 +28,7 @@ body {
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #2563eb, #7c3aed, #0284c7);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--color-primary);
 }
 
 .gradient-border {
@@ -51,7 +49,7 @@ body {
 }
 
 .glow {
-  box-shadow: 0 0 40px rgba(59, 130, 246, 0.15), 0 0 80px rgba(139, 92, 246, 0.1);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -12px rgba(15, 23, 42, 0.12);
 }
 
 .hero-gradient {
@@ -61,33 +59,21 @@ body {
 
 /* Full-bleed hero atmosphere: base + animated mesh + film grain */
 .hero-bg-base {
-  background:
-    radial-gradient(ellipse 120% 80% at 50% -30%, rgba(59, 130, 246, 0.22), transparent 55%),
-    radial-gradient(ellipse 90% 60% at 100% 10%, rgba(139, 92, 246, 0.12), transparent 50%),
-    radial-gradient(ellipse 70% 50% at 0% 40%, rgba(14, 165, 233, 0.08), transparent 45%),
-    var(--color-background);
+  background: linear-gradient(180deg, #f4f7ff 0%, #f8fafc 55%, #ffffff 100%);
 }
 
 .hero-bg-mesh {
-  background:
-    radial-gradient(ellipse 55% 45% at 70% 25%, rgba(59, 130, 246, 0.18), transparent 60%),
-    radial-gradient(ellipse 50% 40% at 15% 65%, rgba(139, 92, 246, 0.14), transparent 55%),
-    radial-gradient(ellipse 45% 35% at 85% 75%, rgba(14, 165, 233, 0.1), transparent 50%);
-  background-size: 140% 140%;
-  animation: hero-mesh-drift 22s ease-in-out infinite alternate;
+  display: none;
 }
 
 .hero-noise {
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
-  pointer-events: none;
+  display: none;
 }
 
 .hero-grid {
   background-image:
-    linear-gradient(rgba(100, 116, 139, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(100, 116, 139, 0.12) 1px, transparent 1px);
+    linear-gradient(rgba(100, 116, 139, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100, 116, 139, 0.07) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 85% 70% at 50% 40%, black 20%, transparent 75%);
   pointer-events: none;
@@ -104,12 +90,6 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-bg-mesh {
-    animation: none;
-  }
-}
-
 /* Lenis: keep document height natural */
 html.lenis,
 html.lenis body {
@@ -117,13 +97,33 @@ html.lenis body {
 }
 
 .card-hover {
-  transition: all 0.3s ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
-  border-color: rgba(59, 130, 246, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 28px -10px rgba(15, 23, 42, 0.14);
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+/* Section eyebrow label */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+.eyebrow::before {
+  content: "";
+  width: 1.5rem;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
 }
 
 @keyframes float {
