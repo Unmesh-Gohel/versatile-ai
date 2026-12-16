@@ -52,7 +52,7 @@ function Render({ b }: { b: Block }) {
       return (
         <ol className="my-6 space-y-3">
           {b.items.map((x, i) => (
-            <li key={x} className="flex gap-4 rounded-xl border border-border bg-surface/60 p-4 text-[1.05rem] text-muted-light">
+            <li key={x} className="flex gap-4 rounded-xl border border-border bg-surface p-4 text-[1.05rem] text-muted-light">
               <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary/15 text-sm font-bold text-primary-light">{i + 1}</span>
               <span className="pt-0.5">{x}</span>
             </li>
@@ -73,7 +73,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const related = all.filter((p) => p.category === post.category && p.slug !== slug).slice(0, 2);
 
   return (
-    <div className="pt-24">
+    <div className="pt-16 lg:pt-[6.5rem]">
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(articleSchema(post))} />
       <script
         type="application/ld+json"
@@ -89,7 +89,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <div className="max-w-3xl mx-auto">
           <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-muted hover:text-foreground"><ArrowLeft className="h-4 w-4" /> All posts</Link>
           <div className="mt-6"><span className="rounded-full bg-primary/10 border border-primary/20 px-3 py-1 text-xs font-semibold text-primary-light">{post.category}</span></div>
-          <h1 className="mt-5 text-3xl sm:text-5xl font-bold tracking-tight leading-tight">{post.title}</h1>
+          <h1 className="mt-5 text-3xl sm:text-5xl font-semibold tracking-[-0.025em] leading-tight text-balance">{post.title}</h1>
           <div className="mt-5 flex items-center justify-center gap-4 text-sm text-muted">
             <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" /><time dateTime={post.date}>{formatDate(post.date)}</time></span>
             <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" />{readTime(post)}</span>
@@ -111,8 +111,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               <div className="text-muted text-sm mt-1">Book a free 30 minute audit and we will show you how it would work with your tools. Or follow along on LinkedIn for more builds.</div>
             </div>
             <div className="flex gap-2 shrink-0">
-              <a href={SITE_CONFIG.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#0a66c2] px-4 py-2.5 text-sm font-semibold text-white"><LinkedInIcon className="h-4 w-4" /> LinkedIn</a>
-              <Link href={`/contact?post=${post.slug}`} className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-white">Book a call</Link>
+              <a href={SITE_CONFIG.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-[#0a66c2] px-4 py-2.5 text-sm font-semibold text-white"><LinkedInIcon className="h-4 w-4" /> LinkedIn</a>
+              <Link href={`/contact?post=${post.slug}`} className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white">Book a call</Link>
             </div>
           </div>
         )}
@@ -137,7 +137,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       <section className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pb-8">
         <div className="grid sm:grid-cols-2 gap-4">
           {(related.length ? related : [next]).map((p) => (
-            <Link key={p.slug} href={`/blog/${p.slug}`} className="group rounded-2xl border border-border bg-surface/60 p-5 card-hover">
+            <Link key={p.slug} href={`/blog/${p.slug}`} className="group rounded-2xl border border-border bg-surface p-5 card-hover">
               <div className="text-xs text-muted">{related.length ? "Related" : "Next post"} · {p.category}</div>
               <div className="mt-1 font-semibold group-hover:text-primary-light">{p.title}</div>
               <ArrowRight className="mt-3 h-4 w-4 text-primary" />

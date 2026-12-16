@@ -72,10 +72,10 @@ export default function LeakCalculator() {
       ? { t: "Automate it first.", d: "It passes all 4 pillars. This is worth a full workflow build and should pay back fast.", c: "text-emerald-800 border-emerald-500/30 bg-emerald-500/10" }
       : score === 3
       ? { t: "Close. Worth a look.", d: "Three out of four. A quick win or a tighter scope usually fixes it.", c: "text-amber-800 border-amber-500/30 bg-amber-500/10" }
-      : { t: "Keep a human on it.", d: "Not enough pain to automate yet. Fix the process first, then revisit.", c: "text-muted-light border-border bg-surface/80" };
+      : { t: "Keep a human on it.", d: "Not enough pain to automate yet. Fix the process first, then revisit.", c: "text-muted-light border-border bg-subtle" };
 
   return (
-    <section id="leak-calculator" className="py-24 lg:py-32 scroll-mt-24 bg-surface/30 border-y border-border">
+    <section id="leak-calculator" className="py-20 lg:py-28 scroll-mt-24 lg:scroll-mt-32 bg-subtle border-y border-border">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="Free tool"
@@ -85,7 +85,7 @@ export default function LeakCalculator() {
 
         <div className="mt-14 grid lg:grid-cols-5 gap-6">
           {/* Calculator */}
-          <div className="lg:col-span-3 rounded-3xl border border-border bg-background/70 p-6 sm:p-8">
+          <div className="lg:col-span-3 rounded-2xl border border-border bg-surface p-6 sm:p-8 shadow-sm">
             <div className="flex items-center gap-2 font-semibold"><Calculator className="h-5 w-5 text-primary" /> Leak calculator</div>
             <div className="mt-6 space-y-6">
               <Slider label="People doing the manual work" value={people} set={setPeople} min={1} max={30} suffix="people" />
@@ -93,7 +93,7 @@ export default function LeakCalculator() {
               <Slider label="Loaded cost per hour" value={rate} set={setRate} min={20} max={150} step={5} suffix="$/hr" />
             </div>
             <div className="mt-8 grid sm:grid-cols-3 gap-3">
-              <div className="rounded-2xl border border-border bg-surface/80 p-4">
+              <div className="rounded-2xl border border-border bg-subtle p-4">
                 <div className="text-xs text-muted">You could save per week</div>
                 <div className="mt-1 text-2xl font-bold tabular-nums">{fmt(weekly)}</div>
               </div>
@@ -103,7 +103,7 @@ export default function LeakCalculator() {
                   {fmt(yearly)}
                 </motion.div>
               </div>
-              <div className="rounded-2xl border border-border bg-surface/80 p-4">
+              <div className="rounded-2xl border border-border bg-subtle p-4">
                 <div className="text-xs text-muted">Per month</div>
                 <div className="mt-1 text-2xl font-bold tabular-nums">{fmt(monthly)}</div>
               </div>
@@ -112,7 +112,7 @@ export default function LeakCalculator() {
           </div>
 
           {/* 4 Pillars */}
-          <div className="lg:col-span-2 rounded-3xl border border-border bg-background/70 p-6 sm:p-8 flex flex-col">
+          <div className="lg:col-span-2 rounded-2xl border border-border bg-surface p-6 sm:p-8 shadow-sm flex flex-col">
             <div className="flex items-center gap-2 font-semibold"><ListChecks className="h-5 w-5 text-primary" /> The 4 Pillars Test</div>
             <p className="mt-2 text-sm text-muted">Think of one task. Tap every one that is true.</p>
             <div className="mt-5 space-y-2.5">
