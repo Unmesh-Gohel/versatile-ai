@@ -42,6 +42,14 @@ export const FAQS: Faq[] = [
     a: "Usually not. We build on the tools you already pay for, such as your CRM, Google Workspace, Microsoft 365, GoHighLevel, your phone system and AI tools like Claude or ChatGPT. Everything lives in your own accounts, so you own it.",
   },
   {
+    q: "Do you train my team to use AI?",
+    a: "Yes. Every Quick Win includes a hands on AI training for your team, recorded so new hires can watch it later. We teach on the tools you already use, like Claude, ChatGPT or Copilot, using your real work as the examples.",
+  },
+  {
+    q: "What happens after the build is live?",
+    a: "You can roll any build into a monthly care plan. We watch it, fix what breaks, make small changes as your business changes and check in with you each month. If you would rather run it yourself, you own everything and we hand it over.",
+  },
+  {
     q: "Will the AI send emails or texts without my OK?",
     a: "Only if you want it to. You decide what goes out on its own and what waits for a human. Many of our builds draft the reply or the post and a person hits send.",
   },
