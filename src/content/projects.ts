@@ -322,4 +322,26 @@ export const PROJECTS: Project[] = [
     ],
     mockup: "dashboard",
   },
+  {
+    slug: "fdny-gap-finder",
+    title: "NYC FDNY Gap Finder",
+    industry: "Public Sector",
+    status: "Built and tested",
+    oneLiner: "Ranks all 59 NYC neighborhoods on how fast FDNY arrives and how hard each firehouse works.",
+    problem:
+      "FDNY publishes every run and every firehouse, but in separate files nobody puts side by side. Response times alone also hide which crews are stretched thin.",
+    build: [
+      "Asks NYC Open Data for medians by district, one borough at a time",
+      "Scores building fire response, medical call response, and runs per firehouse",
+      "Maps all 219 firehouses, shaded by their district's score",
+      "Ranked dashboard plus Claude written briefs, every number checked",
+    ],
+    stack: ["Python", "NYC Open Data", "Claude"],
+    numbers: [
+      { label: "FDNY runs analyzed", value: "485K" },
+      { label: "Neighborhoods ranked", value: "59" },
+      { label: "Firehouses mapped", value: "219" },
+    ],
+    mockup: "dashboard",
+  },
 ];
