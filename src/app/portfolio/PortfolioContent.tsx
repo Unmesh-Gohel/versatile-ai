@@ -25,7 +25,7 @@ function ProjectCard({ p, open, onToggle }: { p: Project; open: boolean; onToggl
       exit={{ opacity: 0, scale: 0.98 }}
       transition={{ duration: 0.3 }}
       className={cn(
-        "min-w-0 scroll-mt-28 rounded-3xl border bg-surface/60 p-5 sm:p-6 flex flex-col transition-colors",
+        "min-w-0 scroll-mt-28 rounded-2xl border bg-surface p-5 sm:p-6 flex flex-col transition-colors",
         open ? "border-primary/50 md:col-span-2" : "border-border hover:border-border-light"
       )}
     >
@@ -38,10 +38,10 @@ function ProjectCard({ p, open, onToggle }: { p: Project; open: boolean; onToggl
             <span className="rounded-full bg-primary/10 border border-primary/20 px-2.5 py-1 font-semibold text-primary-light">{p.industry}</span>
             <span className="rounded-full border border-border px-2.5 py-1 text-muted">{p.status}</span>
           </div>
-          <h3 className="mt-3 text-xl sm:text-2xl font-bold">{p.title}</h3>
+          <h3 className="mt-3 text-xl sm:text-2xl font-semibold">{p.title}</h3>
           <p className="mt-2 text-muted-light">{p.oneLiner}</p>
 
-          <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl border border-border bg-background/50 p-3">
+          <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl border border-border bg-subtle p-3">
             {p.numbers.map((n) => (
               <div key={n.label}>
                 <div className="text-sm font-bold">{n.value}</div>
@@ -75,7 +75,7 @@ function ProjectCard({ p, open, onToggle }: { p: Project; open: boolean; onToggl
                     ))}
                   </div>
                   <div className="flex flex-wrap gap-3 pt-1">
-                    <Link href={`/contact?project=${p.slug}`} className="inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-hover px-5 py-2.5 text-sm font-semibold text-white">
+                    <Link href={`/contact?project=${p.slug}`} className="inline-flex items-center gap-2 rounded-lg bg-primary hover:bg-primary-hover px-5 py-2.5 text-sm font-semibold text-white">
                       Build this for me <ArrowRight className="h-4 w-4" />
                     </Link>
                     {p.link && (
@@ -146,13 +146,13 @@ export default function PortfolioContent() {
   );
 
   return (
-    <div className="pt-24">
+    <div className="pt-16 lg:pt-[6.5rem]">
       <PageHero>
         <motion.div initial={{ opacity: 1, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={pageHeroTransition}>
-          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 mb-4">
+          <span className="eyebrow mb-4">
             Portfolio
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.025em] text-balance">
             {PROJECTS.length} systems built. <span className="gradient-text">Pick your industry.</span>
           </h1>
           <p className="mt-6 text-lg text-muted max-w-2xl mx-auto leading-relaxed">
@@ -167,7 +167,7 @@ export default function PortfolioContent() {
       <section className="pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Filters */}
-          <div className="sticky top-20 z-30 -mx-4 px-4 sm:mx-0 sm:px-0 py-3 bg-background/85 backdrop-blur-xl border-b border-border">
+          <div className="sticky top-16 lg:top-[6.5rem] z-30 -mx-4 px-4 sm:mx-0 sm:px-0 py-3 bg-background/85 backdrop-blur-xl border-b border-border">
             <div className="flex flex-col lg:flex-row gap-3 lg:items-center">
               <div className="flex gap-2 overflow-x-auto pb-1 lg:flex-wrap" role="tablist" aria-label="Filter by industry">
                 {(["All", ...INDUSTRIES] as Filter[]).map((f) => (
@@ -215,15 +215,15 @@ export default function PortfolioContent() {
               : list.length
               ? renderGrid(list)
               : (
-                <div className="rounded-3xl border border-dashed border-border p-12 text-center">
+                <div className="rounded-2xl border border-dashed border-border p-12 text-center">
                   <p className="text-lg font-semibold">Nothing here yet.</p>
                   <p className="mt-2 text-muted">That just means nobody asked. Tell us what eats your week and we will scope it.</p>
-                  <Link href="/contact" className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white">Tell us about it <ArrowRight className="h-4 w-4" /></Link>
+                  <Link href="/contact" className="mt-5 inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white">Tell us about it <ArrowRight className="h-4 w-4" /></Link>
                 </div>
               )}
           </div>
 
-          <div className="mt-16 rounded-3xl border border-border bg-surface/50 p-8 text-center">
+          <div className="mt-16 rounded-2xl border border-border bg-surface p-8 text-center">
             <p className="text-lg font-semibold">Don&apos;t see your industry?</p>
             <p className="mt-2 text-muted max-w-2xl mx-auto">
               The same 4 problems show up everywhere: slow lead replies, a buried inbox, reports nobody has time for, and content that never ships. If your work is repetitive and eats 5+ hours a week, we can build it.
