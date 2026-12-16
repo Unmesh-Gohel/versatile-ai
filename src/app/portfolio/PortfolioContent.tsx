@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Search, X } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import Mockup from "@/components/mockups/Mockup";
 import CTA from "@/components/sections/CTA";
@@ -14,6 +14,104 @@ import { pageHeroTransition } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 type Filter = "All" | Industry;
+
+const FILTERS: Filter[] = ["All", ...INDUSTRIES];
+
+/**
+ * Industry filter tabs.
+ * Tablet and desktop: the tabs wrap onto rows, so every tab is visible and nothing scrolls.
+ * Phones: one swipeable row with snap points, edge fades and arrow buttons. Picking a tab
+ * slides it into view.
+ */
+function IndustryTabs({ value, onChange }: { value: Filter; onChange: (f: Filter) => void }) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ left: false, right: false });
+
+  const updateEdges = useCallback(() => {
+    const el = rowRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    setEdges({ left: el.scrollLeft > 4, right: max > 4 && el.scrollLeft < max - 4 });
+  }, []);
+
+  useEffect(() => {
+    updateEdges();
+    window.addEventListener("resize", updateEdges);
+    return () => window.removeEventListener("resize", updateEdges);
+  }, [updateEdges]);
+
+  // Keep the selected tab in view on phones
+  useEffect(() => {
+    const el = rowRef.current;
+    if (!el || el.scrollWidth <= el.clientWidth) return;
+    const tab = el.querySelector<HTMLButtonElement>(`[data-filter="${CSS.escape(value)}"]`);
+    if (!tab) return;
+    // Line the tab up just past the left arrow, the same spot the swipe snaps to
+    el.scrollTo({ left: Math.max(0, tab.offsetLeft - 48), behavior: "smooth" });
+  }, [value]);
+
+  const nudge = (dir: 1 | -1) => {
+    const el = rowRef.current;
+    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.7, behavior: "smooth" });
+  };
+
+  return (
+    <div className="relative min-w-0 lg:flex-1">
+      <div
+        ref={rowRef}
+        onScroll={updateEdges}
+        role="tablist"
+        aria-label="Filter by industry"
+        className="flex gap-2 overflow-x-auto scroll-smooth snap-x snap-mandatory scroll-px-12 overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-1 py-1 sm:flex-wrap sm:overflow-visible sm:snap-none sm:px-0"
+      >
+        {FILTERS.map((f) => (
+          <button
+            key={f}
+            type="button"
+            role="tab"
+            data-filter={f}
+            aria-selected={value === f}
+            onClick={() => onChange(f)}
+            className={cn(
+              "shrink-0 snap-start min-h-10 rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+              value === f ? "bg-primary border-primary text-white" : "border-border bg-surface text-muted hover:text-foreground hover:border-primary/40"
+            )}
+          >
+            {f}
+          </button>
+        ))}
+      </div>
+
+      {/* Phone only: fades and arrows show there is more to swipe */}
+      {edges.left && (
+        <>
+          <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-background to-transparent sm:hidden" />
+          <button
+            type="button"
+            onClick={() => nudge(-1)}
+            aria-label="Show earlier industries"
+            className="absolute left-0 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface shadow-sm text-foreground sm:hidden"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+        </>
+      )}
+      {edges.right && (
+        <>
+          <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-background to-transparent sm:hidden" />
+          <button
+            type="button"
+            onClick={() => nudge(1)}
+            aria-label="Show more industries"
+            className="absolute right-0 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface shadow-sm text-foreground sm:hidden"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
 
 function ProjectCard({ p, open, onToggle }: { p: Project; open: boolean; onToggle: () => void }) {
   return (
@@ -169,22 +267,7 @@ export default function PortfolioContent() {
           {/* Filters */}
           <div className="sticky top-16 lg:top-[6.5rem] z-30 -mx-4 px-4 sm:mx-0 sm:px-0 py-3 bg-background/85 backdrop-blur-xl border-b border-border">
             <div className="flex flex-col lg:flex-row gap-3 lg:items-center">
-              <div className="flex gap-2 overflow-x-auto pb-1 lg:flex-wrap" role="tablist" aria-label="Filter by industry">
-                {(["All", ...INDUSTRIES] as Filter[]).map((f) => (
-                  <button
-                    key={f}
-                    role="tab"
-                    aria-selected={filter === f}
-                    onClick={() => setFilter(f)}
-                    className={cn(
-                      "shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
-                      filter === f ? "bg-primary border-primary text-white" : "border-border text-muted hover:text-foreground"
-                    )}
-                  >
-                    {f}
-                  </button>
-                ))}
-              </div>
+              <IndustryTabs value={filter} onChange={setFilter} />
               <div className="relative lg:ml-auto lg:w-64">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted" />
                 <input
