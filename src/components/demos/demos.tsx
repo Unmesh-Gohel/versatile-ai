@@ -736,7 +736,117 @@ const fdny: DemoDef = {
   },
 };
 
-export const DEMOS: DemoDef[] = [speed, voice, realtor, scraper, scorer, field, crm, status, quiz, inbox, content, research, billing, precinct, fdny];
+/* ---------- 16-22. NYC public sector projects ---------- */
+
+const BOROS = ["Bronx", "Brooklyn", "Manhattan", "Queens", "Staten Island"];
+
+type CityCfg = {
+  id: string;
+  title: string;
+  intro: string;
+  steps: [string, string][];
+  head: string[];
+  row: (r: () => number, i: number, boro: string) => ReactNode[];
+  ai: (boro: string) => { title: string; text: string };
+};
+
+function cityDemo(c: CityCfg): DemoDef {
+  const tones: Step["tone"][] = ["blue", "slate", "violet", "slate", "green"];
+  return {
+    id: c.id,
+    title: c.title,
+    stack: "Python + NYC Open Data + Claude",
+    intro: c.intro,
+    fields: [{ key: "boro", label: "Borough", type: "select", options: BOROS }],
+    presets: [{ label: "Default", values: { boro: "Bronx" } }],
+    run: (v) => {
+      const r = rng(c.id + v.boro);
+      const ai = c.ai(v.boro);
+      return {
+        steps: c.steps.map(([title, detail], i) => ({ t: `0:${String(i * 20).padStart(2, "0")}`, title, tone: tones[i % tones.length], detail })),
+        result: (
+          <div className="space-y-3">
+            <Table head={c.head} rows={[0, 1, 2, 3].map((i) => c.row(r, i, v.boro))} />
+            <Box title={ai.title}>{ai.text}</Box>
+            <p className="text-xs text-muted">Sample numbers. The live dashboard uses real city data, and every AI number is checked against it.</p>
+          </div>
+        ),
+      };
+    },
+  };
+}
+
+const c311 = cityDemo({
+  id: "311-service-gap-finder",
+  title: "NYC 311 Service Gap Finder",
+  intro: "Pick a borough. See which neighborhoods have the most 311 requests still open, and what the closing messages really say.",
+  steps: [["311 requests pulled", "Counts by neighborhood and agency from NYC Open Data."], ["Open share scored", "Each neighborhood compared with the city."], ["Closing messages read", "Claude sorts each message into a plain outcome."], ["Outcomes checked", "A person reviews the labels once."], ["Dashboard ready", "Ranked list with sources for every number."]],
+  head: ["Neighborhood (sample)", "Requests", "Still open", "Top agency"],
+  row: (r, i, b) => [`${b} ${i + 1}`, Math.round(4000 + r() * 9000).toLocaleString(), `${(4 + r() * 12).toFixed(1)}%`, ["HPD", "DOT", "Parks", "DEP"][i]],
+  ai: () => ({ title: "AI outcome label", text: "\"The Department of Housing Preservation and Development was not able to gain access to your apartment.\" becomes: Could not get access." }),
+});
+
+const heat = cityDemo({
+  id: "heat-season-tenant-watch",
+  title: "NYC Heat Season Tenant Watch",
+  intro: "Pick a borough. See which buildings get the most no-heat calls this season, and which did last year too.",
+  steps: [["Heat complaints pulled", "This season and the same weeks last year."], ["Buildings matched", "Each address compared year over year."], ["Repeat buildings boosted", "1.5x priority if they were bad last year too."], ["Ranked", "Top buildings first."], ["Briefs written", "3 lines per building for inspectors."]],
+  head: ["Building (sample)", "Calls this season", "Last year", "Priority"],
+  row: (r, i, b) => { const n = Math.round(60 + r() * 200); const l = Math.round(r() * 120); return [`${b} building ${String.fromCharCode(65 + i)}`, n, l, l >= 20 ? Math.round(n * 1.5) : n]; },
+  ai: (b) => ({ title: `Inspector brief · ${b} building A`, text: "Tenants here keep calling about no heat, this year and last. Visit first and check the boiler log." }),
+});
+
+const permits = cityDemo({
+  id: "permit-wait-tracker",
+  title: "NYC Permit Wait Tracker",
+  intro: "Pick a borough. See how long housing jobs wait for a building permit, and what a stuck status means.",
+  steps: [["DOB filings pulled", "First filings only, so each job counts once."], ["Waits measured", "Days to plan approval and to first permit."], ["Review types compared", "Self-certified vs full DOB review."], ["Statuses explained", "Claude writes the plain meaning and next step."], ["Dashboard ready", "All 59 neighborhoods, small samples flagged."]],
+  head: ["Neighborhood (sample)", "Jobs", "Days to approval", "Days to permit"],
+  row: (r, i, b) => { const a = Math.round(90 + r() * 180); return [`${b} ${i + 1}`, Math.round(20 + r() * 120), a, a + Math.round(40 + r() * 80)]; },
+  ai: () => ({ title: "Status explainer · Objections", text: "The plan examiner found problems with your plans. Fix each objection and resubmit in DOB NOW." }),
+});
+
+const contracts = cityDemo({
+  id: "city-contract-explainer",
+  title: "NYC City Contract Explainer",
+  intro: "Pick a borough. See a sample open bid turned into 4 plain lines a small business can act on.",
+  steps: [["City Record pulled", "Awards and open bids."], ["Buying methods explained", "Each method gets a plain name."], ["Contacts removed", "Staff names, phones and emails stripped."], ["Bid summarized", "Claude writes what, who, how, and what not to miss."], ["Numbers checked", "Every date and ID must match the notice."]],
+  head: ["Agency (sample)", "Awards", "Value", "Openly competed"],
+  row: (r, i) => [["Homeless Services", "Youth and Community Development", "Transportation", "Parks"][i], Math.round(50 + r() * 500), `$${(0.3 + r() * 6).toFixed(1)}B`, `${Math.round(20 + r() * 70)}%`],
+  ai: (b) => ({ title: "Open bid in 4 lines", text: `What: repair roll-up doors at city sites in ${b}. Who: door installers. How: lowest qualified bid, apply in PASSPort. Do not miss: read every addendum.` }),
+});
+
+const food = cityDemo({
+  id: "restaurant-inspection-prioritizer",
+  title: "NYC Restaurant Inspection Prioritizer",
+  intro: "Pick a borough. See an open priority score for which kitchens to inspect first, and a fix-it line for owners.",
+  steps: [["Inspections pulled", "Grades and violations from the Health Department."], ["Score built", "Last score, pests, temperature, no certified manager, time overdue."], ["Fairness check", "Cuisine and neighborhood are never inputs."], ["Fix-it lines written", "Claude drafts English, Spanish and Chinese."], ["Ranked list ready", "Every point in the score is explainable."]],
+  head: ["Restaurant (sample)", "Last score", "Pests cited", "Priority"],
+  row: (r, i, b) => { const sc = Math.round(10 + r() * 30); const p = r() > 0.5; return [`${b} kitchen ${i + 1}`, sc, p ? "Yes" : "No", sc + (p ? 10 : 0)]; },
+  ai: () => ({ title: "Fix-it line · Cold food not cold enough", text: "Keep cold food at 41 F or colder. Check every fridge thermometer at open and at close." }),
+});
+
+const spikes = cityDemo({
+  id: "consumer-complaint-spike-finder",
+  title: "NYC Consumer Complaint Spike Finder",
+  intro: "Pick a borough. See which business types have a sudden jump in consumer complaints, and the memo an analyst gets.",
+  steps: [["Complaints pulled", "DCWP complaints by business type."], ["Shares compared", "Last 2 months vs the 12 before."], ["Spikes flagged", "1.5x or more."], ["Memo written", "Claude explains what changed, no business named."], ["Analyst decides", "Outreach, inspection or nothing."]],
+  head: ["Business type (sample)", "Recent", "Usual per month", "Spike"],
+  row: (r, i) => { const x = [4 + r() * 6, 1.5 + r(), 1 + r() * 0.4, 0.6 + r() * 0.3][i]; return [["Health spa", "Stoop line stand", "Tow truck", "Hotel"][i], Math.round(20 + r() * 80), Math.round(5 + r() * 40), `${x.toFixed(1)}x`]; },
+  ai: (b) => ({ title: `Spike memo · ${b}`, text: "Gym complaints jumped, almost all about canceling a membership, and most came through the new Click to Cancel channel. Check the channel before any outreach." }),
+});
+
+const pulse = cityDemo({
+  id: "small-business-pulse",
+  title: "NYC Small Business Pulse",
+  intro: "Pick a borough. See new business licenses this year vs last, with rule changes taken out.",
+  steps: [["Licenses pulled", "New DCWP licenses by month."], ["Rule changes flagged", "New license types don't count as growth."], ["Like for like growth", "Same types, this year vs last."], ["License finder", "Claude answers which license an owner needs."], ["Dashboard ready", "By type and borough."]],
+  head: ["License type (sample)", "This year", "Last year", "Change"],
+  row: (r, i) => { const a = Math.round(40 + r() * 300); const b2 = Math.round(40 + r() * 300); return [["Home improvement contractor", "Secondhand dealer", "General vendor", "Locksmith"][i], a, b2, `${a >= b2 ? "+" : ""}${Math.round(((a - b2) / b2) * 100)}%`]; },
+  ai: () => ({ title: "Which license do I need?", text: "\"I fix phones and sell used phones.\" You likely need two: Electronic & Home Appliance Service Dealer, and Secondhand Dealer - General. Confidence: high." }),
+});
+
+export const DEMOS: DemoDef[] = [speed, voice, realtor, scraper, scorer, field, crm, status, quiz, inbox, content, research, billing, precinct, fdny, c311, heat, permits, contracts, food, spikes, pulse];
 
 export function getDemo(id: string) {
   return DEMOS.find((d) => d.id === id);
