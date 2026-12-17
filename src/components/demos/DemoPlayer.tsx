@@ -155,7 +155,7 @@ export default function DemoPlayer({ demo, compact = false }: { demo: DemoDef; c
             type="button"
             onClick={start}
             disabled={running}
-            className="inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-60"
+            className="inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-60"
           >
             {done ? <RotateCcw className="h-4 w-4" /> : <Play className="h-4 w-4" />}
             {running ? "Running..." : done ? "Run it again" : "Run the demo"}
@@ -292,7 +292,7 @@ function DemoLeadForm({ demo, values }: { demo: DemoDef; values: Values }) {
         <input tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.hp} onChange={(e) => setForm({ ...form, hp: e.target.value })} className="hidden" />
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-3">
-        <button type="submit" disabled={state === "sending"} className="inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-60">
+        <button type="submit" disabled={state === "sending"} className="inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-60">
           {state === "sending" && <Loader2 className="h-4 w-4 animate-spin" />} Build this for me
         </button>
         {state === "error" && <span className="text-xs text-rose-700">{error}</span>}

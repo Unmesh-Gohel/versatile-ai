@@ -9,7 +9,6 @@ import { SERVICE_DETAILS, getServiceDetail } from "@/content/serviceDetails";
 import { getPost } from "@/content/posts";
 import { pageMeta } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema, ldJson, serviceSchema } from "@/lib/schema";
-import { formatUsd } from "@/lib/utils";
 
 export function generateStaticParams() {
   return SERVICE_DETAILS.map((d) => ({ slug: d.id }));
@@ -33,7 +32,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const others = SERVICES.filter((x) => x.id !== s.id);
 
   return (
-    <div className="pt-24">
+    <div className="pt-16 lg:pt-[6.5rem]">
       {serviceSchema(s.name, d).map((g, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={ldJson(g)} />
       ))}
@@ -106,13 +105,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
         <h2>How much does {d.term} cost?</h2>
         <p>
-          Usually from <strong>{formatUsd(offer.price)}</strong>, fixed price. {d.scopeNote} You get the exact price and the payback math after a free 30 minute audit, before any work starts.
+          Every build is a fixed price, usually a <strong>{offer.name}</strong>. {d.scopeNote} You get the exact price and the payback math after a free 30 minute audit, before any work starts. Contact us for pricing on your project.
         </p>
         <div className="my-6 grid gap-3 sm:grid-cols-3">
           {OFFERS.map((o) => (
             <div key={o.id} className={`rounded-xl border p-4 ${o.id === d.tier ? "border-primary bg-primary/5" : "border-border bg-surface/60"}`}>
               <div className="text-sm font-semibold text-foreground">{o.name}</div>
-              <div className="mt-1 text-xl font-bold text-foreground whitespace-nowrap">from {formatUsd(o.price)}</div>
               <div className="mt-1 text-sm text-muted">{o.tagline}</div>
             </div>
           ))}
@@ -135,7 +133,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <div className="font-bold text-lg text-foreground">Want this built for your business?</div>
             <div className="text-muted text-sm mt-1">Book a free 30 minute audit. You get a straight answer on whether it is worth automating, and a fixed price if it is.</div>
           </div>
-          <Link href={`/contact?service=${s.id}`} className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white">Book a free audit <ArrowRight className="h-4 w-4" /></Link>
+          <Link href={`/contact?service=${s.id}`} className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover">Book a free audit <ArrowRight className="h-4 w-4" /></Link>
         </div>
 
         {posts.length > 0 && (

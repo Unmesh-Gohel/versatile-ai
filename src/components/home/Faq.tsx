@@ -10,7 +10,7 @@ import { faqSchema, ldJson } from "@/lib/schema";
  */
 export default function Faq() {
   return (
-    <section id="faq" className="py-24 lg:py-32 scroll-mt-24">
+    <section id="faq" className="py-20 lg:py-28 scroll-mt-24 lg:scroll-mt-32">
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(faqSchema(FAQS))} />
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -22,7 +22,7 @@ export default function Faq() {
           {FAQS.map((f, i) => (
             <details
               key={f.q}
-              className="group rounded-2xl border border-border bg-surface/60 px-5 py-4 open:bg-surface"
+              className="group rounded-2xl border border-border bg-surface px-5 py-4 open:bg-surface"
               {...(i === 0 ? { open: true } : {})}
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-foreground [&::-webkit-details-marker]:hidden">

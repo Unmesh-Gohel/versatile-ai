@@ -101,7 +101,7 @@ function Leads() {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex-1 rounded-lg border border-border bg-surface/80 px-2 py-1.5">
+    <div className="flex-1 rounded-lg border border-border bg-subtle px-2 py-1.5">
       <div className="text-muted text-[10px]">{label}</div>
       <div className="text-base font-bold text-foreground">{value}</div>
     </div>
@@ -138,7 +138,7 @@ function Scorer() {
 function DailyLog() {
   return (
     <div className="space-y-2">
-      <div className="rounded-lg bg-surface/80 border border-border p-2 italic text-muted-light">
+      <div className="rounded-lg bg-subtle border border-border p-2 italic text-muted-light">
         &ldquo;Four framers, eight hours. Owner asked us to move the kitchen wall two feet. Still waiting on the electrical inspector.&rdquo;
       </div>
       <div className="text-center text-muted">&darr; 10 seconds later</div>
@@ -166,7 +166,7 @@ function Crm() {
   return (
     <div className="grid grid-cols-3 gap-2">
       {cols.map((c) => (
-        <div key={c.t} className="rounded-lg bg-surface/80 border border-border p-2 space-y-1.5">
+        <div key={c.t} className="rounded-lg bg-subtle border border-border p-2 space-y-1.5">
           <div className="text-muted font-semibold">{c.t}</div>
           {c.items.map((i) => (
             <div key={i} className="rounded-md bg-surface-light px-2 py-1.5 text-foreground">{i}<div className="text-[10px] text-muted">2.4 mi away</div></div>
@@ -194,7 +194,7 @@ function Status() {
           <span className="text-muted truncate">{r[2]}</span>
         </div>
       ))}
-      <div className="rounded-lg bg-surface/80 p-2 text-muted-light">Push on this week: who owns the logo?</div>
+      <div className="rounded-lg bg-subtle p-2 text-muted-light">Push on this week: who owns the logo?</div>
     </div>
   );
 }
@@ -263,7 +263,7 @@ function Content() {
   ] as const;
   return (
     <div className="space-y-2">
-      <div className="rounded-lg border border-border bg-surface/80 p-2 flex items-center gap-2">
+      <div className="rounded-lg border border-border bg-subtle p-2 flex items-center gap-2">
         <span className="h-7 w-7 rounded-md bg-accent/20 grid place-items-center text-violet-700">▶</span>
         <div><div className="text-foreground">weekly-talk.m4a</div><div className="text-muted text-[10px]">20:14 · transcribed</div></div>
       </div>
@@ -286,7 +286,7 @@ function Dashboard() {
           <div key={i} className="flex-1 rounded-t bg-gradient-to-t from-primary/40 to-secondary" style={{ height: `${b}%` }} />
         ))}
       </div>
-      <div className="rounded-lg bg-surface/80 p-2 text-muted-light">Top insight: this group is 2.1x slower than the norm for the same item type.</div>
+      <div className="rounded-lg bg-subtle p-2 text-muted-light">Top insight: this group is 2.1x slower than the norm for the same item type.</div>
     </div>
   );
 }
@@ -296,7 +296,7 @@ function Agents() {
   return (
     <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
       {a.map((x, i) => (
-        <div key={x} className="rounded-lg border border-border bg-surface/80 p-2">
+        <div key={x} className="rounded-lg border border-border bg-subtle p-2">
           <div className="text-foreground">{x}</div>
           <div className="flex items-center gap-1 text-[10px] text-muted"><span className={cn("h-1.5 w-1.5 rounded-full", i === 3 ? "bg-amber-400" : "bg-emerald-400")} />{i === 3 ? "3 to review" : "Running"}</div>
         </div>
@@ -338,7 +338,7 @@ function Hooks() {
       <div className="flex gap-2"><Stat label="Channels" value="12" /><Stat label="Videos read" value="240" /><Stat label="Hooks saved" value="38" /></div>
       <div className="space-y-1.5">
         {rows.map((r) => (
-          <div key={r[0]} className="flex items-center justify-between gap-2 rounded-lg border border-border bg-surface/80 px-2 py-1.5">
+          <div key={r[0]} className="flex items-center justify-between gap-2 rounded-lg border border-border bg-subtle px-2 py-1.5">
             <span className="truncate text-foreground">{r[0]}</span>
             <span className="flex shrink-0 items-center gap-1.5"><Pill c={blue}>{r[1]}</Pill><span className={cn("font-semibold", r[2].startsWith("0") ? "text-rose-600" : "text-emerald-700")}>{r[2]}</span></span>
           </div>
@@ -357,7 +357,7 @@ function LocalLeads() {
   ] as const;
   return (
     <div>
-      <div className="mb-3 rounded-lg border border-border bg-surface/80 px-2 py-1.5 text-muted-light">Search: <b className="text-foreground">plumber, dentist, hvac</b> near <b className="text-foreground">08830</b></div>
+      <div className="mb-3 rounded-lg border border-border bg-subtle px-2 py-1.5 text-muted-light">Search: <b className="text-foreground">plumber, dentist, hvac</b> near <b className="text-foreground">08830</b></div>
       <table className="w-full">
         <thead className="text-muted">
           <tr className="text-left"><th className="font-medium pb-1">Business</th><th className="font-medium hidden sm:table-cell">Zip</th><th className="font-medium">Contact</th><th className="font-medium">Status</th></tr>

@@ -150,17 +150,17 @@ const sections = [
 
 export default function PrivacyContent() {
   return (
-    <div className="pt-24">
+    <div className="pt-16 lg:pt-[6.5rem]">
       <PageHero>
         <motion.div
           initial={{ opacity: 1, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={pageHeroTransition}
         >
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 mb-4">
+            <span className="eyebrow mb-4">
               Legal
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.025em] text-balance">
               Privacy <span className="gradient-text">Policy</span>
             </h1>
             <p className="mt-6 text-lg text-muted max-w-2xl mx-auto leading-relaxed">
@@ -172,14 +172,14 @@ export default function PrivacyContent() {
         </motion.div>
       </PageHero>
 
-      <section className="py-24 lg:py-32">
+      <section className="py-20 lg:py-28">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <motion.nav
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={scrollViewport}
             transition={{ ...scrollTransition, ease: scrollEase }}
-            className="mb-16 rounded-2xl border border-border bg-surface/60 p-6"
+            className="mb-16 rounded-2xl border border-border bg-surface p-6"
           >
             <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-light mb-4">
               Table of Contents

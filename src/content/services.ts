@@ -15,8 +15,8 @@ export const SERVICES: Service[] = [
     id: "speed-to-lead",
     name: "Speed to Lead",
     headline: "Every lead gets an answer in under a minute.",
-    pain: "Leads that wait an hour go cold. Many teams call back the next day.",
-    does: ["Replies by text and email in seconds", "Scores the lead and books the call", "Follows up 5 times so you don't have to remember"],
+    pain: "Leads that wait an hour go cold. Missed calls go to voicemail and never call back.",
+    does: ["Replies by text and email in seconds", "Texts back every missed call right away", "Scores the lead and books the call", "Follows up 5 times so you don't have to remember"],
     mockup: "speed",
   },
   {
@@ -28,6 +28,14 @@ export const SERVICES: Service[] = [
     mockup: "voice",
   },
   {
+    id: "inbox",
+    name: "Inbox & Document AI",
+    headline: "Stop reading paperwork and info@ by hand.",
+    pain: "Shared inboxes, contracts, forms and PDFs bury leads, refunds and deadlines.",
+    does: ["Pulls names, dates and dollars out of documents", "Tags and summarizes every email", "Drafts the reply, a human hits send"],
+    mockup: "inbox",
+  },
+  {
     id: "prospecting",
     name: "Prospecting Engine",
     headline: "A fresh list of buyers every Monday.",
@@ -36,28 +44,12 @@ export const SERVICES: Service[] = [
     mockup: "leads",
   },
   {
-    id: "inbox",
-    name: "Inbox & Document AI",
-    headline: "Nobody reads info@ from scratch again.",
-    pain: "Shared inboxes and paperwork bury leads, refunds and deadlines.",
-    does: ["Tags and summarizes every email", "Drafts the reply, a human hits send", "Pulls dates and dollars out of documents"],
-    mockup: "inbox",
-  },
-  {
     id: "ops-reporting",
-    name: "Ops Reporting",
+    name: "Ops Reporting & Dashboards",
     headline: "Know where every project stands by 7am Monday.",
-    pain: "PMs lose hours building status reports. The tracker is always out of date.",
-    does: ["Red, Yellow, Green for every project", "Flags late, blocked and quiet work", "Works on Google or Microsoft 365"],
+    pain: "Managers lose hours building status reports. The tracker is always out of date.",
+    does: ["Red, Yellow, Green for every project", "One dashboard for leads, work and results", "Turns a voice note into a clean daily update", "Works on Google or Microsoft 365"],
     mockup: "status",
-  },
-  {
-    id: "field-ops",
-    name: "Field Ops",
-    headline: "Turn a 2 minute voice note into a daily log.",
-    pain: "Change orders hide in text threads. You eat the cost.",
-    does: ["Clean daily log from a voice note", "Instant alert on money and safety flags", "Friday owner report drafted for you"],
-    mockup: "dailylog",
   },
   {
     id: "content",
@@ -69,18 +61,16 @@ export const SERVICES: Service[] = [
   },
 ];
 
-/** Build tiers. `price` is the starting fixed price in USD, shown as "from $X" on the site. */
 export const OFFERS = [
   {
     id: "starter",
     name: "Quick Win",
-    tagline: "One automation + training",
-    price: 1000,
+    tagline: "One automation + team AI training",
     for: "You want a fast win and your team needs to learn the tools.",
     includes: [
       "One workflow built on tools you already pay for",
       "Prompt pack and setup for Claude, ChatGPT or Copilot",
-      "60 minute team training, recorded",
+      "60 minute hands on team AI training, recorded",
       "Your team can run it on day one",
     ],
     cta: "Start with a quick win",
@@ -89,13 +79,13 @@ export const OFFERS = [
     id: "workflow",
     name: "Business Workflow",
     tagline: "Kill one bottleneck, end to end",
-    price: 5000,
     for: "One job eats 5+ hours a week and breaks when people get busy.",
     includes: [
       "Full multi step workflow: intake, AI, storage, alerts",
       "Fallbacks so nothing is dropped when AI hiccups",
       "Tested on your real data before go live",
       "Tuning after launch until it runs clean",
+      "Optional monthly care plan to keep it running",
     ],
     cta: "Fix my biggest bottleneck",
     featured: true,
@@ -104,13 +94,12 @@ export const OFFERS = [
     id: "system",
     name: "Complete System",
     tagline: "Lead gen to delivery, connected",
-    price: 10000,
     for: "You're scaling and every department has the same leaks.",
     includes: [
       "Up to 3 connected workflows across sales, ops and content",
       "Dashboards so you see it working",
       "Voice, inbox and CRM wired together",
-      "Founder led build with support after launch",
+      "Founder led build with a monthly care plan after launch",
     ],
     cta: "Build the whole system",
   },

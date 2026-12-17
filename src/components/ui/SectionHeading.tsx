@@ -45,21 +45,21 @@ export default function SectionHeading({
       {badge && (
         <motion.span
           variants={headingItem}
-          className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 mb-4"
+          className="eyebrow mb-4"
         >
           {badge}
         </motion.span>
       )}
       <motion.h2
         variants={headingItem}
-        className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight"
+        className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight leading-[1.1] text-balance"
       >
         {title}
       </motion.h2>
       {description && (
         <motion.p
           variants={headingItem}
-          className={`mt-4 text-lg text-muted max-w-2xl leading-relaxed ${align === "center" ? "mx-auto" : ""}`}
+          className={`mt-5 text-lg text-muted max-w-2xl leading-relaxed text-pretty ${align === "center" ? "mx-auto" : ""}`}
         >
           {description}
         </motion.p>

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/ui/Footer";
 import SmoothScroll from "@/components/providers/SmoothScroll";
-import { Analytics } from "@vercel/analytics/next";
 import { FOUNDER, SITE_CONFIG } from "@/lib/constants";
 import { ldJson, siteGraph } from "@/lib/schema";
 import "./globals.css";

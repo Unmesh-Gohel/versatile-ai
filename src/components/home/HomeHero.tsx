@@ -28,7 +28,7 @@ function LiveFeed() {
   const items = [0, 1, 2, 3].map((i) => FEED[(start + i) % FEED.length]);
 
   return (
-    <div className="relative rounded-2xl border border-border-light/60 bg-surface/70 backdrop-blur p-4 sm:p-5 shadow-2xl shadow-primary/10">
+    <div className="relative rounded-2xl border border-border bg-surface p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_24px_48px_-20px_rgba(15,23,42,0.18)]">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2 text-sm font-semibold">
           <span className="inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
@@ -46,7 +46,7 @@ function LiveFeed() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 16 }}
               transition={{ duration: 0.4 }}
-              className="flex items-start gap-3 rounded-xl border border-border bg-background/60 px-3 py-2.5"
+              className="flex items-start gap-3 rounded-xl border border-border bg-subtle px-3 py-2.5"
             >
               <CheckCircle2 className="h-4 w-4 text-emerald-500 mt-0.5 shrink-0" />
               <div className="min-w-0">
@@ -63,7 +63,7 @@ function LiveFeed() {
           ["< 1 min", "reply target"],
           ["~2¢", "AI cost per log*"],
         ].map(([v, l]) => (
-          <div key={l} className="rounded-lg bg-background/60 border border-border py-2">
+          <div key={l} className="rounded-lg bg-subtle border border-border py-2">
             <div className="text-base font-bold">{v}</div>
             <div className="text-[11px] text-muted">{l}</div>
           </div>
@@ -83,18 +83,18 @@ export default function HomeHero() {
       <div className="absolute inset-0 hero-noise" aria-hidden />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent pointer-events-none" aria-hidden />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-32 pb-20 lg:pt-40 lg:pb-28 grid lg:grid-cols-[1.15fr_1fr] gap-12 items-center">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-28 pb-16 lg:pt-44 lg:pb-20 grid lg:grid-cols-[1.15fr_1fr] gap-12 items-center">
         <div>
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary-light text-sm font-medium">
-              <Zap className="h-4 w-4" />
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-border-light text-muted-light text-sm font-medium shadow-sm">
+              <Zap className="h-4 w-4 text-primary" />
               For $100K to $10M businesses that are growing faster than their team
             </span>
           </motion.div>
 
           {/* Plain h1 and p (no fade in) so the main text paints right away. Better LCP. */}
           <h1
-            className="mt-6 text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05]"
+            className="mt-6 text-4xl sm:text-6xl lg:text-[4.25rem] font-semibold tracking-[-0.03em] leading-[1.04] text-balance"
           >
             Stop hiring people to do <span className="gradient-text">robot work.</span>
           </h1>

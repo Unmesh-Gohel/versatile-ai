@@ -58,7 +58,7 @@ export default function DemoButton({
           set(true);
         }}
         className={cn(
-          "inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-5 py-2.5 text-sm font-semibold text-primary-light hover:bg-primary/15 transition-colors",
+          "inline-flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-5 py-2.5 text-sm font-semibold text-primary-light hover:bg-primary/15 transition-colors",
           className
         )}
       >
@@ -85,7 +85,7 @@ export default function DemoButton({
                   exit={{ y: 30, opacity: 0 }}
                   transition={{ duration: 0.25 }}
                   onClick={(e) => e.stopPropagation()}
-                  className="relative w-full max-w-6xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-border bg-background p-4 sm:p-7 shadow-2xl"
+                  className="relative w-full max-w-6xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl border border-border bg-background p-4 sm:p-7 shadow-2xl"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
@@ -101,7 +101,7 @@ export default function DemoButton({
                   </div>
                   <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
                     <p className="text-sm text-muted">Want this running on your own tools?</p>
-                    <Link href={demo.id === "speed-to-lead" ? "/contact?service=speed-to-lead" : `/contact?project=${demo.id}`} onClick={() => set(false)} className="inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-hover px-5 py-2.5 text-sm font-semibold text-white">
+                    <Link href={demo.id === "speed-to-lead" ? "/contact?service=speed-to-lead" : `/contact?project=${demo.id}`} onClick={() => set(false)} className="inline-flex items-center gap-2 rounded-lg bg-primary hover:bg-primary-hover px-5 py-2.5 text-sm font-semibold text-white">
                       Build this for me <ArrowRight className="h-4 w-4" />
                     </Link>
                   </div>

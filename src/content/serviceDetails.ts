@@ -7,7 +7,7 @@
  *
  * Rules: plain words, no em-dashes, no client claims, stats only with a source,
  * follow ups are 5 touches (Day 0, 2, 5, 9, 14), no compliance claims (HIPAA etc).
- * Prices come from OFFERS in services.ts so they stay in one place.
+ * No prices: every build is quoted after a free audit. Build sizes come from OFFERS in services.ts.
  */
 import type { Faq } from "@/content/faq";
 
@@ -45,18 +45,20 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     term: "speed to lead automation",
     seoTitle: "Speed to Lead Automation: Answer Every Lead in Under a Minute",
     metaDescription:
-      "Speed to lead automation replies to every new lead by text and email in under a minute, scores them, books the call and follows up 5 times. Built on your CRM.",
+      "Speed to lead automation replies to every new lead in under a minute, texts back every missed call, scores the lead, books the call and follows up 5 times.",
     question: "What is speed to lead automation?",
     answer:
-      "Speed to lead automation answers every new lead by text and email in under a minute, day or night. It scores the lead, books a call on your calendar, and follows up 5 times over 14 days until they reply. Versatile AI builds it on the CRM you already use, like GoHighLevel.",
+      "Speed to lead automation answers every new lead by text and email in under a minute, day or night, and texts back every missed call. It scores the lead, books a call on your calendar, and follows up 5 times over 14 days until they reply. Versatile AI builds it on the CRM you already use, like GoHighLevel.",
     whoFor: [
       "You pay for leads from ads, forms or referrals, and some wait hours for a reply.",
       "Follow up depends on someone remembering to do it.",
+      "Missed calls go to voicemail and the caller never calls back.",
       "Your calendar fills with calls that were never a fit.",
     ],
     steps: [
       "A new lead lands in your CRM from a form, ad, chat or email.",
       "Within 60 seconds they get a text, then an email, written for them.",
+      "A missed call gets a text back right away, so the caller is not left at voicemail.",
       "AI reads what they wrote and scores fit and urgency, with the reason logged.",
       "Good fits get a link to book a call. Weak fits go to a slower nurture track.",
       "If there is no reply, follow ups go out on day 2, 5, 9 and 14.",
@@ -65,7 +67,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     connects: ["GoHighLevel or your CRM", "Website forms and ad lead forms", "Your calendar", "Text and email", "Claude or ChatGPT"],
     tier: "workflow",
     scopeNote:
-      "Most speed to lead systems are a Business Workflow build. Missed call text back on its own fits a Quick Win.",
+      "Most speed to lead systems, missed call text back included, are a Business Workflow build. Missed call text back on its own fits a Quick Win.",
     math:
       "Say you get 40 leads a month, close 1 in 10, and a job is worth $3,000. If faster replies and steady follow up win back just 1 extra deal a quarter, that is $12,000 a year.",
     faqs: [
@@ -77,6 +79,10 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
         q: "How many times should you follow up with a lead?",
         a: "Our builds send 5 touches over 14 days: day 0, 2, 5, 9 and 14. Most people stop after one or two. If there is still no reply, the lead moves to a slower nurture track instead of being dropped.",
         link: { href: "/blog/follow-up-machine", label: "Read: the 5 touch follow up machine" },
+      },
+      {
+        q: "What is missed call text back?",
+        a: "When you miss a call, the caller gets a text from your business number within seconds asking how you can help. The reply lands in your CRM, so the lead is not lost to voicemail.",
       },
       {
         q: "Will it keep texting someone who already replied?",
@@ -196,13 +202,13 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
   },
   {
     id: "inbox",
-    term: "AI inbox triage",
-    seoTitle: "AI Email Triage for Shared Inboxes: Tag, Draft and Log Every Email",
+    term: "AI inbox and document automation",
+    seoTitle: "AI Document and Inbox Automation: Read Paperwork and Triage info@",
     metaDescription:
-      "An AI inbox agent reads every email to info@ within 5 minutes, tags it, drafts the reply and logs it. A human hits send. Works on Microsoft 365 or Google.",
-    question: "How can AI manage a shared inbox like info@?",
+      "AI reads your paperwork and shared inbox. It pulls names, dates and dollars out of documents, tags every email, drafts the reply and logs it. A human hits send.",
+    question: "How can AI handle paperwork and a shared inbox like info@?",
     answer:
-      "An AI inbox agent reads every email that hits your shared inbox within 5 minutes. It tags each one as a lead, support, billing or spam, drafts a reply for a human to send, and logs who wrote, what they want and who owns it. Urgent emails get flagged right away.",
+      "An AI inbox and document agent reads every email and attachment within 5 minutes. It pulls names, dates and dollars out of contracts, forms and PDFs, tags each email as a lead, support, billing or spam, and drafts a reply for a human to send. Everything is logged, and urgent items get flagged right away.",
     whoFor: [
       "Several people can see info@ and each thinks someone else got it.",
       "Quote requests sit over the weekend.",
@@ -211,6 +217,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     steps: [
       "Every 5 minutes the agent pulls new mail from the shared inbox.",
       "It tags the email: lead, support, billing or spam.",
+      "Attached contracts, forms and PDFs are read, and names, dates and dollars go into your sheet or CRM.",
       "A reply draft lands in Drafts. A human reviews and sends it.",
       "A row goes into a log: who, what they want, deadline and owner.",
       "Angry customers, refunds, safety issues or low confidence get flagged in Teams or Slack.",
@@ -219,7 +226,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     connects: ["Microsoft 365 or Google Workspace", "Teams or Slack", "Your CRM or a log sheet", "Claude, ChatGPT or Microsoft Foundry"],
     tier: "workflow",
     scopeNote:
-      "Inbox triage is usually a Business Workflow build. Adding document reading for invoices or forms can grow it into a Complete System.",
+      "Inbox triage with document reading is usually a Business Workflow build. Several document types feeding your accounting or CRM can grow it into a Complete System.",
     math:
       "If two people spend 45 minutes a day each sorting the inbox, that is about 7.5 hours a week. At $35 an hour, about $13,650 a year.",
     faqs: [
@@ -240,17 +247,18 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
   },
   {
     id: "ops-reporting",
-    term: "automated status reporting",
+    term: "automated status reporting and dashboards",
     seoTitle: "Automated Project Status Reports: Red, Yellow, Green Every Monday",
     metaDescription:
       "An automated status report emails you every project in Red, Yellow or Green by 7am Monday, with what is late, stuck or quiet. Works on Google or Microsoft 365.",
     question: "How do you automate project status reports?",
     answer:
-      "You connect your project tracker to a script that runs every Monday morning. Code does the date math and marks each project Red, Yellow or Green. AI writes the plain English summary: what is late, what is stuck and what went quiet. One email lands by 7am, with no chasing.",
+      "You connect your project tracker to a script that runs every Monday morning. Code does the date math and marks each project Red, Yellow or Green. AI writes the plain English summary: what is late, what is stuck and what went quiet. One email lands by 7am, and field crews can send a voice note instead of typing an update.",
     whoFor: [
       "PMs lose hours every week building status reports.",
       "The tracker is always a little out of date.",
       "You find out a project is late when the client calls.",
+      "Updates from the field come in as texts and calls, not a clean log.",
     ],
     steps: [
       "Your tracker stays where it is: Google Sheets, Excel or your PM tool.",
@@ -258,9 +266,10 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       "Code checks due dates, owners and last updates and sets Red, Yellow or Green.",
       "AI writes the summary in plain English, with the top 3 things to know.",
       "One email with every project lands by 7am and a copy is saved as a Doc.",
+      "Crews can record a 2 minute voice note. AI turns it into a clean daily update in the same tracker.",
       "If the AI is down, a facts only report still goes out.",
     ],
-    connects: ["Google Sheets and Apps Script", "Excel, Office Scripts and Power Automate", "Gmail or Outlook", "Claude or Copilot"],
+    connects: ["Google Sheets and Apps Script", "Excel, Office Scripts and Power Automate", "Gmail or Outlook", "A phone form with dictation", "Claude or Copilot"],
     tier: "workflow",
     scopeNote:
       "A Claude Skill your PM runs by hand fits a Quick Win. The hands off Monday email is a Business Workflow build.",
@@ -280,51 +289,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
         a: "AI cost is under $2 a year on the Claude version and about $10 a year on the Copilot version, on top of the one time build.",
       },
     ],
-    relatedPosts: ["tracker-out-of-date", "automate-before-you-hire"],
-  },
-  {
-    id: "field-ops",
-    term: "AI daily logging",
-    seoTitle: "AI Daily Logs for Construction: Voice Note to Report in Seconds",
-    metaDescription:
-      "Foremen record a 2 minute voice note. AI turns it into a clean daily log, flags change orders, RFIs, safety and delays, and drafts the Friday owner report.",
-    question: "How can AI write construction daily logs?",
-    answer:
-      "The foreman records a 2 minute voice note at the end of the day. AI turns it into a clean daily log in your sheet and flags change orders, RFIs, safety issues and delays. Any flag emails the PM right away, and a draft owner report is ready every Friday. AI cost is about 2 cents a log.",
-    whoFor: [
-      "Contractors and trades running several crews or jobs at once.",
-      "Daily logs get written late or not at all.",
-      "Change orders hide in text threads and you eat the cost.",
-    ],
-    steps: [
-      "The foreman fills a short phone form and dictates the day.",
-      "Code checks the input before any AI runs.",
-      "AI turns the notes into a structured log with flags: change order, RFI, safety and delay.",
-      "The log goes into Google Sheets. The raw notes are always kept.",
-      "Any flag or failure emails the PM right away.",
-      "Friday at 2pm AI drafts the owner report for each job. The PM reviews it before it goes out.",
-    ],
-    connects: ["A phone form with dictation", "Google Sheets", "Gmail", "n8n", "Claude"],
-    tier: "workflow",
-    scopeNote:
-      "Daily logs with alerts are a Business Workflow build. Adding job costing or a client portal grows it into a Complete System.",
-    math:
-      "One missed change order on a remodel can cost more than the whole build. AI cost for 5 crews for a year comes to about $21.",
-    faqs: [
-      {
-        q: "Do foremen need to learn new software?",
-        a: "No. They talk into their phone for 2 minutes. That is the whole job on their side.",
-      },
-      {
-        q: "Does the owner report send itself?",
-        a: "No. AI drafts it every Friday and the PM reviews it before anything goes to the owner.",
-      },
-      {
-        q: "What does it cost to run?",
-        a: "About 1.6 cents of AI cost per daily log. Five crews for a year comes to about $21.",
-      },
-    ],
-    relatedPosts: ["foreman-change-order", "tracker-out-of-date"],
+    relatedPosts: ["tracker-out-of-date", "foreman-change-order", "automate-before-you-hire"],
   },
   {
     id: "content",

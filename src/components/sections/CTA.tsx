@@ -11,19 +11,18 @@ import { scrollEase, scrollTransition, scrollViewport } from "@/lib/motion";
 /** Closing section: free audit offer + who you will work with. */
 export default function CTA() {
   return (
-    <section className="py-24 lg:py-32">
+    <section className="py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 1, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={scrollViewport}
           transition={{ ...scrollTransition, duration: 0.65, ease: scrollEase }}
-          className="relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-surface to-accent/10 p-8 sm:p-12 md:p-16 glow"
+          className="relative overflow-hidden rounded-2xl border border-border bg-subtle p-8 sm:p-12 md:p-16 glow"
         >
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.12),transparent_50%)]" />
-          <div className="relative grid lg:grid-cols-[1.4fr_1fr] gap-10 items-center">
+                    <div className="relative grid lg:grid-cols-[1.4fr_1fr] gap-10 items-center">
             <div className="min-w-0">
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.1]">
                 Find your biggest <span className="gradient-text">time leak.</span>
               </h2>
               <p className="mt-4 text-lg text-muted-light max-w-xl">
@@ -44,7 +43,7 @@ export default function CTA() {
                 </Button>
               </div>
             </div>
-            <div className="min-w-0 w-full max-w-sm mx-auto rounded-2xl border border-border bg-background/70 p-6 text-center">
+            <div className="min-w-0 w-full max-w-sm mx-auto rounded-2xl border border-border bg-surface p-6 text-center shadow-sm">
               <Image src={FOUNDER.imageSrc} alt={FOUNDER.imageAlt} width={256} height={384} sizes="160px" className="mx-auto h-60 w-40 rounded-2xl object-cover object-top border border-border" />
               <div className="mt-4 font-bold text-lg">{FOUNDER.name} - Founder</div>
               <p className="mt-1 text-sm text-muted break-words">You talk to the person who builds it. No hand offs.</p>
@@ -52,7 +51,7 @@ export default function CTA() {
                 href={SITE_CONFIG.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-[#0a66c2] hover:bg-[#004182] px-5 py-2.5 text-sm font-semibold text-white transition-colors"
+                className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-[#0a66c2] hover:bg-[#004182] px-5 py-2.5 text-sm font-semibold text-white transition-colors"
               >
                 <LinkedInIcon className="h-4 w-4" /> Follow on LinkedIn
               </a>

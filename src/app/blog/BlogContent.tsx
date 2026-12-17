@@ -34,13 +34,13 @@ export default function BlogContent() {
   const [featured, ...rest] = list;
 
   return (
-    <div className="pt-24">
+    <div className="pt-16 lg:pt-[6.5rem]">
       <PageHero>
         <motion.div initial={{ opacity: 1, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={pageHeroTransition}>
-          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 mb-4">
+          <span className="eyebrow mb-4">
             Blog
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.025em] text-balance">
             The builds, <span className="gradient-text">step by step.</span>
           </h1>
           <p className="mt-6 text-lg text-muted max-w-2xl mx-auto leading-relaxed">
@@ -73,7 +73,7 @@ export default function BlogContent() {
 
           {featured ? (
             <>
-              <Link href={`/blog/${featured.slug}`} className="group mt-10 grid md:grid-cols-2 gap-0 overflow-hidden rounded-3xl border border-border bg-surface/60 card-hover">
+              <Link href={`/blog/${featured.slug}`} className="group mt-10 grid md:grid-cols-2 gap-0 overflow-hidden rounded-2xl border border-border bg-surface card-hover">
                 <div className={cn("relative min-h-56 bg-gradient-to-br p-8 flex items-end", GRADIENTS[featured.category])}>
                   <div className="absolute inset-0 hero-grid opacity-60" />
                   <p className="relative text-2xl sm:text-3xl font-bold leading-tight">&ldquo;{featured.excerpt.split(".")[0]}.&rdquo;</p>
@@ -93,11 +93,11 @@ export default function BlogContent() {
                 <AnimatePresence mode="popLayout">
                   {rest.map((post) => (
                     <motion.div key={post.slug} layout initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-                      <Link href={`/blog/${post.slug}`} className="group flex h-full flex-col rounded-3xl border border-border bg-surface/60 overflow-hidden card-hover">
+                      <Link href={`/blog/${post.slug}`} className="group flex h-full flex-col rounded-2xl border border-border bg-surface overflow-hidden card-hover">
                         <div className={cn("h-2 bg-gradient-to-r", GRADIENTS[post.category])} />
                         <div className="flex flex-col flex-1 p-6">
                           <span className="self-start rounded-full bg-primary/10 border border-primary/20 px-3 py-1 text-xs font-semibold text-primary-light">{post.category}</span>
-                          <h3 className="mt-4 text-lg font-bold leading-snug group-hover:text-primary-light transition-colors">{post.title}</h3>
+                          <h3 className="mt-4 text-lg font-semibold leading-snug group-hover:text-primary-light transition-colors">{post.title}</h3>
                           <p className="mt-2 text-sm text-muted leading-relaxed flex-1">{post.excerpt}</p>
                           <div className="mt-5 pt-4 border-t border-border flex items-center gap-4 text-xs text-muted">
                             <span className="flex items-center gap-1"><Calendar className="h-3 w-3" />{formatDate(post.date)}</span>
@@ -114,12 +114,12 @@ export default function BlogContent() {
             <p className="mt-16 text-center text-muted">No posts match that. Try another topic.</p>
           )}
 
-          <div className="mt-16 rounded-3xl border border-border bg-surface/50 p-8 flex flex-col md:flex-row items-center gap-6 justify-between">
+          <div className="mt-16 rounded-2xl border border-border bg-surface p-8 flex flex-col md:flex-row items-center gap-6 justify-between">
             <div>
               <p className="text-lg font-semibold">New builds go up on LinkedIn first</p>
               <p className="text-muted">See how each system works, what it costs to run, and where it breaks.</p>
             </div>
-            <a href={SITE_CONFIG.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#0a66c2] hover:bg-[#004182] px-6 py-3 text-sm font-semibold text-white">
+            <a href={SITE_CONFIG.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-[#0a66c2] hover:bg-[#004182] px-6 py-3 text-sm font-semibold text-white">
               <LinkedInIcon className="h-4 w-4" /> Follow Unmesh
             </a>
           </div>

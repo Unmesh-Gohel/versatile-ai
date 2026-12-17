@@ -7,20 +7,19 @@ import { OFFERS, SERVICES } from "@/content/services";
 import { SERVICE_DETAILS } from "@/content/serviceDetails";
 import { pageMeta } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema, ldJson } from "@/lib/schema";
-import { formatUsd } from "@/lib/utils";
 import type { Faq } from "@/content/faq";
 
 export const metadata: Metadata = pageMeta({
-  title: "AI Automation Services and Pricing for Small Businesses",
+  title: "AI Automation Services for Small Businesses",
   description:
-    "AI automation services for growing US businesses: speed to lead, AI voice agents, prospecting, inbox triage, ops reporting, field ops and content. Fixed prices from $1,000.",
+    "AI automation services for growing US businesses: speed to lead, AI voice agents, inbox and document AI, prospecting, ops reporting and content. Fixed price after a free audit.",
   path: "/services",
 });
 
 const HUB_FAQS: Faq[] = [
   {
     q: "How much does AI automation cost for a small business?",
-    a: `Versatile AI builds are fixed price. A Quick Win starts at ${formatUsd(OFFERS[0].price)}, a Business Workflow at ${formatUsd(OFFERS[1].price)}, and a Complete System at ${formatUsd(OFFERS[2].price)}. You get the exact price and the payback math after a free 30 minute audit, before any work starts.`,
+    a: "Every Versatile AI build is a fixed price, quoted after a free 30 minute audit. You see the exact price and the payback math before any work starts, and if a task is not worth automating we will tell you. Contact us for pricing on your project.",
   },
   {
     q: "Which AI automation should I start with?",
@@ -29,13 +28,13 @@ const HUB_FAQS: Faq[] = [
   },
   {
     q: "Are there monthly fees?",
-    a: "The build is a one time fixed price. The tools and AI it runs on are billed to your own accounts, usually a few dollars to a few hundred dollars a month depending on volume.",
+    a: "The build is a one time fixed price. You can add a monthly care plan if you want us to watch it, fix what breaks and make small changes. The tools and AI it runs on are billed to your own accounts, usually a few dollars to a few hundred dollars a month depending on volume.",
   },
 ];
 
 export default function ServicesPage() {
   return (
-    <div className="pt-24">
+    <div className="pt-16 lg:pt-[6.5rem]">
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(faqSchema(HUB_FAQS))} />
       <script
         type="application/ld+json"
@@ -43,7 +42,7 @@ export default function ServicesPage() {
       />
       <PageHero className="py-16 lg:py-20">
         <div className="max-w-3xl mx-auto">
-          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">AI automation services, fixed prices</h1>
+          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">AI automation services, fixed price per build</h1>
           <p className="mt-5 text-lg text-muted-light">
             We find the work that eats 5+ hours a week and build a system that does it, on the tools you already use. Pick the bottleneck. We kill it.
           </p>
@@ -59,7 +58,7 @@ export default function ServicesPage() {
                 <div className="text-sm font-semibold text-primary-light">{s.name}</div>
                 <h2 className="mt-2 text-xl font-bold text-foreground group-hover:text-primary-light">{s.headline}</h2>
                 {d && <p className="mt-2 text-sm text-muted-light">{d.answer.split(". ")[0]}.</p>}
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">How it works and what it costs <ArrowRight className="h-4 w-4" /></span>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">How it works <ArrowRight className="h-4 w-4" /></span>
               </Link>
             );
           })}
@@ -73,7 +72,6 @@ export default function ServicesPage() {
           {OFFERS.map((o) => (
             <div key={o.id} className={`rounded-2xl border p-6 ${"featured" in o && o.featured ? "border-primary bg-primary/5" : "border-border bg-surface/60"}`}>
               <div className="font-semibold text-foreground">{o.name}</div>
-              <div className="mt-1 text-3xl font-bold text-foreground whitespace-nowrap">from {formatUsd(o.price)}</div>
               <div className="mt-1 text-sm text-muted">{o.tagline}</div>
               <p className="mt-3 text-sm text-muted-light">{o.for}</p>
               <ul className="mt-4 space-y-2">

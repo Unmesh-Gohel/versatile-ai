@@ -3,7 +3,7 @@
  * Each answer opens with a one or two sentence direct answer, so search engines and AI tools
  * can quote it as is.
  *
- * Rules: plain words, no em-dashes, no timelines, no client claims. Prices only from OFFERS.
+ * Rules: plain words, no em-dashes, no prices, no timelines, no client claims.
  */
 
 export type Faq = {
@@ -30,8 +30,8 @@ export const FAQS: Faq[] = [
   },
   {
     q: "How much does AI automation cost?",
-    a: "Every build is a fixed price. A Quick Win (one automation plus training) starts at $1,000, a Business Workflow that kills one bottleneck end to end starts at $5,000, and a Complete System starts at $10,000. You see the exact cost and the payback math after a free audit, and if a task is not worth automating we will tell you.",
-    link: { href: "/services", label: "See services and pricing" },
+    a: "Every build gets a fixed price after a free audit. You see the cost and the payback math before we start, and if a task is not worth automating we will tell you. Contact us for pricing on your project.",
+    link: { href: "/contact?offer=audit", label: "Book a free audit" },
   },
   {
     q: "What is the difference between an automation and an AI agent?",
@@ -40,6 +40,14 @@ export const FAQS: Faq[] = [
   {
     q: "Do I need to buy new software?",
     a: "Usually not. We build on the tools you already pay for, such as your CRM, Google Workspace, Microsoft 365, GoHighLevel, your phone system and AI tools like Claude or ChatGPT. Everything lives in your own accounts, so you own it.",
+  },
+  {
+    q: "Do you train my team to use AI?",
+    a: "Yes. Every Quick Win includes a hands on AI training for your team, recorded so new hires can watch it later. We teach on the tools you already use, like Claude, ChatGPT or Copilot, using your real work as the examples.",
+  },
+  {
+    q: "What happens after the build is live?",
+    a: "You can roll any build into a monthly care plan. We watch it, fix what breaks, make small changes as your business changes and check in with you each month. If you would rather run it yourself, you own everything and we hand it over.",
   },
   {
     q: "Will the AI send emails or texts without my OK?",

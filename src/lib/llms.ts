@@ -23,7 +23,7 @@ function header() {
     `- Founder: ${FOUNDER.name} (${U}/about), ${FOUNDER.linkedin}`,
     `- Location: ${locality}, ${region}, USA. Serves clients across the US, remotely.`,
     `- Contact: ${SITE_CONFIG.email}, ${SITE_CONFIG.phone}, ${U}/contact`,
-    `- Pricing: fixed price per build. ${OFFERS.map((o) => `${o.name} from $${o.price.toLocaleString("en-US")} (${o.tagline.toLowerCase()})`).join("; ")}. Exact price and payback math after a free 30 minute audit.`,
+    `- Pricing: fixed price per build, quoted after a free 30 minute audit with the payback math. Build sizes: ${OFFERS.map((o) => `${o.name} (${o.tagline.toLowerCase()})`).join("; ")}. Optional monthly care plan.`,
     "- Builds on: CRMs (incl. GoHighLevel), Google Workspace, Microsoft 365, phone systems, Claude, ChatGPT and Copilot.",
     "",
   ];
@@ -130,7 +130,7 @@ export function llmsFullTxt() {
       "How it works:",
       ...d.steps.map((x, i) => `${i + 1}. ${x}`),
       "",
-      `Cost: usually a ${offer?.name} build, from $${offer?.price.toLocaleString("en-US")}. ${d.scopeNote}`,
+      `Cost: usually a ${offer?.name} build, fixed price, quoted after a free audit. ${d.scopeNote}`,
       "",
       ...d.faqs.flatMap((f) => [`Q: ${f.q}`, `A: ${f.a}`, ""]),
     ];

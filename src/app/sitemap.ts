@@ -4,7 +4,7 @@ import { POSTS, sortedPosts } from "@/content/posts";
 import { SERVICE_DETAILS } from "@/content/serviceDetails";
 
 /** Date of the last real content change to the main pages. Bump it when you edit them. */
-const PAGES_UPDATED = "2026-12-07";
+const PAGES_UPDATED = "2026-12-17";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const latestPost = sortedPosts()

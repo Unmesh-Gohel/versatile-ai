@@ -3,7 +3,7 @@
  * who we are, what we do and who wrote what. Only facts that are on the site go here.
  */
 import { FOUNDER, SITE_CONFIG } from "@/lib/constants";
-import { OFFERS, SERVICES } from "@/content/services";
+import { SERVICES } from "@/content/services";
 import type { ServiceDetail } from "@/content/serviceDetails";
 import type { Faq } from "@/content/faq";
 import type { Post } from "@/content/posts";
@@ -140,10 +140,9 @@ export function articleSchema(post: Post) {
   };
 }
 
-/** One service page: the Service itself with its starting price, plus how it works as HowTo. */
+/** One service page: the Service itself, plus how it works as HowTo. No prices: builds are quoted after an audit. */
 export function serviceSchema(name: string, d: ServiceDetail) {
   const url = `${URL}/services/${d.id}`;
-  const offer = OFFERS.find((o) => o.id === d.tier);
   return [
     {
       "@context": "https://schema.org",
@@ -155,18 +154,6 @@ export function serviceSchema(name: string, d: ServiceDetail) {
       url,
       provider: { "@id": ORG_ID },
       areaServed: { "@type": "Country", name: "United States" },
-      ...(offer
-        ? {
-            offers: {
-              "@type": "Offer",
-              name: offer.name,
-              priceCurrency: "USD",
-              price: offer.price,
-              priceSpecification: { "@type": "PriceSpecification", minPrice: offer.price, priceCurrency: "USD" },
-              url: `${URL}/contact?service=${d.id}`,
-            },
-          }
-        : {}),
     },
     {
       "@context": "https://schema.org",
